@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{% if person %}Edit person{% else %}Add person{% endif %}{% endblock %}
+{% block content %}
+<h1 class="mt8">{% if person %}Edit: {{ person }}{% else %}Add a person{% endif %}</h1>
+{% if not person %}<p class="mute">A temporary password is generated and shown once after you save; pass it on in person or by phone. They must replace it at their first sign-in; Admins then add an authenticator app.</p>{% endif %}
+<form class="w640" method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
+{% for f in form.visible_fields %}
+{% if f.name == 'is_active' %}<label class="check">{{ f }} Account is active</label>
+{% else %}<div class="field {% if f.errors %}error{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endif %}
+{% endfor %}
+<div class="btns"><button class="primary" type="submit">Save</button><a class="b" href="{% url 'people' %}">Cancel</a></div>
+</form>
+{% endblock %}

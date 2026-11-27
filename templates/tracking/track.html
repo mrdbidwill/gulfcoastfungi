@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Track a specimen{% endblock %}
+{% block description %}Sent Gulf Coast Fungi a specimen for DNA sequencing? Look up which step it has reached by its iNaturalist observation number.{% endblock %}
+{% block content %}
+<p class="eyebrow">Gulf Coast Fungi</p><h1 class="mt0">Track a specimen</h1>
+<p>Sent us a specimen for DNA sequencing? Enter its iNaturalist observation number to see which step it has reached. No account needed. This page never shows the sender's name or email address.</p>
+<form class="w520" method="get">
+<div class="field {% if form.inat.errors %}error{% endif %}"><label for="id_inat">{{ form.inat.label }}</label>{{ form.inat }}{{ form.inat.errors }}<div class="help">The number at the end of the observation's web link, for example 312345678. You can also paste the whole link.</div></div>
+<div class="btns"><button class="primary" type="submit">Look it up</button></div>
+</form>
+{% if searched %}{% if sp %}
+<div class="case c-acc"><div class="top"><span class="num">iNaturalist observation <a href="{{ sp.inat_url }}" rel="noopener">{{ sp.inat_id }}</a></span><span class="tag phase">{{ sp.get_status_display }}</span>{% if sp.plate %}<span class="tag">Plate {{ sp.plate.name }}</span>{% endif %}</div>
+{% if sp.public_note %}<div class="meta">{{ sp.public_note }}</div>{% endif %}</div>
+<ol class="log mt8">{% for s in steps %}<li>{% if s.done %}<span class="d">{% if s.at %}{{ s.at|date:"M j, Y" }}{% else %}Date not recorded{% endif %}</span><b>{{ s.label }}</b>{% if s.current %} <span class="badge ok">{% if forloop.last %}done{% else %}current step{% endif %}</span>{% endif %}{% else %}<span class="d">Not yet</span><span class="mute">{{ s.label }}</span>{% endif %}</li>{% endfor %}
+{% if ended %}<li><span class="d">{{ sp.status_changed_at|date:"M j, Y"|default:"" }}</span><b>{{ sp.get_status_display }}</b></li>{% endif %}</ol>
+{% if sp.status == 'shipped' %}<p class="mute">MycoMap gives a turnaround of 6–8 weeks from arrival at the lab, depending on project size (<a href="https://mycomap.org/stockroom/item/fungal-dna-barcoding-tissue-in-plates-lifepool" rel="noopener">MycoMap product page, November 2026</a>). When a DNA sequence is obtained, it is added to the iNaturalist observation.</p>{% endif %}
+{% if sp.status == 'posted' %}<p>See the observation on iNaturalist for the DNA result.</p>{% endif %}
+{% if sp.status == 'no_result' %}<p class="mute">Not every specimen gives a usable DNA sequence. <a href="/help/#sequencing">Why some fail</a>.</p>{% endif %}
+{% if sp.status == 'withdrawn' or sp.status == 'declined' %}<p class="mute">This specimen is not being sequenced. Questions: <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>{% endif %}
+{% else %}
+<p class="none">No specimen with observation number {{ inat }} is being tracked here. If you sent it recently, it may not be entered yet. Questions: <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>
+{% endif %}{% endif %}
+<h2 class="as-h3">What the steps mean</h2>
+<ul>
+<li><b>Email received:</b> we have your email about the specimen.</li>
+<li><b>Invited:</b> you have been invited to send it and told where.</li>
+<li><b>Specimen received:</b> we have the dried specimen.</li>
+<li><b>In a plate:</b> a tiny tissue sample is in one of our 96-tube plates.</li>
+<li><b>Shipped to the lab:</b> the plate has been sent to MycoMap for sequencing.</li>
+<li><b>Result posted on iNaturalist:</b> the DNA sequence has been added to the observation.</li>
+<li><b>No result:</b> the lab could not get a usable DNA sequence.</li>
+<li><b>Withdrawn</b> or <b>Not accepted:</b> the specimen is not being sequenced.</li>
+</ul>
+<p class="mute">A specimen appears here once we have received it.</p>
+{% endblock %}

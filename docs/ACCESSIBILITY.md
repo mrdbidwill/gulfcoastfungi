@@ -1,0 +1,33 @@
+# Accessibility
+
+Standard: WCAG 2.2 level AA everywhere, and AAA contrast (at least 7:1) for text in light and dark modes, the same
+standard as fungalcharacters.org.
+
+## What the site does
+- Follows the reader's light or dark setting; all text reaches 7:1 contrast in both (colors in `static/gcf.css`,
+  adjusted 2026-11-27).
+- A "Skip to content" link; the current page marked in the menu (`aria-current`); a visible focus outline.
+- One `h1` per page and headings in order; every table column has a header; every form field has a label.
+- Works at phone width (tables scroll on their own).
+
+## Automated audit (run after any change to pages or styles)
+Tool: `tools/a11y/audit.js` (axe-core 4.10.3 through Chrome), copied from fungalcharacters. It checks every rule
+tagged WCAG 2.0/2.1/2.2 A, AA, AAA and best-practice, in light and dark mode.
+
+How to run (Claude runs it): start the local site (`docker compose up -d`), start Chrome headless with
+`--remote-debugging-port=9334 --user-data-dir=<a new empty folder>` (a fresh folder, or Chrome serves an old stylesheet
+from its cache), then
+`cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /help/ ...`
+(pass a session id instead of `-` to audit signed-in pages).
+
+Last run 2026-11-27: 27 pages × 2 color schemes = 54 page views, **0 violations** on the site's own pages:
+home, help, wanted, permission, connections, bench, field, about, data, data/all, data/counties, data/inat-help,
+events, track (empty and with a lookup), sign-in; signed in as an admin: manage events, add event, people, add person,
+specimens, add specimen, plates, add plate, a plate's tube grid, change password, sign-in security.
+Not audited: Django's own admin pages (used only by admins).
+
+## Known limits
+- Brian Hunt's hosted page (/documents/lumen-granuli-praecisi/) is served exactly as he sent it. The audit finds
+  contrast and landmark issues inside his page (34 + 1 + 1 + 31 in each color scheme on 2026-11-27); they are his to
+  change, not ours.
+- Not yet tested with a screen reader (VoiceOver, NVDA) by a person.

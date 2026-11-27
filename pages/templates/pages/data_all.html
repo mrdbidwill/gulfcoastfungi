@@ -1,0 +1,12 @@
+{% extends "pages/_data_base.html" %}{% load humanize %}
+{% block content %}{% with c=counts %}
+<h1>Every state and province</h1>
+<p>Fungi observations on iNaturalist and how many carry a DNA barcode, read on {{ read_on }}. Sorted by ITS barcodes. The Gulf states are marked.</p>
+<h2>United States</h2>
+{% include "pages/_count_table.html" with rows=c.us ranked=False star=True %}
+<p class="mute">★ Gulf state. National total: {{ c.usa.fungi_verifiable|intcomma }} observations, {{ c.usa.dna_its|intcomma }} with ITS.</p>
+<h2>Canada</h2>
+{% include "pages/_count_table.html" with rows=c.ca ranked=False star=False %}
+<p class="mute">National total: {{ c.can.fungi_verifiable|intcomma }} observations, {{ c.can.dna_its|intcomma }} with ITS.</p>
+{% include "pages/_method.html" %}
+{% endwith %}{% endblock %}

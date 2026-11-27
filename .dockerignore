@@ -1,0 +1,11 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.env
+node_modules
+staticfiles
+*.dump
+*.sql
+*.sql.gz

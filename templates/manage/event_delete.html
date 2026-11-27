@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Delete event{% endblock %}
+{% block content %}
+<h1 class="mt8">Delete "{{ event.title }}"?</h1>
+<p>{{ event.starts_at|date:"l j F Y, g:i a" }} · {{ event.where }} · {{ event.group.name }}</p>
+<p class="mute">It disappears from the public list at once. An admin can restore it from the Deleted tab for 90 days.</p>
+<form method="post">{% csrf_token %}<div class="btns"><button class="danger" type="submit">Delete event</button><a class="b" href="{% url 'manage_events' %}">Keep it</a></div></form>
+{% endblock %}

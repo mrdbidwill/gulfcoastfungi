@@ -1,0 +1,4 @@
+# Checks run on the Mac and in GitHub Actions (CLAUDE.md, "Quality bar").
+-r requirements.txt
+pip-audit==2.10.1
+ruff==0.17.6

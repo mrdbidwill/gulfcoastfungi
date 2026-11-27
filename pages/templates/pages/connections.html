@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Who does what</h1>
+<div class="facts">
+<div><strong><a href="https://www.inaturalist.org/" rel="noopener">iNaturalist</a></strong> — where every observation lives: photos, location, community identification, and later the DNA result. Nothing here replaces it.</div>
+<div><strong><a href="https://mycomap.org/" rel="noopener">MycoMap</a></strong> — the sequencing network: plates of dried tissue go to its lab, sequences come back and are posted to the observation and to GenBank, the public DNA database.</div>
+<div><strong><a href="https://mycota.com/" rel="noopener">Mycota Lab</a></strong> — with the Hoosier Mycological Society, funds the Continental MycoBlitz rounds hosted on MycoMap.</div>
+<div><strong><a href="https://fundis.org/" rel="noopener">FunDiS</a></strong> — the Fungal Diversity Survey; protocols for collecting and drying, and a national picture of what has been sequenced.</div>
+<div><strong><a href="https://dikarya.us/" rel="noopener">dikarya.us</a></strong> — Alan Rockefeller's tools: QR specimen labels made from iNaturalist observations, and a tool that compares a DNA sequence with its nearest relatives.</div>
+<div><strong><a href="https://mrdbid.com/" rel="noopener">mrdbid.com</a></strong> — the earlier site this one replaces; its identification and validation scripts and documents stay reachable there until they move here.</div>
+</div>
+<h2>Mushroom groups of the Gulf Coast</h2>
+<div class="case c-acc"><div class="top"><span class="num">Group leaders: post your own events here</span></div>
+<div class="meta">If you run a club or society in the region, write to <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a> and we will set up an account that lets you add, edit, and remove your group's events on the <a href="/events/">Events</a> page yourself. In-person mycology and natural-history gatherings only (forays, meetings, talks, drying days); plain text; no sales, nothing about consuming mushrooms. A new group's first listings are checked by us before they appear; after that they go up as soon as you save. We may edit or remove any listing.</div></div>
+<p>Clubs and societies on or near the Gulf Coast, or in the network above them. Gulf Coast Fungi runs no forays of its own; it points to these groups' events. Listed when the group has a working website and a sign of activity in the past two years; kept in <code>data/groups.csv</code> and re-checked when something changes. Missing one? Write to <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>
+{% include "pages/_groups_table.html" %}
+{% endblock %}

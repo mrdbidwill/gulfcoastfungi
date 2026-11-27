@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Plate {{ plate.name }}{% endblock %}
+{% block content %}
+<div class="titlerow"><h1 class="my8">Plate {{ plate.name }} <span class="badge">{{ plate.get_status_display }}</span></h1><a class="b ml-auto" href="{% url 'plates' %}">All plates</a><a class="b" href="{% url 'plate_edit' plate.pk %}">Edit plate</a></div>
+<p class="mute">MycoMap plate: {{ plate.mycomap_plate|default:"not set" }} · {{ filled }} of 96 tubes filled{% if plate.shipped_on %} · shipped {{ plate.shipped_on|date:"M j, Y" }}{% endif %}</p>
+<div class="scroll"><table class="small"><thead><tr><th><span class="visually-hidden">Row</span></th>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in grid %}<tr><th>{{ r.row }}</th>{% for cell in r.cells %}<td class="tube">{% if cell.sp %}<a href="{% url 'specimen_edit' cell.sp.pk %}?next={{ request.path|urlencode }}" title="{{ cell.sp.submitter_name }}">{{ cell.sp.inat_id|default:"no iNat" }}</a>{% else %}<a class="mute" href="{% url 'specimen_add' %}?plate={{ plate.pk }}&amp;position={{ cell.pos }}">+</a>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% if unplaced %}<h3>In this plate, no tube position yet</h3><ul class="log">{% for s in unplaced %}<li><a href="{% url 'specimen_edit' s.pk %}">{{ s }}</a> · {{ s.get_status_display }}</li>{% endfor %}</ul>{% endif %}
+{% if plate.status == 'filling' %}<form method="post" action="{% url 'plate_ship' plate.pk %}" class="btns">{% csrf_token %}<button class="primary" type="submit">Mark plate shipped</button><span class="help">Sets today's date if none is set, and moves every "In a plate" specimen to "Shipped to the lab".</span></form>{% endif %}
+{% endblock %}

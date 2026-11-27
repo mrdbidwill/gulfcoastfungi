@@ -1,0 +1,69 @@
+# Decisions: code and structure
+
+Code and structure decisions only, dated. The site's plan, research and anything private stay in
+`~/Documents/Claude_AI/Gulf_Coast_Fungi/PLAN.md`.
+
+## 2026-11-27 — One repository, one Django site (Will, 2026-11-27 09:05)
+- The site's code moved from `Claude_AI/Gulf_Coast_Fungi/` (static pages written by `build_site.py` and
+  `build_data_pages.py`, plus a Django app for accounts, events and the tracker) into this repository: one Django site
+  that serves every page. Fresh history; nothing from the Claude_AI git repository.
+- Shape copied from fungalcharacters: `config/` (was the package `gcf`), one app per area (`accounts`, `audit`,
+  `events`, `tracking`, and `pages` for the public pages), `templates/`, `static/`, `deploy/`, `docs/`, `tools/`.
+- Quality bar in CLAUDE.md, enforced by tests and GitHub Actions. Nothing old came in as it was: each file was reviewed
+  against the bar and rewritten where it fell short (list in Website_Admin/GCF_REPO_SETUP_result.txt).
+
+## 2026-11-27 — Pages app
+- The public pages keep their text exactly; the old and new pages were compared line by line (visible text). Changes
+  on purpose: the shared disclaimer at the top and bottom of every page, a "Skip to content" link, and the footer's
+  "Updated" date now set by hand (`TEXT_UPDATED`).
+- Clean addresses: `/help/`, `/wanted/`, `/permission/`, `/connections/`, `/bench/`, `/field/`, `/about/`, `/data/`,
+  `/data/all/`, `/data/counties/`, `/data/inat-help/`. Every old `.html` address answers 301 to its new one
+  (`pages/urls.py`, `OLD_ADDRESSES`), keeping any query string. `events.html` (the unlinked static Events page)
+  redirects to `/events/`, the live Events list since 2026-11-03.
+- The Data pages read the newest dated CSV in `data/` on each request (cached per process), as the builders did.
+- The iNaturalist Help page's builder script moved, unchanged, to `static/js/inat-help.js`.
+- Brian Hunt's page is served from `hosted/` byte for byte, with the shared disclaimer added around its body as it is
+  served (`pages/hosted.py`). Its one `<style>` block is allowed by its hash on that page only.
+
+## 2026-11-27 — Content-Security-Policy without 'unsafe-inline'
+- Django's own CSP (`SECURE_CSP`, Django 6.0+): only files from this site; no inline styles or scripts. Everything that
+  pages set with `style=""` became a class in `static/gcf.css`. nginx no longer sets CSP or the other security headers;
+  Django does, so there is one source.
+
+## 2026-11-27 — Search engines (as fungalcharacters, "Search engines": honest only)
+- `sitemap.xml` (pages, upcoming public events, hosted page) named in `robots.txt`; one official address
+  (https://gulfcoastfungi.com) in every canonical link; a title and description on every page; link previews with a
+  share image (`static/og-image.png`, 1200×630); WebSite and Organization on the home page; Dataset (CC0) on the three
+  data pages. Sign-in, account and manage pages, and `/track/` lookups, carry `noindex`.
+- Search Console and Bing verification are the Website Administrator's (DNS records).
+
+## 2026-11-27 — Versions
+- Python 3.13, Django 6.1 (6.1.3). Django's supported-versions page (djangoproject.com/download, read 2026-11-27):
+  6.1 mainstream support ends April 2027, extended (security) support ends **December 2027**. Plan unchanged from
+  2026-11-01: move to 6.2 LTS after its April 2027 release (6.2 supported to April 2030).
+- PostgreSQL 17 with PostGIS 3.5 (`postgis/postgis:17-3.5`, on Docker Hub; published for amd64 only, so the Mac runs it
+  emulated). Was PostgreSQL 16 + PostGIS 3.5. Matches fungalcharacters' PostgreSQL 17; same PostGIS version as before,
+  so the restored extension needs no upgrade. Tested 2026-11-27 by restoring the newest server dump (see the report).
+- Database volume `gulfcoastfungi_pgdata` (new); the data moves by dump and restore, the old volume is not reused.
+- Every dependency pinned, including indirect ones (requirements.txt).
+
+## 2026-11-27 — Settings
+- Settings come from environment variables like fungalcharacters (`DATABASE_HOST`, `DATABASE_PASSWORD`, …) instead of
+  `DATABASE_URL`/`EMAIL_URL`. No SQLite fallback: tests run on PostgreSQL, as the server does.
+- Production: HTTPS redirect, secure cookies, HSTS (one hour to start; `SECURE_HSTS_SECONDS`), includeSubDomains.
+  HSTS preload is not set and its check (security.W021) is silenced on purpose: joining the preload list is hard to
+  undo, so it waits for Will.
+- The audit log records the visitor's address from the last X-Forwarded-For entry (the one nginx adds); the first entry
+  can be forged by the visitor.
+
+## 2026-11-27 — Tools and the one throttle
+- The iNaturalist scripts moved from `data/` to `tools/` and share one throttle (`tools/throttle.py`): 1 request a
+  second, a descriptive User-Agent, stop on HTTP 429, retry only network or server errors. A test fails if any other
+  file opens a network connection. The site itself makes no outside calls.
+
+## 2026-11-27 — Data kept off GitHub
+- `hosted/` (Brian Hunt's page) and `data/held/` (field descriptions written by others on iNaturalist; also the output
+  of `tools/inat_dna_quality.py`, which names iNaturalist users) are git-ignored and deployed from the Mac until Will
+  confirms their terms (DATA_LICENSE.md). `deploy/deploy.sh` refuses to deploy without them.
+- `data/groups.csv` keeps only the columns the Connections page shows; the old file's notes (names of people, private
+  remarks) stayed in Claude_AI.

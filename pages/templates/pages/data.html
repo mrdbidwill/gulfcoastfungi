@@ -1,0 +1,34 @@
+{% extends "pages/_data_base.html" %}{% load humanize %}
+{% block content %}{% with c=counts %}
+<h1>Baseline</h1>
+<p>Gulf Coast Fungi works in Baldwin County, Alabama. This page is the baseline: how many fungi observations on iNaturalist in the five Gulf states carry a DNA sequence today, next to the rest of the continent, so that progress can be measured against something.</p>
+
+<h2>The five Gulf states</h2>
+{% include "pages/_count_table.html" with rows=c.gulf ranked=True us_count=c.us_count star=False %}
+<p>Together the Gulf states hold <strong>{{ c.gulf_obs|intcomma }}</strong> fungi observations ({{ c.gulf_obs_pct }} of the United States) and <strong>{{ c.gulf_its|intcomma }}</strong> with an ITS barcode ({{ c.gulf_its_pct }} of the US total of {{ c.usa.dna_its|intcomma }}). Texas stands out: the most observations of the five, and only {{ c.texas_its|intcomma }} barcodes.</p>
+
+<h2>For comparison</h2>
+<div class="facts">
+<div><span class="k">United States</span> {{ c.usa.fungi_verifiable|intcomma }} fungi observations · {{ c.usa.dna_its|intcomma }} with ITS barcode ({{ c.usa.rate1 }} per 1,000)</div>
+<div><span class="k">Canada</span> {{ c.can.fungi_verifiable|intcomma }} · {{ c.can.dna_its|intcomma }} ({{ c.can.rate1 }} per 1,000)</div>
+<div><span class="k">World</span> {{ c.world.fungi_verifiable|intcomma }} · {{ c.world.dna_its|intcomma }} ({{ c.world.rate1 }} per 1,000)</div>
+<div><span class="k">Leaders</span> {% for r in c.leaders %}{{ r.place }} {{ r.dna_its|intcomma }}{% if not forloop.last %}, {% endif %}{% endfor %} · British Columbia {{ c.bc.dna_its|intcomma }}</div>
+<div><span class="k">By rate</span> {% for r in c.by_rate %}{{ r.place }} {{ r.rate0 }} per 1,000{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+</div>
+<p>Every state and province is on <a href="/data/all/">the full table</a>; every county of the five Gulf states is on <a href="/data/counties/">the county page</a> (a state name in the table above goes straight to its counties).</p>
+<p>To run your own searches — any observer, a genus or species, a date range, a place, a DNA barcode, a provisional name — see <a href="/data/inat-help/">iNaturalist Help</a>.</p>
+
+<h2>What is possible: MycoMap BC</h2>
+<p>British Columbia is the clearest recent example of what organized collecting does. Before fall 2025, fewer than 1,000 BC specimens had been sequenced for the public databases. MycoMap BC launched that fall, sponsored by the South Vancouver Island Mycological Society among others, in partnership with Mycota Lab, which sequences the province's collections free of charge. More than 100 collectors assembled about 12,000 dried, vouchered specimens by January 2026; by mid-February nearly 14,000 collections had been submitted. The first 100-plus sequences were posted to iNaturalist in the second week of January 2026, five volunteer validators reviewed them, and by March 5, 2026 the project had received 700 new sequences and begun automatic validation to keep pace. The iNaturalist project now holds more than 30,000 observations, and the province shows <strong>{{ c.bc.dna_its|intcomma }}</strong> ITS-barcoded fungi observations today, of which <strong>14,296</strong> are in the MycoMap BC project itself (project query, {{ read_on }}) — behind only California, Indiana, and Michigan among US states. Sources: <a href="https://svims.club/bc-mycomap-project-first-results" rel="noopener">SVIMS, BC MycoMap Project – First Results</a> (Jan 16, 2026); <a href="https://www.inaturalist.org/projects/mycomap-bc-a-dna-sequencing-project/journal" rel="noopener">MycoMap BC project journal on iNaturalist</a>; <a href="https://vicnews.com/2026/02/19/greater-victoria-students-help-discover-new-fungi-species-in-b-c/" rel="noopener">Victoria News, Feb 19, 2026</a>; <a href="https://www.inaturalist.org/projects/mycomap-bc-a-dna-sequencing-project" rel="noopener">MycoMap BC project page on iNaturalist</a>. Read 2026-11-03.</p>
+
+<h2>The wider movement</h2>
+<div class="facts">
+<div><span class="k">MycoMap Network</span> Mycota Lab, the Ohio Mushroom DNA Lab, FunDiS and NAMA's DNA committee together: by mid-2025 nearly 100,000 sequenced specimens documented across iNaturalist, MycoMap and Mushroom Observer, 65,000 of them individually validated; free sequencing for unlimited specimens from open network locations. Source: "Approaching Full-Scale DNA Barcoding for North American Macrofungi: Highlights from the MycoMap Network," <a href="https://msafungi.org/wp-content/uploads/2025/06/Inoculum-June-2025.pdf" rel="noopener">MSA <em>Inoculum</em>, June 2025 (PDF)</a>; <a href="https://mycomap.org/" rel="noopener">mycomap.org</a>.</div>
+<div><span class="k">Mycota Lab</span> DNA extraction, amplification and sequencing completed for over 50,000 specimens. Source: <a href="https://mycota.com/completed-projects/" rel="noopener">mycota.com</a>.</div>
+<div><span class="k">FunDiS</span> The Fungal Diversity Survey (formerly North American Mycoflora Project) issued more than 100 sequencing grants and sequenced over 8,000 specimens from forays across the US and Canada in 2018–2021; its sequencing service closed to new orders after April 30, 2021. Sources: <a href="https://www.fundis.org/our-history" rel="noopener">fundis.org, Our History</a>; <a href="https://fundis.org/start-a-project" rel="noopener">fundis.org, Start a Project</a>.</div>
+<div><span class="k">NAMA 2024 foray, on site</span> 959 sequencing reactions, 803 validated ITS sequences (83.7%); DNA extraction and PCR were done on site, sequencing finished on the road, and results were validated and posted after the event. Source: <a href="https://www.biorxiv.org/content/10.1101/2025.07.16.664919.full" rel="noopener">bioRxiv, 2025</a>.</div>
+<div><span class="k">Alabama so far</span> The Alabama Mushroom Society won a FunDiS grant in 2021 (50 specimens; nearly half undescribed or never sequenced) and sent 1,003 specimens, including its 2023 Alabama Mushroom Faire collections, under a second grant through Mycota Lab in 2023; more than 900 collections accessioned at the University of West Alabama by August 2024. Source: <a href="https://alabamamushroomsociety.org/Alabama-Fungal-Diversity-Project" rel="noopener">Alabama Mushroom Society</a>.</div>
+<div><span class="k">GenBank and UNITE</span> MycoMap sequences are deposited in NCBI GenBank once validated (NAMA 2024 report above); UNITE curates fungal ITS reference data. Neither reports counts by US state, so they are not in the table above.</div>
+</div>
+{% include "pages/_method.html" %}
+{% endwith %}{% endblock %}

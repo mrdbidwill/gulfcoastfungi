@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Events{% endblock %}
+{% block description %}Forays, drying and labeling days, and other gatherings in Baldwin County, Alabama, posted by the groups that run them.{% endblock %}
+{% block content %}
+<p class="eyebrow">Gulf Coast Fungi</p><h1 class="mt0">Events</h1>
+<p class="mute">Forays, drying and labeling days, and other gatherings posted by the groups that run them. Each listing names the group to contact.</p>
+{% for e in events %}
+<a class="case" href="{% url 'event_detail' e.pk %}"><div class="top"><span class="num">{{ e.starts_at|date:"D j M" }}</span><span>{{ e.title }}</span><span class="tag">{{ e.group.name }}</span></div>
+<div class="meta">{{ e.starts_at|date:"g:i a" }}–{{ e.ends_at|date:"g:i a" }} · {{ e.where }}</div></a>
+{% empty %}<p class="none">No events are posted yet. Check back, or write to <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>{% endfor %}
+{% endblock %}

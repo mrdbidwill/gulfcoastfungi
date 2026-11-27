@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{% if event %}Edit event{% else %}Add event{% endif %}{% endblock %}
+{% block content %}
+<h1 class="mt8">{% if event %}Edit: {{ event.title }}{% else %}Add an event{% endif %}</h1>
+<div class="alert info w640">{{ rule }}</div>
+<form class="w640" method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
+{% for f in form.visible_fields %}
+{% if f.name == 'published' %}<label class="check">{{ f }} {{ f.label }}<span class="help">{{ f.help_text }}</span></label>
+{% else %}<div class="field {% if f.errors %}error{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endif %}
+{% endfor %}{% for f in form.hidden_fields %}{{ f }}{% endfor %}
+<div class="btns"><button class="primary" type="submit">Save event</button><a class="b" href="{% url 'manage_events' %}">Cancel</a>{% if event %}<a class="b danger ml-auto" href="{% url 'event_delete' event.pk %}">Delete…</a>{% endif %}</div>
+</form>
+{% endblock %}

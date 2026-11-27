@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Your account{% endblock %}
+{% block content %}
+<h1 class="mt8">Welcome, {{ user }}</h1>
+<p>Your account is set up, but no group has made you an event planner yet. Write to <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a> if that is a mistake.</p>
+<div class="btns"><a class="b" href="/accounts/2fa/">Sign-in security</a><a class="b" href="{% url 'account_change_password' %}">Change password</a></div>
+{% endblock %}

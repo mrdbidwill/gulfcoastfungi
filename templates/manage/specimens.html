@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Specimens{% endblock %}
+{% block content %}
+<div class="titlerow"><h1 class="my8">Specimens</h1><a class="b ml-auto" href="{% url 'plates' %}">Plates</a><a class="b" href="{% url 'manage_events' %}">Events</a></div>
+<div class="subnav"><a href="?tab=open" {% if tab == 'open' %}class="on"{% endif %}>Open</a><a href="?tab=all" {% if tab == 'all' %}class="on"{% endif %}>All</a>{% for v, l in statuses %}<a href="?tab={{ v }}" {% if tab == v %}class="on"{% endif %}>{{ l }}{% for k, n in counts.items %}{% if k == v %} <span class="badge">{{ n }}</span>{% endif %}{% endfor %}</a>{% endfor %}</div>
+<form method="get" class="btns"><input type="hidden" name="tab" value="{{ tab }}"><input class="w320" name="q" value="{{ q }}" placeholder="iNat number, name, email or plate"><button type="submit">Search</button></form>
+<div class="scroll"><table><thead><tr><th>iNat</th><th>Sent by</th><th>Status</th><th>Plate · tube</th><th>Updated</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
+{% for s in specimens %}<tr><td class="num">{% if s.inat_id %}<a href="{{ s.inat_url }}" rel="noopener">{{ s.inat_id }}</a>{% else %}<span class="mute">none yet</span>{% endif %}</td>
+<td>{{ s.submitter_name }}{% if s.submitter_email %}<br><span class="mute fs14">{{ s.submitter_email }}</span>{% endif %}</td>
+<td><span class="badge {% if s.status == 'posted' %}ok{% endif %}">{{ s.get_status_display }}</span></td>
+<td>{% if s.plate %}<a href="{% url 'plate_detail' s.plate.pk %}">{{ s.plate.name }}</a>{% if s.position %} · {{ s.position }}{% endif %}{% else %}—{% endif %}</td>
+<td class="num">{{ s.updated_at|date:"M j, Y" }}</td><td><a href="{% url 'specimen_edit' s.pk %}">Edit</a></td></tr>
+{% empty %}<tr><td colspan="6" class="none">Nothing here yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="btns"><a class="b primary" href="{% url 'specimen_add' %}">+ Add specimen</a></div>
+{% endblock %}

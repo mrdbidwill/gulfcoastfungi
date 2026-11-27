@@ -1,0 +1,45 @@
+# Local development on the Mac. Open http://localhost:8010/   Email inbox (Mailpit): http://localhost:8035/
+# (8000/8025 are fungalcharacters' local stack.)
+name: gulfcoastfungi-dev
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64   # the image is published for amd64 only (the server's platform); emulated on Apple silicon
+    environment:
+      POSTGRES_DB: gulfcoastfungi
+      POSTGRES_USER: gulfcoastfungi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gulfcoastfungi -d gulfcoastfungi"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    command: sh -c "python manage.py migrate --noinput && python manage.py createcachetable && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-dev-only-not-secret}
+      MFA_REQUIRED: "0"
+      DATABASE_HOST: db
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-localdev}
+      EMAIL_HOST: mail
+      EMAIL_PORT: "1025"
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:8010:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+  # Every message the site sends lands here instead of being delivered.
+  mail:
+    image: axllent/mailpit:v1.34.0
+    ports:
+      - "127.0.0.1:8035:8025"
+volumes:
+  pgdata:

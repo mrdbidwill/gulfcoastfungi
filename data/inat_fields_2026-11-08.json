@@ -1,0 +1,3047 @@
+{
+ "read_on": "2026-11-08",
+ "min_values": 1000,
+ "keywords": [
+  "DNA",
+  "Barcode",
+  "Provisional",
+  "Voucher",
+  "Fungarium",
+  "Herbarium",
+  "Accession",
+  "GenBank",
+  "Mushroom Observer",
+  "MycoMap",
+  "Mycoflora",
+  "FunDiS",
+  "Microscop",
+  "Spore",
+  "Substrate",
+  "Host",
+  "Habitat",
+  "Sequence",
+  "Collector",
+  "Collection",
+  "Specimen",
+  "Odor",
+  "KOH",
+  "Chemical",
+  "Associated",
+  "Mycorrhiz",
+  "Fluoresc",
+  "Sanger",
+  "Nanopore",
+  "ITS",
+  "LSU",
+  "TEF",
+  "RPB",
+  "BOLD",
+  "UNITE",
+  "Fungal",
+  "Fungus",
+  "Mushroom",
+  "Myco",
+  "Interaction",
+  "Growing on",
+  "Tree",
+  "Wood",
+  "Cap",
+  "Gill",
+  "Stipe",
+  "Pores",
+  "Bruising",
+  "Spore print",
+  "Field slip",
+  "Field number",
+  "Catalog",
+  "Duplicate",
+  "Slime",
+  "Lichen",
+  "Number",
+  "Notes"
+ ],
+ "fields": [
+  {
+   "id": 7498,
+   "name": "Habitat (s Afr)",
+   "datatype": "text",
+   "fungi_count": 43288
+  },
+  {
+   "id": 3126,
+   "name": "Interaction->Visited flower of",
+   "datatype": "taxon",
+   "fungi_count": 1457
+  },
+  {
+   "id": 6586,
+   "name": "Host Plant ID",
+   "datatype": "taxon",
+   "fungi_count": 61411
+  },
+  {
+   "id": 10,
+   "name": "Habitat",
+   "datatype": "text",
+   "fungi_count": 52492
+  },
+  {
+   "id": 1162,
+   "name": "Voucher Specimen Taken",
+   "datatype": "text",
+   "fungi_count": 239999
+  },
+  {
+   "id": 7807,
+   "name": "Name of Associated Plant",
+   "datatype": "taxon",
+   "fungi_count": 2577
+  },
+  {
+   "id": 2863,
+   "name": "Voucher Number(s)",
+   "datatype": "text",
+   "fungi_count": 229561
+  },
+  {
+   "id": 12724,
+   "name": "Place of Observation (Site Number)",
+   "datatype": "text",
+   "fungi_count": 5616
+  },
+  {
+   "id": 5005,
+   "name": "Mushroom Observer URL",
+   "datatype": "text",
+   "fungi_count": 193953
+  },
+  {
+   "id": 2330,
+   "name": "DNA Barcode ITS",
+   "datatype": "dna",
+   "fungi_count": 196865
+  },
+  {
+   "id": 9864,
+   "name": "MycoMap BLAST Results",
+   "datatype": "text",
+   "fungi_count": 170017
+  },
+  {
+   "id": 6426,
+   "name": "Fungus Substrate/Host",
+   "datatype": "text",
+   "fungi_count": 164730
+  },
+  {
+   "id": 47,
+   "name": "Host",
+   "datatype": "taxon",
+   "fungi_count": 32021
+  },
+  {
+   "id": 1711,
+   "name": "Associated species with names lookup",
+   "datatype": "taxon",
+   "fungi_count": 22957
+  },
+  {
+   "id": 10109,
+   "name": "Trace Files (Raw DNA Data)",
+   "datatype": "text",
+   "fungi_count": 162958
+  },
+  {
+   "id": 16701,
+   "name": "Sequencing technology",
+   "datatype": "text",
+   "fungi_count": 162492
+  },
+  {
+   "id": 1718,
+   "name": "Associated observation",
+   "datatype": "text",
+   "fungi_count": 9728
+  },
+  {
+   "id": 6425,
+   "name": "Fungus Habitat",
+   "datatype": "text",
+   "fungi_count": 147645
+  },
+  {
+   "id": 254,
+   "name": "Host plant",
+   "datatype": "taxon",
+   "fungi_count": 26361
+  },
+  {
+   "id": 9051,
+   "name": "Collector's name",
+   "datatype": "text",
+   "fungi_count": 111259
+  },
+  {
+   "id": 17991,
+   "name": "Pollination interaction",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 20740,
+   "name": "Barcode Inferred Species or Name",
+   "datatype": "text",
+   "fungi_count": 98395
+  },
+  {
+   "id": 10675,
+   "name": "Provisional Species Name",
+   "datatype": "text",
+   "fungi_count": 95294
+  },
+  {
+   "id": 297,
+   "name": "Number of individuals",
+   "datatype": "numeric",
+   "fungi_count": 2401
+  },
+  {
+   "id": 15425,
+   "name": "Microscopy Performed",
+   "datatype": "text",
+   "fungi_count": 20179
+  },
+  {
+   "id": 53,
+   "name": "Original Collector / Observer",
+   "datatype": "text",
+   "fungi_count": 2021
+  },
+  {
+   "id": 5006,
+   "name": "Mushroom Observer Consensus Name",
+   "datatype": "text",
+   "fungi_count": 75202
+  },
+  {
+   "id": 156,
+   "name": "Notes",
+   "datatype": "text",
+   "fungi_count": 3625
+  },
+  {
+   "id": 6609,
+   "name": "Name of Host Plant",
+   "datatype": "text",
+   "fungi_count": 2416
+  },
+  {
+   "id": 3173,
+   "name": "Kereru food tree",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 6428,
+   "name": "Specimen kept?",
+   "datatype": "text",
+   "fungi_count": 56133
+  },
+  {
+   "id": 12550,
+   "name": "EwA - Host Documentation",
+   "datatype": "taxon",
+   "fungi_count": 9206
+  },
+  {
+   "id": 2926,
+   "name": "Number of Leaves",
+   "datatype": "numeric",
+   "fungi_count": 1
+  },
+  {
+   "id": 9675,
+   "name": "Survey Notes",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 1374,
+   "name": "General Habitat",
+   "datatype": "text",
+   "fungi_count": 24044
+  },
+  {
+   "id": 3134,
+   "name": "Interaction->Preyed on",
+   "datatype": "taxon",
+   "fungi_count": 36
+  },
+  {
+   "id": 86,
+   "name": "Collector Field Number",
+   "datatype": "text",
+   "fungi_count": 6419
+  },
+  {
+   "id": 5520,
+   "name": "Original Collector/Observer",
+   "datatype": "text",
+   "fungi_count": 331
+  },
+  {
+   "id": 6427,
+   "name": "Collection number of specimen",
+   "datatype": "text",
+   "fungi_count": 44147
+  },
+  {
+   "id": 7582,
+   "name": "Substrate — Fungi",
+   "datatype": "text",
+   "fungi_count": 44749
+  },
+  {
+   "id": 16859,
+   "name": "MykIS-substrat/-wirt",
+   "datatype": "taxon",
+   "fungi_count": 43049
+  },
+  {
+   "id": 32,
+   "name": "Associated species",
+   "datatype": "text",
+   "fungi_count": 2023
+  },
+  {
+   "id": 1855,
+   "name": "Observation notes",
+   "datatype": "text",
+   "fungi_count": 186
+  },
+  {
+   "id": 7555,
+   "name": "Genbank Accession Number",
+   "datatype": "text",
+   "fungi_count": 36616
+  },
+  {
+   "id": 10341,
+   "name": "units for stemDiameter or stemCircumference",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 20471,
+   "name": "Voucher Specimen Taken?",
+   "datatype": "text",
+   "fungi_count": 33752
+  },
+  {
+   "id": 1794,
+   "name": "Number of adults counting birds",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 1795,
+   "name": "Number of children counting birds",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 12880,
+   "name": "Number of Individuals Recorded",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 945,
+   "name": "Specimen ID",
+   "datatype": "text",
+   "fungi_count": 2746
+  },
+  {
+   "id": 88,
+   "name": "Captive",
+   "datatype": "text",
+   "fungi_count": 377
+  },
+  {
+   "id": 81,
+   "name": "Specimen Condition",
+   "datatype": "text",
+   "fungi_count": 480
+  },
+  {
+   "id": 6130,
+   "name": "Specimen",
+   "datatype": "text",
+   "fungi_count": 2423
+  },
+  {
+   "id": 456,
+   "name": "Collectors Name",
+   "datatype": "text",
+   "fungi_count": 16918
+  },
+  {
+   "id": 9539,
+   "name": "Herbarium Name",
+   "datatype": "text",
+   "fungi_count": 29176
+  },
+  {
+   "id": 7459,
+   "name": "Visiting a flower of: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 35
+  },
+  {
+   "id": 9540,
+   "name": "Herbarium Catalog Number",
+   "datatype": "text",
+   "fungi_count": 28894
+  },
+  {
+   "id": 499,
+   "name": "Insect Host Plant",
+   "datatype": "taxon",
+   "fungi_count": 17
+  },
+  {
+   "id": 82,
+   "name": "Number of Specimens",
+   "datatype": "numeric",
+   "fungi_count": 302
+  },
+  {
+   "id": 3347,
+   "name": "Accession Number",
+   "datatype": "text",
+   "fungi_count": 14552
+  },
+  {
+   "id": 8846,
+   "name": "Passive Partner to: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 176
+  },
+  {
+   "id": 6132,
+   "name": "Additional notes of interest",
+   "datatype": "text",
+   "fungi_count": 3545
+  },
+  {
+   "id": 8257,
+   "name": "Voucher Number",
+   "datatype": "text",
+   "fungi_count": 22041
+  },
+  {
+   "id": 6125,
+   "name": "habitat, ecology",
+   "datatype": "text",
+   "fungi_count": 3884
+  },
+  {
+   "id": 2527,
+   "name": "Number of Observers",
+   "datatype": "numeric",
+   "fungi_count": 9
+  },
+  {
+   "id": 10612,
+   "name": "MycoMap Project Link",
+   "datatype": "text",
+   "fungi_count": 22453
+  },
+  {
+   "id": 14970,
+   "name": "Interactions",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 13423,
+   "name": "EwA - Field Notes",
+   "datatype": "text",
+   "fungi_count": 2734
+  },
+  {
+   "id": 14940,
+   "name": "Number of Arms",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 14942,
+   "name": "Saguaro Habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 450,
+   "name": "Collector",
+   "datatype": "text",
+   "fungi_count": 4226
+  },
+  {
+   "id": 11111,
+   "name": "Pollinator habitat (ESNPS), Primary",
+   "datatype": "text",
+   "fungi_count": 49
+  },
+  {
+   "id": 1747,
+   "name": "Bird using habitat",
+   "datatype": "text",
+   "fungi_count": 1447
+  },
+  {
+   "id": 189,
+   "name": "Lichen substrate",
+   "datatype": "text",
+   "fungi_count": 19912
+  },
+  {
+   "id": 10718,
+   "name": "Type of roadside habitat",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 4191,
+   "name": "GenBank number (URL)",
+   "datatype": "text",
+   "fungi_count": 19583
+  },
+  {
+   "id": 1494,
+   "name": "Local Habitat Description",
+   "datatype": "text",
+   "fungi_count": 144
+  },
+  {
+   "id": 7524,
+   "name": "Physical substrate (what it is growing on)",
+   "datatype": "text",
+   "fungi_count": 4232
+  },
+  {
+   "id": 5992,
+   "name": "Number Inds",
+   "datatype": "numeric",
+   "fungi_count": 19
+  },
+  {
+   "id": 706,
+   "name": "Urban Habitat Type",
+   "datatype": "text",
+   "fungi_count": 152
+  },
+  {
+   "id": 16811,
+   "name": "Sequence Validator",
+   "datatype": "text",
+   "fungi_count": 18727
+  },
+  {
+   "id": 1771,
+   "name": "Cover (%) of woody vegetation 5–10 m high",
+   "datatype": "text",
+   "fungi_count": 1363
+  },
+  {
+   "id": 1772,
+   "name": "Cover (%) of woody vegetation >10 m high",
+   "datatype": "text",
+   "fungi_count": 1360
+  },
+  {
+   "id": 3882,
+   "name": "Galiano Habitat",
+   "datatype": "text",
+   "fungi_count": 1781
+  },
+  {
+   "id": 3133,
+   "name": "Interaction->Preyed upon by",
+   "datatype": "taxon",
+   "fungi_count": 5
+  },
+  {
+   "id": 699,
+   "name": "Habitat where the animal was found",
+   "datatype": "text",
+   "fungi_count": 33
+  },
+  {
+   "id": 1770,
+   "name": "Cover (%) of woody vegetation 2–5 m high",
+   "datatype": "numeric",
+   "fungi_count": 1213
+  },
+  {
+   "id": 80,
+   "name": "Specimen Remarks",
+   "datatype": "text",
+   "fungi_count": 350
+  },
+  {
+   "id": 8463,
+   "name": "Plant-Animal Interactions",
+   "datatype": "text",
+   "fungi_count": 10
+  },
+  {
+   "id": 7460,
+   "name": "Eating: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 66
+  },
+  {
+   "id": 1156,
+   "name": "Number of individuals spotted",
+   "datatype": "numeric",
+   "fungi_count": 14
+  },
+  {
+   "id": 6029,
+   "name": "Captive/cultivated",
+   "datatype": "text",
+   "fungi_count": 461
+  },
+  {
+   "id": 6094,
+   "name": "specimen comments",
+   "datatype": "text",
+   "fungi_count": 1990
+  },
+  {
+   "id": 9177,
+   "name": "ORAA: Habitat",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 3125,
+   "name": "Interaction->Flower visited by",
+   "datatype": "taxon",
+   "fungi_count": 19
+  },
+  {
+   "id": 20509,
+   "name": "Interaction -> behaviour",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 20328,
+   "name": "Interaction -> plant part",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 20511,
+   "name": "Interaction -> animal life cycle stage",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 9543,
+   "name": "MyCoPortal Link",
+   "datatype": "text",
+   "fungi_count": 14854
+  },
+  {
+   "id": 2682,
+   "name": "Associated With",
+   "datatype": "taxon",
+   "fungi_count": 636
+  },
+  {
+   "id": 914,
+   "name": "Number observed",
+   "datatype": "text",
+   "fungi_count": 34
+  },
+  {
+   "id": 9180,
+   "name": "ORAA: Specimen Discovery",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 8766,
+   "name": "Plant-Animal Interactions: Link to associated observations",
+   "datatype": "text",
+   "fungi_count": 408
+  },
+  {
+   "id": 15976,
+   "name": "Notes — Macrofungi",
+   "datatype": "text",
+   "fungi_count": 14079
+  },
+  {
+   "id": 7464,
+   "name": "Associated with: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 318
+  },
+  {
+   "id": 12683,
+   "name": "Interaction confidence (APOID)",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 15980,
+   "name": "Collection Permit - CA FunDiS",
+   "datatype": "text",
+   "fungi_count": 13564
+  },
+  {
+   "id": 796,
+   "name": "General Habitat Description",
+   "datatype": "text",
+   "fungi_count": 286
+  },
+  {
+   "id": 8000,
+   "name": "Specimen kept? Australasia",
+   "datatype": "text",
+   "fungi_count": 13144
+  },
+  {
+   "id": 96,
+   "name": "Museum number",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 10614,
+   "name": "MycoMap Importance Index - State",
+   "datatype": "text",
+   "fungi_count": 12879
+  },
+  {
+   "id": 3136,
+   "name": "Interaction->Herbivore of",
+   "datatype": "taxon",
+   "fungi_count": 33
+  },
+  {
+   "id": 20686,
+   "name": "MykIS-ITS-Sequenz",
+   "datatype": "text",
+   "fungi_count": 12373
+  },
+  {
+   "id": 11961,
+   "name": "Head Capsule Visible?",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 6136,
+   "name": "habitat.",
+   "datatype": "text",
+   "fungi_count": 2096
+  },
+  {
+   "id": 14513,
+   "name": "Tree Health Ranking",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 3517,
+   "name": "Band Number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 816,
+   "name": "Number of males",
+   "datatype": "numeric",
+   "fungi_count": 18
+  },
+  {
+   "id": 18006,
+   "name": "Fungarium Accession Location (On MycoPortal)",
+   "datatype": "text",
+   "fungi_count": 11653
+  },
+  {
+   "id": 821,
+   "name": "Number of females",
+   "datatype": "numeric",
+   "fungi_count": 18
+  },
+  {
+   "id": 3805,
+   "name": "Dead individuals (number)",
+   "datatype": "numeric",
+   "fungi_count": 19
+  },
+  {
+   "id": 5432,
+   "name": "Interaction->Visited plant",
+   "datatype": "taxon",
+   "fungi_count": 55
+  },
+  {
+   "id": 8339,
+   "name": "OBA Collection Method",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 2487,
+   "name": "Odor",
+   "datatype": "text",
+   "fungi_count": 10605
+  },
+  {
+   "id": 1229,
+   "name": "Hábitat",
+   "datatype": "text",
+   "fungi_count": 52492
+  },
+  {
+   "id": 1050,
+   "name": "Ecological interaction",
+   "datatype": "text",
+   "fungi_count": 291
+  },
+  {
+   "id": 14213,
+   "name": "Phylogenetic Tree",
+   "datatype": "text",
+   "fungi_count": 10377
+  },
+  {
+   "id": 9949,
+   "name": "Culturally Significant Tree",
+   "datatype": "numeric",
+   "fungi_count": 5
+  },
+  {
+   "id": 2539,
+   "name": "Ecol202 invertebrate habitat type",
+   "datatype": "text",
+   "fungi_count": 1338
+  },
+  {
+   "id": 9947,
+   "name": "Tree Health--DPRD",
+   "datatype": "numeric",
+   "fungi_count": 5
+  },
+  {
+   "id": 9950,
+   "name": "Ash Tree Health--Required if Ash*",
+   "datatype": "numeric",
+   "fungi_count": 5
+  },
+  {
+   "id": 3887,
+   "name": "Physical substrate",
+   "datatype": "text",
+   "fungi_count": 3289
+  },
+  {
+   "id": 9117,
+   "name": "General Terrestrial Habitat",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 9116,
+   "name": "General Aquatic Habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 135,
+   "name": "Substrate",
+   "datatype": "text",
+   "fungi_count": 588
+  },
+  {
+   "id": 1894,
+   "name": "second associated species with names lookup",
+   "datatype": "taxon",
+   "fungi_count": 7507
+  },
+  {
+   "id": 34,
+   "name": "Tree",
+   "datatype": "text",
+   "fungi_count": 205
+  },
+  {
+   "id": 3236,
+   "name": "Estimated Tree Height (ft)",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 14594,
+   "name": "Number of Individuals Observed:",
+   "datatype": "numeric",
+   "fungi_count": 35
+  },
+  {
+   "id": 11112,
+   "name": "Pollinator habitat (ESNPS), Secondary",
+   "datatype": "text",
+   "fungi_count": 17
+  },
+  {
+   "id": 14349,
+   "name": "Transect Number:",
+   "datatype": "numeric",
+   "fungi_count": 34
+  },
+  {
+   "id": 11447,
+   "name": "Fungi and Lichen: Substrate",
+   "datatype": "text",
+   "fungi_count": 1103
+  },
+  {
+   "id": 7617,
+   "name": "Collection #",
+   "datatype": "text",
+   "fungi_count": 8426
+  },
+  {
+   "id": 6062,
+   "name": "species interaction",
+   "datatype": "text",
+   "fungi_count": 301
+  },
+  {
+   "id": 16151,
+   "name": "Associated Mammal",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 13207,
+   "name": "Optional - Tree Size",
+   "datatype": "text",
+   "fungi_count": 65
+  },
+  {
+   "id": 15771,
+   "name": "DNA Barcode ITS #2",
+   "datatype": "text",
+   "fungi_count": 8647
+  },
+  {
+   "id": 5781,
+   "name": "Fungi spore print",
+   "datatype": "text",
+   "fungi_count": 8458
+  },
+  {
+   "id": 2903,
+   "name": "Number of juveniles",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 15977,
+   "name": "Odor — Macrofungi",
+   "datatype": "text",
+   "fungi_count": 8289
+  },
+  {
+   "id": 14818,
+   "name": "Interaction with plant?",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 4426,
+   "name": "Surrounding Habitat Type",
+   "datatype": "text",
+   "fungi_count": 366
+  },
+  {
+   "id": 9964,
+   "name": "Collection Site Description",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 11364,
+   "name": "Associated Pollinator",
+   "datatype": "taxon",
+   "fungi_count": 3
+  },
+  {
+   "id": 13538,
+   "name": "Habitat or Substrate",
+   "datatype": "text",
+   "fungi_count": 7853
+  },
+  {
+   "id": 1163,
+   "name": "Hodges Number",
+   "datatype": "numeric",
+   "fungi_count": 1
+  },
+  {
+   "id": 5252,
+   "name": "habitat of observation",
+   "datatype": "text",
+   "fungi_count": 432
+  },
+  {
+   "id": 18375,
+   "name": "Host Plant Genus",
+   "datatype": "taxon",
+   "fungi_count": 7008
+  },
+  {
+   "id": 5674,
+   "name": "DNA barcode sequence (cut and paste your longest sequence from DNA subway (this will most often be the consensus sequence))",
+   "datatype": "dna",
+   "fungi_count": 1612
+  },
+  {
+   "id": 16594,
+   "name": "FUNDIS Tag Number",
+   "datatype": "text",
+   "fungi_count": 7821
+  },
+  {
+   "id": 2828,
+   "name": "Record number",
+   "datatype": "numeric",
+   "fungi_count": 116
+  },
+  {
+   "id": 1673,
+   "name": "Insect-Host Plant Interaction",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 17912,
+   "name": "2nd Mycomap BLAST",
+   "datatype": "text",
+   "fungi_count": 7628
+  },
+  {
+   "id": 10749,
+   "name": "Same specimen over time",
+   "datatype": "text",
+   "fungi_count": 200
+  },
+  {
+   "id": 1752,
+   "name": "Simple habitat",
+   "datatype": "text",
+   "fungi_count": 3
+  },
+  {
+   "id": 2407,
+   "name": "host to Stamnaria sp. / Titaeospora eq.",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 7461,
+   "name": "Parasitizing: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 986
+  },
+  {
+   "id": 5991,
+   "name": "Captive = C or Wild = W",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 4299,
+   "name": "Barcode Quality",
+   "datatype": "text",
+   "fungi_count": 1343
+  },
+  {
+   "id": 5043,
+   "name": "KOH Reaction – Macrofungi",
+   "datatype": "text",
+   "fungi_count": 7287
+  },
+  {
+   "id": 11445,
+   "name": "Landscape Burn Severity: Tree Leaves",
+   "datatype": "text",
+   "fungi_count": 436
+  },
+  {
+   "id": 55,
+   "name": "Field number",
+   "datatype": "text",
+   "fungi_count": 4756
+  },
+  {
+   "id": 20380,
+   "name": "Tree Size Category",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 15565,
+   "name": "host tree species",
+   "datatype": "text",
+   "fungi_count": 957
+  },
+  {
+   "id": 9611,
+   "name": "Habitat - Fungi",
+   "datatype": "text",
+   "fungi_count": 6823
+  },
+  {
+   "id": 4790,
+   "name": "Number of Living Adults",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 15679,
+   "name": "Tree hollow",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 592,
+   "name": "Tree Use",
+   "datatype": "text",
+   "fungi_count": 5
+  },
+  {
+   "id": 2615,
+   "name": "Description of habitat",
+   "datatype": "text",
+   "fungi_count": 1895
+  },
+  {
+   "id": 1948,
+   "name": "Number of adults (if known)",
+   "datatype": "text",
+   "fungi_count": 77
+  },
+  {
+   "id": 10820,
+   "name": "Lab Section Numbers",
+   "datatype": "text",
+   "fungi_count": 826
+  },
+  {
+   "id": 20329,
+   "name": "Interaction -> flower color",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 2919,
+   "name": "Number Seen",
+   "datatype": "text",
+   "fungi_count": 81
+  },
+  {
+   "id": 15623,
+   "name": "Duplicates Observation",
+   "datatype": "text",
+   "fungi_count": 581
+  },
+  {
+   "id": 1209,
+   "name": "Associated Collector",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 19,
+   "name": "Tag number",
+   "datatype": "text",
+   "fungi_count": 31
+  },
+  {
+   "id": 15818,
+   "name": "growing site on the tree",
+   "datatype": "text",
+   "fungi_count": 9
+  },
+  {
+   "id": 9215,
+   "name": "Habitat general",
+   "datatype": "text",
+   "fungi_count": 136
+  },
+  {
+   "id": 7437,
+   "name": "Specimen Herbarium/Museum Voucher Number: (CREW)",
+   "datatype": "text",
+   "fungi_count": 15
+  },
+  {
+   "id": 4878,
+   "name": "Habitat (small-scale)",
+   "datatype": "text",
+   "fungi_count": 532
+  },
+  {
+   "id": 5340,
+   "name": "Threats to the species and habitat",
+   "datatype": "text",
+   "fungi_count": 65
+  },
+  {
+   "id": 17159,
+   "name": "Saxicolous lichen rock type (S Afr)",
+   "datatype": "text",
+   "fungi_count": 5965
+  },
+  {
+   "id": 11526,
+   "name": "Number of individual plants",
+   "datatype": "text",
+   "fungi_count": 5
+  },
+  {
+   "id": 4787,
+   "name": "Mussel Collection Method",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 8036,
+   "name": "Collector:",
+   "datatype": "text",
+   "fungi_count": 88
+  },
+  {
+   "id": 18534,
+   "name": "Type of Mammal Interaction",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 13950,
+   "name": "Tree Health Condition",
+   "datatype": "text",
+   "fungi_count": 196
+  },
+  {
+   "id": 6168,
+   "name": "DNA sequencing tube # (forward read)",
+   "datatype": "text",
+   "fungi_count": 1049
+  },
+  {
+   "id": 6169,
+   "name": "DNA sequencing tube # (reverse read)",
+   "datatype": "text",
+   "fungi_count": 1047
+  },
+  {
+   "id": 4789,
+   "name": "Number of Dead Shells",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 3829,
+   "name": "Parasite Host",
+   "datatype": "taxon",
+   "fungi_count": 1332
+  },
+  {
+   "id": 13525,
+   "name": "KOH Reaction",
+   "datatype": "text",
+   "fungi_count": 5383
+  },
+  {
+   "id": 4402,
+   "name": "Number of adult males",
+   "datatype": "numeric",
+   "fungi_count": 34
+  },
+  {
+   "id": 1502,
+   "name": "Habitat (other)",
+   "datatype": "text",
+   "fungi_count": 65
+  },
+  {
+   "id": 17926,
+   "name": "Fungus or Lichen substrate/host",
+   "datatype": "text",
+   "fungi_count": 5314
+  },
+  {
+   "id": 5628,
+   "name": "Number of observed individuals",
+   "datatype": "text",
+   "fungi_count": 147
+  },
+  {
+   "id": 1906,
+   "name": "PDD voucher number",
+   "datatype": "text",
+   "fungi_count": 5201
+  },
+  {
+   "id": 593,
+   "name": "What tree species?",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 2482,
+   "name": "Vegetation surrounding fungus",
+   "datatype": "text",
+   "fungi_count": 4999
+  },
+  {
+   "id": 2766,
+   "name": "Number of species observed",
+   "datatype": "numeric",
+   "fungi_count": 473
+  },
+  {
+   "id": 2858,
+   "name": "Specimen collected?",
+   "datatype": "text",
+   "fungi_count": 924
+  },
+  {
+   "id": 14649,
+   "name": "spider-plant interaction",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 195,
+   "name": "Collection institution",
+   "datatype": "text",
+   "fungi_count": 110
+  },
+  {
+   "id": 14524,
+   "name": "DNA Barcode LSU",
+   "datatype": "dna",
+   "fungi_count": 4895
+  },
+  {
+   "id": 20407,
+   "name": "Number of Animals Recorded",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 7913,
+   "name": "Monarch Notes",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 9768,
+   "name": "Microscopy included?",
+   "datatype": "text",
+   "fungi_count": 775
+  },
+  {
+   "id": 14161,
+   "name": "Optional - Access to water",
+   "datatype": "text",
+   "fungi_count": 3
+  },
+  {
+   "id": 4403,
+   "name": "Number of adult females",
+   "datatype": "numeric",
+   "fungi_count": 34
+  },
+  {
+   "id": 1464,
+   "name": "Group Number",
+   "datatype": "text",
+   "fungi_count": 160
+  },
+  {
+   "id": 12598,
+   "name": "Tree canopy symptoms",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 2245,
+   "name": "Other Notes",
+   "datatype": "text",
+   "fungi_count": 598
+  },
+  {
+   "id": 4958,
+   "name": "Host Observation",
+   "datatype": "text",
+   "fungi_count": 1330
+  },
+  {
+   "id": 4934,
+   "name": "Sex of specimen",
+   "datatype": "text",
+   "fungi_count": 4
+  },
+  {
+   "id": 8277,
+   "name": "Notes (mussels)",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 2134,
+   "name": "Approximate Number of Individuals",
+   "datatype": "numeric",
+   "fungi_count": 3
+  },
+  {
+   "id": 2698,
+   "name": "Method of capture (insects)",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 3316,
+   "name": "Associated plant species",
+   "datatype": "text",
+   "fungi_count": 9
+  },
+  {
+   "id": 16381,
+   "name": "Yard - Habitat Type",
+   "datatype": "text",
+   "fungi_count": 98
+  },
+  {
+   "id": 9128,
+   "name": "Number of jellies",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 7916,
+   "name": "Milkweed Notes",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 12419,
+   "name": "Fall Section Number",
+   "datatype": "text",
+   "fungi_count": 841
+  },
+  {
+   "id": 6516,
+   "name": "Soil Map Unit",
+   "datatype": "text",
+   "fungi_count": 28
+  },
+  {
+   "id": 176,
+   "name": "Collection identifier",
+   "datatype": "text",
+   "fungi_count": 2515
+  },
+  {
+   "id": 8456,
+   "name": "Number present",
+   "datatype": "text",
+   "fungi_count": 9
+  },
+  {
+   "id": 10615,
+   "name": "MycoMap Importance Index - North America",
+   "datatype": "text",
+   "fungi_count": 4363
+  },
+  {
+   "id": 10613,
+   "name": "MycoMap Importance Index - Regional",
+   "datatype": "text",
+   "fungi_count": 4358
+  },
+  {
+   "id": 15523,
+   "name": "Height on tree etc (m)",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 6736,
+   "name": "collection made?",
+   "datatype": "text",
+   "fungi_count": 879
+  },
+  {
+   "id": 14558,
+   "name": "Main underwater habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 1949,
+   "name": "Number of young (if known)",
+   "datatype": "numeric",
+   "fungi_count": 33
+  },
+  {
+   "id": 14559,
+   "name": "Dominant underwater substrate",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 3146,
+   "name": "Interaction->Scavenged carcass of",
+   "datatype": "taxon",
+   "fungi_count": 6
+  },
+  {
+   "id": 1197,
+   "name": "Habitat (General)",
+   "datatype": "text",
+   "fungi_count": 697
+  },
+  {
+   "id": 4632,
+   "name": "MPG number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 10598,
+   "name": "Number of flowering individuals",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 1324,
+   "name": "Tree Condition",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 1548,
+   "name": "Habitat Notes",
+   "datatype": "text",
+   "fungi_count": 266
+  },
+  {
+   "id": 20283,
+   "name": "Plankton habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 797,
+   "name": "Herbarium",
+   "datatype": "text",
+   "fungi_count": 1766
+  },
+  {
+   "id": 15178,
+   "name": "Notas Extra | Notes",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 7710,
+   "name": "Associated Species List",
+   "datatype": "text",
+   "fungi_count": 3927
+  },
+  {
+   "id": 4309,
+   "name": "third associated species with names lookup",
+   "datatype": "taxon",
+   "fungi_count": 3731
+  },
+  {
+   "id": 3137,
+   "name": "Interaction->Parasite of",
+   "datatype": "taxon",
+   "fungi_count": 726
+  },
+  {
+   "id": 20379,
+   "name": "Tree Health Rating",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 1323,
+   "name": "Tree Diameter",
+   "datatype": "numeric",
+   "fungi_count": 6
+  },
+  {
+   "id": 690,
+   "name": "Habitat type",
+   "datatype": "text",
+   "fungi_count": 13
+  },
+  {
+   "id": 21888,
+   "name": "Where is the plant growing?",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 15089,
+   "name": "Live Specimen",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 6664,
+   "name": "Spécimen conservé",
+   "datatype": "text",
+   "fungi_count": 266
+  },
+  {
+   "id": 1706,
+   "name": "Minimum number of individuals",
+   "datatype": "numeric",
+   "fungi_count": 5
+  },
+  {
+   "id": 3138,
+   "name": "Interaction->Parasitised by",
+   "datatype": "taxon",
+   "fungi_count": 30
+  },
+  {
+   "id": 1708,
+   "name": "Number of individuals NZ",
+   "datatype": "numeric",
+   "fungi_count": 8
+  },
+  {
+   "id": 207,
+   "name": "Habitat where found",
+   "datatype": "text",
+   "fungi_count": 50
+  },
+  {
+   "id": 6665,
+   "name": "Description de l'habitat et/ou Substrat",
+   "datatype": "text",
+   "fungi_count": 266
+  },
+  {
+   "id": 6669,
+   "name": "Fungi Cap Features",
+   "datatype": "text",
+   "fungi_count": 3541
+  },
+  {
+   "id": 11818,
+   "name": "Line Number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 17919,
+   "name": "Habitat Use",
+   "datatype": "text",
+   "fungi_count": 34
+  },
+  {
+   "id": 1818,
+   "name": "FUNNZ number",
+   "datatype": "text",
+   "fungi_count": 3528
+  },
+  {
+   "id": 15511,
+   "name": "Photo Number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 7463,
+   "name": "Attached to: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 459
+  },
+  {
+   "id": 2189,
+   "name": "Notes and Comments",
+   "datatype": "text",
+   "fungi_count": 7
+  },
+  {
+   "id": 2402,
+   "name": "Substrate of Fungus",
+   "datatype": "text",
+   "fungi_count": 3423
+  },
+  {
+   "id": 6506,
+   "name": "Voucher collected?",
+   "datatype": "text",
+   "fungi_count": 118
+  },
+  {
+   "id": 12299,
+   "name": "EREN Lichen tree diameter-centimeters",
+   "datatype": "numeric",
+   "fungi_count": 1516
+  },
+  {
+   "id": 12300,
+   "name": "EREN Lichen tree species",
+   "datatype": "text",
+   "fungi_count": 1522
+  },
+  {
+   "id": 12298,
+   "name": "EREN Lichen air quality index score",
+   "datatype": "numeric",
+   "fungi_count": 1511
+  },
+  {
+   "id": 12294,
+   "name": "EREN LichenPercent NORTH",
+   "datatype": "numeric",
+   "fungi_count": 1509
+  },
+  {
+   "id": 12295,
+   "name": "EREN LichenPercent EAST",
+   "datatype": "numeric",
+   "fungi_count": 1507
+  },
+  {
+   "id": 12297,
+   "name": "EREN LichenPercent WEST",
+   "datatype": "numeric",
+   "fungi_count": 1509
+  },
+  {
+   "id": 12296,
+   "name": "EREN LichenPercent SOUTH",
+   "datatype": "numeric",
+   "fungi_count": 1511
+  },
+  {
+   "id": 5397,
+   "name": "Collector ID and Sample Number",
+   "datatype": "text",
+   "fungi_count": 2497
+  },
+  {
+   "id": 2374,
+   "name": "Substrate type",
+   "datatype": "text",
+   "fungi_count": 167
+  },
+  {
+   "id": 18732,
+   "name": "Associated Reptile",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 9541,
+   "name": "Herbarium Secondary Catalog Number",
+   "datatype": "text",
+   "fungi_count": 3178
+  },
+  {
+   "id": 9542,
+   "name": "MyCoPortal ID",
+   "datatype": "numeric",
+   "fungi_count": 3166
+  },
+  {
+   "id": 10499,
+   "name": "Does your observation feature an animal eating a plant, fungus, or another animal?",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 2261,
+   "name": "Spore Color",
+   "datatype": "text",
+   "fungi_count": 3057
+  },
+  {
+   "id": 12302,
+   "name": "EREN Lichen percent canopy cover",
+   "datatype": "numeric",
+   "fungi_count": 1414
+  },
+  {
+   "id": 19714,
+   "name": "Tree Health Issue",
+   "datatype": "text",
+   "fungi_count": 7
+  },
+  {
+   "id": 19715,
+   "name": "Brief Tree Health Description",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 824,
+   "name": "DNA Barcode COI",
+   "datatype": "dna",
+   "fungi_count": 1
+  },
+  {
+   "id": 20932,
+   "name": "Tree tag number",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 12664,
+   "name": "Estimated Tree Height (m)",
+   "datatype": "numeric",
+   "fungi_count": 3
+  },
+  {
+   "id": 7642,
+   "name": "Sample Collection Site",
+   "datatype": "text",
+   "fungi_count": 365
+  },
+  {
+   "id": 18734,
+   "name": "Type of Reptile Interaction",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 21172,
+   "name": "Number of entry holes",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 1887,
+   "name": "Spore print",
+   "datatype": "text",
+   "fungi_count": 3008
+  },
+  {
+   "id": 8278,
+   "name": "Substrate Cover",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 9962,
+   "name": "Habitats (s Afr)",
+   "datatype": "text",
+   "fungi_count": 134
+  },
+  {
+   "id": 8457,
+   "name": "Interaction Type",
+   "datatype": "text",
+   "fungi_count": 49
+  },
+  {
+   "id": 7627,
+   "name": "Personal Herbarium ID",
+   "datatype": "text",
+   "fungi_count": 2891
+  },
+  {
+   "id": 17113,
+   "name": "stingless bee nest in natural substrates",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 6431,
+   "name": "Habitat di osservazione",
+   "datatype": "text",
+   "fungi_count": 29
+  },
+  {
+   "id": 5594,
+   "name": "Cap Characteristic",
+   "datatype": "text",
+   "fungi_count": 2823
+  },
+  {
+   "id": 3357,
+   "name": "Notes about plant",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 12028,
+   "name": "WOW Evidence of disturbance and threats in the immediate area - Firewood/coarse woody debris removal",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 8458,
+   "name": "Second Interaction Species",
+   "datatype": "taxon",
+   "fungi_count": 2
+  },
+  {
+   "id": 12024,
+   "name": "WOW Evidence of disturbance and threats in the immediate area - Chemical spray",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 10044,
+   "name": "UCSC habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 5652,
+   "name": "Count notes",
+   "datatype": "text",
+   "fungi_count": 206
+  },
+  {
+   "id": 5654,
+   "name": "Tarkine Notes",
+   "datatype": "text",
+   "fungi_count": 204
+  },
+  {
+   "id": 4243,
+   "name": "Collector Number",
+   "datatype": "text",
+   "fungi_count": 441
+  },
+  {
+   "id": 5653,
+   "name": "Tarkine Collection Number",
+   "datatype": "text",
+   "fungi_count": 204
+  },
+  {
+   "id": 3135,
+   "name": "Interaction->Herbivory by",
+   "datatype": "taxon",
+   "fungi_count": 15
+  },
+  {
+   "id": 614,
+   "name": "Tree species",
+   "datatype": "taxon",
+   "fungi_count": 391
+  },
+  {
+   "id": 12006,
+   "name": "WOW Floral visitors/potential pollinators observed - Fungus Gnat",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 15070,
+   "name": "General Notes",
+   "datatype": "text",
+   "fungi_count": 287
+  },
+  {
+   "id": 757,
+   "name": "Additional notes",
+   "datatype": "text",
+   "fungi_count": 18
+  },
+  {
+   "id": 20506,
+   "name": "Interaction -> comment",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 18895,
+   "name": "Tree trunk/bark photo?",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 21286,
+   "name": "Single or cluster of trees",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 12303,
+   "name": "EREN Lichen bark pH",
+   "datatype": "numeric",
+   "fungi_count": 1191
+  },
+  {
+   "id": 6735,
+   "name": "Lizard Habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 354,
+   "name": "Specimen?",
+   "datatype": "text",
+   "fungi_count": 48
+  },
+  {
+   "id": 272,
+   "name": "Collection Date",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 2403,
+   "name": "specified substrate of fungus",
+   "datatype": "taxon",
+   "fungi_count": 2405
+  },
+  {
+   "id": 8438,
+   "name": "Specific interaction type",
+   "datatype": "text",
+   "fungi_count": 3
+  },
+  {
+   "id": 4963,
+   "name": "Putative Mycorrhizal Partner",
+   "datatype": "taxon",
+   "fungi_count": 2386
+  },
+  {
+   "id": 8434,
+   "name": "Interaction (Predation)",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 12042,
+   "name": "WOW Vegetation community notes",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 3140,
+   "name": "Interaction->Pathogen of",
+   "datatype": "taxon",
+   "fungi_count": 1836
+  },
+  {
+   "id": 5780,
+   "name": "Fungi stipe length",
+   "datatype": "numeric",
+   "fungi_count": 2342
+  },
+  {
+   "id": 4284,
+   "name": "Tree Number",
+   "datatype": "text",
+   "fungi_count": 103
+  },
+  {
+   "id": 12391,
+   "name": "HABITAT (invasoras.pt)",
+   "datatype": "text",
+   "fungi_count": 9
+  },
+  {
+   "id": 7079,
+   "name": "Habitat/Vegetation",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 8336,
+   "name": "OBA Collector ID",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 8331,
+   "name": "Trees In Vicinity",
+   "datatype": "text",
+   "fungi_count": 2236
+  },
+  {
+   "id": 3034,
+   "name": "Tree Height Total (ft)",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 7007,
+   "name": "Associated Taxa",
+   "datatype": "taxon",
+   "fungi_count": 374
+  },
+  {
+   "id": 19708,
+   "name": "Urban Tree Health Condition",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 16020,
+   "name": "Host plant identification",
+   "datatype": "text",
+   "fungi_count": 16
+  },
+  {
+   "id": 5004,
+   "name": "Site ID Number",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 22752,
+   "name": "Substrate - MYCOMAP",
+   "datatype": "text",
+   "fungi_count": 2071
+  },
+  {
+   "id": 1915,
+   "name": "ID number",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 9418,
+   "name": "Native Trees of Kaipatiki",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 22750,
+   "name": "Habitat - MYCOMAP",
+   "datatype": "text",
+   "fungi_count": 2025
+  },
+  {
+   "id": 6287,
+   "name": "Number of insects",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 2028,
+   "name": "host species with names lookup",
+   "datatype": "taxon",
+   "fungi_count": 688
+  },
+  {
+   "id": 18476,
+   "name": "Sequencing Failed",
+   "datatype": "date",
+   "fungi_count": 2012
+  },
+  {
+   "id": 17144,
+   "name": "OMDL Number",
+   "datatype": "text",
+   "fungi_count": 2020
+  },
+  {
+   "id": 3733,
+   "name": "Microscope",
+   "datatype": "text",
+   "fungi_count": 40
+  },
+  {
+   "id": 10754,
+   "name": "Santa Barbara Botanic Garden Collection Number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 16817,
+   "name": "Sequencer",
+   "datatype": "text",
+   "fungi_count": 1983
+  },
+  {
+   "id": 17888,
+   "name": "Observed Habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 19776,
+   "name": "Leaf Phenophase - Woody Deciduous",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 2370,
+   "name": "Quadrat number",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 15446,
+   "name": "Virus: (B1) Host Taxon",
+   "datatype": "taxon",
+   "fungi_count": 10
+  },
+  {
+   "id": 8163,
+   "name": "Mediterranean marine habitat",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 2660,
+   "name": "Is Host For",
+   "datatype": "taxon",
+   "fungi_count": 27
+  },
+  {
+   "id": 19995,
+   "name": "Tree Equity Score",
+   "datatype": "numeric",
+   "fungi_count": 7
+  },
+  {
+   "id": 1939,
+   "name": "Identification Notes",
+   "datatype": "text",
+   "fungi_count": 11
+  },
+  {
+   "id": 3128,
+   "name": "Interaction->Ate fruit of",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 22759,
+   "name": "Host plant visible",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 17570,
+   "name": "Count of specimens",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 6651,
+   "name": "Fungi Substrate",
+   "datatype": "text",
+   "fungi_count": 1856
+  },
+  {
+   "id": 9124,
+   "name": "Specimen ID number",
+   "datatype": "numeric",
+   "fungi_count": 15
+  },
+  {
+   "id": 21490,
+   "name": "Woody tissue - symptoms",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 10850,
+   "name": "Associated observation 2",
+   "datatype": "text",
+   "fungi_count": 140
+  },
+  {
+   "id": 21485,
+   "name": "Woody tissue -  structural damage",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 21486,
+   "name": "Woody tissue - signs of disease",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 21488,
+   "name": "Woody tissue - insect activity",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 11977,
+   "name": "WOW Epiphyte height on the host (m)",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 21141,
+   "name": "Split/Duplicate Collection",
+   "datatype": "text",
+   "fungi_count": 1802
+  },
+  {
+   "id": 19055,
+   "name": "GenBank URL (ITS)",
+   "datatype": "text",
+   "fungi_count": 1825
+  },
+  {
+   "id": 2616,
+   "name": "Provisional Name",
+   "datatype": "text",
+   "fungi_count": 245
+  },
+  {
+   "id": 3143,
+   "name": "Interaction->Decomposer of",
+   "datatype": "taxon",
+   "fungi_count": 1762
+  },
+  {
+   "id": 5592,
+   "name": "Substrate Individual Found On",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 680,
+   "name": "Number Observed?",
+   "datatype": "numeric",
+   "fungi_count": 5
+  },
+  {
+   "id": 3097,
+   "name": "Location/habitat description",
+   "datatype": "text",
+   "fungi_count": 69
+  },
+  {
+   "id": 8669,
+   "name": "Number Male",
+   "datatype": "numeric",
+   "fungi_count": 26
+  },
+  {
+   "id": 21475,
+   "name": "Woody tissues health comments",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 11849,
+   "name": "garden invertebrate method notes",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 1817,
+   "name": "OTA number",
+   "datatype": "numeric",
+   "fungi_count": 1771
+  },
+  {
+   "id": 4199,
+   "name": "Associated Plant Name",
+   "datatype": "text",
+   "fungi_count": 37
+  },
+  {
+   "id": 7462,
+   "name": "Carrying: (Interaction)",
+   "datatype": "text",
+   "fungi_count": 35
+  },
+  {
+   "id": 6018,
+   "name": "Field notes",
+   "datatype": "text",
+   "fungi_count": 10
+  },
+  {
+   "id": 465,
+   "name": "Tree Band Circumference",
+   "datatype": "numeric",
+   "fungi_count": 24
+  },
+  {
+   "id": 5606,
+   "name": "Weight of specimen (g)",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 17343,
+   "name": "Tagged NZ Fungal Species",
+   "datatype": "text",
+   "fungi_count": 1759
+  },
+  {
+   "id": 4145,
+   "name": "Interaction->Hemiparasite of",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 8165,
+   "name": "Mating specimens",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 16019,
+   "name": "Observed Interaction?",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 9854,
+   "name": "Native seedling or sporeling",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 20076,
+   "name": "UCSC Fungarium",
+   "datatype": "text",
+   "fungi_count": 1719
+  },
+  {
+   "id": 6271,
+   "name": "UTEP habitat description",
+   "datatype": "text",
+   "fungi_count": 21
+  },
+  {
+   "id": 10111,
+   "name": "Associated Larder Data",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 10110,
+   "name": "Associated Larder Species",
+   "datatype": "taxon",
+   "fungi_count": 2
+  },
+  {
+   "id": 21461,
+   "name": "What accession or project or plant number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 4146,
+   "name": "Interaction->Parasitoid of",
+   "datatype": "taxon",
+   "fungi_count": 64
+  },
+  {
+   "id": 9205,
+   "name": "Collector's Full Name",
+   "datatype": "text",
+   "fungi_count": 1644
+  },
+  {
+   "id": 8256,
+   "name": "Voucher Specimen Collected?",
+   "datatype": "text",
+   "fungi_count": 1558
+  },
+  {
+   "id": 5916,
+   "name": "Voucher #",
+   "datatype": "numeric",
+   "fungi_count": 1384
+  },
+  {
+   "id": 14998,
+   "name": "Ant Collection Method",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 8238,
+   "name": "Aphid number",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 4513,
+   "name": "Caterpillar host plant (text field)",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 8991,
+   "name": "Height of trees",
+   "datatype": "text",
+   "fungi_count": 1177
+  },
+  {
+   "id": 753,
+   "name": "tree ID",
+   "datatype": "numeric",
+   "fungi_count": 2
+  },
+  {
+   "id": 17983,
+   "name": "urban habitat",
+   "datatype": "text",
+   "fungi_count": 19
+  },
+  {
+   "id": 7152,
+   "name": "Habitat or Ecology",
+   "datatype": "text",
+   "fungi_count": 339
+  },
+  {
+   "id": 4375,
+   "name": "Sample number",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 10422,
+   "name": "Fungus key features",
+   "datatype": "text",
+   "fungi_count": 1506
+  },
+  {
+   "id": 13515,
+   "name": "Notes (more info)",
+   "datatype": "text",
+   "fungi_count": 5
+  },
+  {
+   "id": 6979,
+   "name": "Herbarium voucher collected",
+   "datatype": "text",
+   "fungi_count": 1418
+  },
+  {
+   "id": 3363,
+   "name": "Collection method?",
+   "datatype": "text",
+   "fungi_count": 7
+  },
+  {
+   "id": 18288,
+   "name": "Lothlin's Personal Fungarium ID",
+   "datatype": "text",
+   "fungi_count": 1456
+  },
+  {
+   "id": 10421,
+   "name": "Associated trees",
+   "datatype": "text",
+   "fungi_count": 1413
+  },
+  {
+   "id": 9169,
+   "name": "Health of tree",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 3288,
+   "name": "Total Number",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 19262,
+   "name": "Interaction with plastic / litter",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 15772,
+   "name": "DNA Barcode ITS #3",
+   "datatype": "text",
+   "fungi_count": 1437
+  },
+  {
+   "id": 16953,
+   "name": "Tree bark",
+   "datatype": "text",
+   "fungi_count": 5
+  },
+  {
+   "id": 7918,
+   "name": "fourth associated species with names lookup",
+   "datatype": "taxon",
+   "fungi_count": 1400
+  },
+  {
+   "id": 13883,
+   "name": "What is the associated Plot ID?",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 9865,
+   "name": "Habitat For butterfly",
+   "datatype": "text",
+   "fungi_count": 36
+  },
+  {
+   "id": 12422,
+   "name": "Type of the habitat",
+   "datatype": "text",
+   "fungi_count": 8
+  },
+  {
+   "id": 11922,
+   "name": "Section Number",
+   "datatype": "text",
+   "fungi_count": 245
+  },
+  {
+   "id": 14508,
+   "name": "Nest Habitat",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 22934,
+   "name": "Split/Duplicate Collection Catalog Number",
+   "datatype": "text",
+   "fungi_count": 1385
+  },
+  {
+   "id": 16180,
+   "name": "Host-Animal Interactions",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 18494,
+   "name": "3rd Mycomap Blast",
+   "datatype": "text",
+   "fungi_count": 1386
+  },
+  {
+   "id": 16284,
+   "name": "Same specimen, different observer",
+   "datatype": "text",
+   "fungi_count": 189
+  },
+  {
+   "id": 10831,
+   "name": "Mycoblitz Box #",
+   "datatype": "text",
+   "fungi_count": 1373
+  },
+  {
+   "id": 17595,
+   "name": "Accession",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 10747,
+   "name": "Specimen received?",
+   "datatype": "text",
+   "fungi_count": 1371
+  },
+  {
+   "id": 3613,
+   "name": "Captiva/Cultivada",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 13373,
+   "name": "What's it growing on?",
+   "datatype": "text",
+   "fungi_count": 1263
+  },
+  {
+   "id": 1295,
+   "name": "Habitat description",
+   "datatype": "text",
+   "fungi_count": 60
+  },
+  {
+   "id": 4,
+   "name": "Lichen thallus shape",
+   "datatype": "text",
+   "fungi_count": 1328
+  },
+  {
+   "id": 994,
+   "name": "JHP Habitat",
+   "datatype": "text",
+   "fungi_count": 105
+  },
+  {
+   "id": 3323,
+   "name": "it's a lichen",
+   "datatype": "text",
+   "fungi_count": 1308
+  },
+  {
+   "id": 13438,
+   "name": "Type of interaction",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 8722,
+   "name": "Number of cicadas",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 4254,
+   "name": "Silica Barcode Number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 575,
+   "name": "habitat moisture",
+   "datatype": "text",
+   "fungi_count": 3
+  },
+  {
+   "id": 4255,
+   "name": "Liquid Nitrogen Barcode Number",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 8245,
+   "name": "Habitat Description (local)",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 5527,
+   "name": "WoodendANS_ChevyChase",
+   "datatype": "text",
+   "fungi_count": 181
+  },
+  {
+   "id": 21346,
+   "name": "Location on tree",
+   "datatype": "text",
+   "fungi_count": 848
+  },
+  {
+   "id": 3190,
+   "name": "Survey all woody seedlings in a square metre",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 9249,
+   "name": "Host plant/substrate/nearby tree ID",
+   "datatype": "taxon",
+   "fungi_count": 1210
+  },
+  {
+   "id": 17971,
+   "name": "Specimen Code",
+   "datatype": "text",
+   "fungi_count": 23
+  },
+  {
+   "id": 4251,
+   "name": "Number of Duplicates",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 16854,
+   "name": "Interaction->Prey ID",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 17639,
+   "name": "UBCBG Accession Number",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 3021,
+   "name": "microscopy",
+   "datatype": "text",
+   "fungi_count": 412
+  },
+  {
+   "id": 16867,
+   "name": "Interaction->Predator ID",
+   "datatype": "taxon",
+   "fungi_count": 2
+  },
+  {
+   "id": 1112,
+   "name": "Number of Specimens of this Species",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 15168,
+   "name": "Capture Method (Fishing)",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 10698,
+   "name": "Acorn Woodpecker Granary",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 9760,
+   "name": "Calling substrate",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 2876,
+   "name": "Catalog Number",
+   "datatype": "text",
+   "fungi_count": 898
+  },
+  {
+   "id": 3433,
+   "name": "number of plants",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 15479,
+   "name": "tree tag #",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 17834,
+   "name": "Spore microscopy",
+   "datatype": "text",
+   "fungi_count": 1145
+  },
+  {
+   "id": 10112,
+   "name": "ID of Plant Substrate",
+   "datatype": "taxon",
+   "fungi_count": 26
+  },
+  {
+   "id": 4391,
+   "name": "Threats - Invasive woody brush encroachment <1m tall",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 4390,
+   "name": "Threats - Invasive woody brush/tree encroachment >1m tall",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 16684,
+   "name": "Accession Db",
+   "datatype": "text",
+   "fungi_count": 1143
+  },
+  {
+   "id": 6156,
+   "name": "Number of butterflies",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 12110,
+   "name": "Host Milkweed Species",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 13367,
+   "name": "Lichen morphology",
+   "datatype": "text",
+   "fungi_count": 1105
+  },
+  {
+   "id": 13590,
+   "name": "DAO number",
+   "datatype": "text",
+   "fungi_count": 1125
+  },
+  {
+   "id": 10091,
+   "name": "BOLD ID",
+   "datatype": "text",
+   "fungi_count": 344
+  },
+  {
+   "id": 3158,
+   "name": "Number Alive",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 8552,
+   "name": "Tree Height (m)",
+   "datatype": "numeric",
+   "fungi_count": 1
+  },
+  {
+   "id": 3145,
+   "name": "Interaction->Carcass scavenged by",
+   "datatype": "taxon",
+   "fungi_count": 0
+  },
+  {
+   "id": 10360,
+   "name": "Molluscan Mycophagy Associated Species",
+   "datatype": "taxon",
+   "fungi_count": 43
+  },
+  {
+   "id": 956,
+   "name": "voucher_number",
+   "datatype": "text",
+   "fungi_count": 6
+  },
+  {
+   "id": 2034,
+   "name": "Collector name",
+   "datatype": "text",
+   "fungi_count": 36
+  },
+  {
+   "id": 4240,
+   "name": "CAP",
+   "datatype": "text",
+   "fungi_count": 1
+  },
+  {
+   "id": 1651,
+   "name": "Natural habitat",
+   "datatype": "text",
+   "fungi_count": 860
+  },
+  {
+   "id": 17187,
+   "name": "Number of Honeybees",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 5852,
+   "name": "Access",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 17114,
+   "name": "stingless bee nest in artificial substrates",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 6327,
+   "name": "Microscope Coordinates",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 19159,
+   "name": "CRG Date of Collection",
+   "datatype": "date",
+   "fungi_count": 0
+  },
+  {
+   "id": 3139,
+   "name": "Interaction->Infected by",
+   "datatype": "taxon",
+   "fungi_count": 22
+  },
+  {
+   "id": 5438,
+   "name": "Addional observation notes",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 16366,
+   "name": "Lichen Miner",
+   "datatype": "text",
+   "fungi_count": 1024
+  },
+  {
+   "id": 17188,
+   "name": "Number of Bumblebees",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 6153,
+   "name": "Woody seedling height class (cm)",
+   "datatype": "text",
+   "fungi_count": 2
+  },
+  {
+   "id": 2741,
+   "name": "Substrate.",
+   "datatype": "text",
+   "fungi_count": 175
+  },
+  {
+   "id": 19293,
+   "name": "Fungarium Catalog Number",
+   "datatype": "text",
+   "fungi_count": 1016
+  },
+  {
+   "id": 20537,
+   "name": "Type of interaction with crocodilian",
+   "datatype": "text",
+   "fungi_count": 0
+  },
+  {
+   "id": 7253,
+   "name": "Number of Bears",
+   "datatype": "numeric",
+   "fungi_count": 0
+  },
+  {
+   "id": 6715,
+   "name": "Substrate/Soil Type",
+   "datatype": "text",
+   "fungi_count": 8
+  }
+ ]
+}

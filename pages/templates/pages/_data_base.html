@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block subnav %}<div class="subnav">{% for s in subnav %}<a href="{{ s.href }}"{% if s.on %} class="on" aria-current="page"{% endif %}>{{ s.label }}</a>{% endfor %}</div>{% endblock %}
+{% block footer_line %}<p class="foot">Gulf Coast Fungi · Baldwin County, Alabama · Text on this site: CC0 (no rights reserved) · {{ footer_label|default:"Counts" }} read from iNaturalist on {{ read_on }}.</p>{% endblock %}

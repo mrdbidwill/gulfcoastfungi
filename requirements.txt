@@ -1,0 +1,14 @@
+# Every version pinned, including the packages these pull in (resolved in python:3.13-slim, 2026-11-27).
+asgiref==3.13.0
+cffi==2.1.1
+cryptography==50.0.2
+Django==6.1.3
+django-allauth[mfa]==65.22.1
+fido2==2.2.1
+gunicorn==27.0.1
+psycopg[binary]==3.3.9
+psycopg-binary==3.3.9
+pycparser==3.12
+qrcode==8.2
+sqlparse==0.6.1
+whitenoise==6.12.0

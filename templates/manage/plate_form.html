@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{% if plate %}Edit plate{% else %}Add plate{% endif %}{% endblock %}
+{% block content %}
+<h1 class="mt8">{% if plate %}Edit plate {{ plate.name }}{% else %}Add a plate{% endif %}</h1>
+<form class="w640" method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
+{% for f in form.visible_fields %}<div class="field {% if f.errors %}error{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endfor %}
+<div class="btns"><button class="primary" type="submit">Save plate</button><a class="b" href="{% if plate %}{% url 'plate_detail' plate.pk %}{% else %}{% url 'plates' %}{% endif %}">Cancel</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+
+# Django
+staticfiles/
+*.log
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Database dumps: never committed (CLAUDE.md)
+*.sql
+*.sql.gz
+*.dump
+
+# Kept on the Mac and deployed from it, but not public until Will confirms the terms allow it (DATA_LICENSE.md):
+# Brian Hunt's hosted page, and observation-field descriptions written by their creators on iNaturalist.
+/hosted/
+/data/held/
+
+# Tools
+node_modules/
+docker-compose.override.yml
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json

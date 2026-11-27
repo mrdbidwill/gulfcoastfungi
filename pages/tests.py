@@ -1,0 +1,258 @@
+import json
+import re
+from datetime import timedelta
+from html.parser import HTMLParser
+
+from django.test import TestCase, override_settings
+from django.utils import timezone
+
+from accounts.models import Group
+from events.models import Event
+
+from . import hosted
+from .urls import OLD_ADDRESSES
+
+PUBLIC = [
+    "/",
+    "/help/",
+    "/wanted/",
+    "/permission/",
+    "/connections/",
+    "/bench/",
+    "/field/",
+    "/about/",
+    "/data/",
+    "/data/all/",
+    "/data/counties/",
+    "/data/inat-help/",
+    "/events/",
+    "/track/",
+    "/accounts/login/",
+]
+DISCLAIMER = '<p class="disclaimer"><strong>No advice about consumption.</strong>'
+POISON = "<strong>If you suspect a mushroom poisoning:</strong> call US Poison Control"
+AI_LINE = (
+    "Built with help from Claude, an AI assistant made by Anthropic. Will Johnston reviews and approves what is "
+    "published here. AI can make mistakes, and so can people: please report errors to"
+)
+# build_site.py's text rules: nothing about eating mushrooms; US English.
+EATING = re.compile(
+    r"\b(edible|edibility|eat|eats|eating|eaten|ingest\w*|cook|cooks|cooked|cooking|recipes?|tast(e|es|ed|ing|y)|delicious|"
+    r"psychedelic|psilocybin|hallucinogen\w*)\b",
+    re.IGNORECASE,
+)
+BRITISH = re.compile(
+    r"\b(licence|colour\w*|organis\w+|centre|behaviour|favour\w*|catalogue|analys(e|ed|ing)|programme|metre|"
+    r"recognis\w+|travell\w+|grey)\b",
+    re.IGNORECASE,
+)
+
+
+class _Text(HTMLParser):
+    """Visible text, without scripts, styles and the head; without the shared disclaimer (which must name eating);
+    and without the iNaturalist field table, whose descriptions are quoted as their creators wrote them."""
+
+    SKIP = {"script", "style", "head"}
+
+    def __init__(self):
+        super().__init__()
+        self.parts, self.stack, self.handlers = [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        self.handlers += [name for name, _ in attrs if name.startswith("on")]
+        a = dict(attrs)
+        skip = tag in self.SKIP or a.get("class") == "disclaimer" or a.get("id") == "f_t"
+        if tag not in ("br", "img", "input", "meta", "link", "option", "col", "hr"):
+            self.stack.append(skip or (self.stack and self.stack[-1]))
+
+    def handle_endtag(self, tag):
+        if tag not in ("br", "img", "input", "meta", "link", "option", "col", "hr") and self.stack:
+            self.stack.pop()
+
+    def handle_data(self, data):
+        if not (self.stack and self.stack[-1]):
+            self.parts.append(data)
+
+
+def parse(body):
+    p = _Text()
+    p.feed(body)
+    return " ".join(" ".join(p.parts).split()), p.handlers
+
+
+def visible_text(body):
+    return parse(body)[0]
+
+
+class PublicPages(TestCase):
+    def test_every_page_answers(self):
+        for url in PUBLIC:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+            self.assertEqual(self.client.head(url).status_code, 200, url)
+
+    def test_footer_lines_and_disclaimer_on_every_page(self):
+        for url in PUBLIC:
+            body = self.client.get(url).content.decode()
+            self.assertIn(POISON, body, url)
+            self.assertIn('<a href="tel:18002221222">1-800-222-1222</a>', body, url)
+            self.assertIn(AI_LINE, body, url)
+            self.assertIn("Text on this site: CC0 (no rights reserved)", body, url)
+            main = body.split('<main id="main"><div class="wrap">', 1)[1].split("</main>", 1)[0].strip()
+            self.assertTrue(main.startswith(DISCLAIMER), url)  # first thing on the page
+            self.assertTrue(main.removesuffix("</div>").strip().endswith("</p>"), url)
+            self.assertEqual(main.count(DISCLAIMER), 2, url)  # top and bottom
+
+    def test_no_inline_styles_or_scripts(self):
+        """The Content-Security-Policy allows no inline style or script; every page must work under it."""
+        for url in PUBLIC:
+            body = self.client.get(url).content.decode()
+            self.assertNotIn("style=", body, url)
+            self.assertNotIn("<style", body, url)
+            self.assertEqual(parse(body)[1], [], url)  # no onclick= and the like
+            for attrs in re.findall(r"<script([^>]*)>", body):
+                self.assertTrue("src=" in attrs or 'type="application/ld+json"' in attrs, (url, attrs))
+
+    def test_csp_header_has_no_unsafe_inline(self):
+        csp = self.client.get("/").headers["Content-Security-Policy"]
+        self.assertIn("default-src 'self'", csp)
+        self.assertNotIn("unsafe-inline", csp)
+
+    def test_text_rules(self):
+        for url in PUBLIC:
+            text = visible_text(self.client.get(url).content.decode())
+            self.assertIsNone(EATING.search(text), (url, EATING.search(text)))
+            self.assertIsNone(BRITISH.search(text), (url, BRITISH.search(text)))
+
+    def test_internal_links_resolve(self):
+        seen = set()
+        for url in PUBLIC:
+            body = self.client.get(url).content.decode()
+            for href in re.findall(r'href="(/[^"#]*)', body):
+                if href in seen or href.startswith("/static/"):
+                    continue
+                if href.startswith("/documents/") and not hosted.available("lumen-granuli-praecisi"):
+                    continue  # hosted/ is kept on the Mac only (DATA_LICENSE.md)
+                seen.add(href)
+                self.assertIn(self.client.get(href).status_code, (200, 302), (url, href))
+
+    def test_old_addresses_redirect_permanently(self):
+        for old, new in OLD_ADDRESSES.items():
+            r = self.client.get("/" + old)
+            self.assertEqual(r.status_code, 301, old)
+            self.assertEqual(r["Location"], new, old)
+        self.assertEqual(self.client.get("/counties.html?x=1")["Location"], "/data/counties/?x=1")
+        self.assertEqual(self.client.get("/style.css").status_code, 301)
+
+    def test_records_stays_gone(self):
+        self.assertEqual(self.client.get("/records/").status_code, 404)
+
+    def test_data_pages_read_the_csv_files(self):
+        body = self.client.get("/data/").content.decode()
+        self.assertIn('<a href="/data/counties/#AL">Alabama</a>', body)
+        self.assertIn("Counts read from iNaturalist on 2026-11-03.", body)
+        counties = self.client.get("/data/counties/").content.decode()
+        self.assertIn("<td>Baldwin County</td>", counties)
+        self.assertIn("67 counties", counties)
+        self.assertIn(
+            "Field list read from iNaturalist on 2026-11-08.", self.client.get("/data/inat-help/").content.decode()
+        )
+
+    def test_connections_groups_from_csv(self):
+        body = self.client.get("/connections/").content.decode()
+        self.assertIn('<a href="https://gsmyco.org/" rel="noopener">Gulf South Mycological Society (GSMS)</a>', body)
+        self.assertIn("Checked 2026-11-04.", body)
+
+
+class SearchEngines(TestCase):
+    def test_title_description_canonical_preview_on_every_page(self):
+        for url in PUBLIC:
+            body = self.client.get(url).content.decode()
+            self.assertRegex(body, r"<title>\s*[^<\s][^<]* · Gulf Coast Fungi</title>", url)
+            self.assertRegex(body, r'<meta name="description" content="[^"]{20,}">', url)
+            self.assertIn(f'<link rel="canonical" href="https://gulfcoastfungi.com{url}">', body, url)
+            self.assertIn('<meta property="og:image" content="https://gulfcoastfungi.com/static/og-image.png">', body)
+
+    def _jsonld(self, url):
+        body = self.client.get(url).content.decode()
+        return [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', body)]
+
+    def test_structured_data(self):
+        home = self._jsonld("/")[0]["@graph"]
+        self.assertEqual({g["@type"] for g in home}, {"WebSite", "Organization"})
+        for url in ("/data/", "/data/all/", "/data/counties/"):
+            ds = self._jsonld(url)[0]
+            self.assertEqual(ds["@type"], "Dataset", url)
+            self.assertEqual(ds["license"], "https://creativecommons.org/publicdomain/zero/1.0/")
+
+    def test_private_pages_not_indexed(self):
+        self.assertContains(self.client.get("/accounts/login/"), '<meta name="robots" content="noindex">')
+        self.assertContains(self.client.get("/track/?inat=5"), '<meta name="robots" content="noindex">')
+        for url in ("/", "/track/", "/events/"):
+            self.assertNotContains(self.client.get(url), 'name="robots"')
+
+    def test_sitemap_and_robots(self):
+        Event.objects.create(
+            group=Group.objects.create(name="G", slug="g", trusted=True),
+            title="Foray",
+            starts_at=timezone.now() + timedelta(days=3),
+            ends_at=timezone.now() + timedelta(days=3, hours=2),
+            where="Park",
+            published=True,
+        )
+        xml = self.client.get("/sitemap.xml").content.decode()
+        for loc in ("https://gulfcoastfungi.com/", "https://gulfcoastfungi.com/data/counties/", "/events/"):
+            self.assertIn(loc, xml)
+        self.assertIn("https://gulfcoastfungi.com/events/", xml)
+        self.assertNotIn("/accounts/", xml)
+        robots = self.client.get("/robots.txt").content.decode()
+        self.assertIn("Sitemap: https://gulfcoastfungi.com/sitemap.xml", robots)
+
+
+class HostedPage(TestCase):
+    def setUp(self):
+        if not hosted.available("lumen-granuli-praecisi"):
+            self.skipTest("hosted/ is kept on the Mac only (DATA_LICENSE.md)")
+
+    def test_served_with_author_file_unchanged_and_disclaimer(self):
+        r = self.client.get("/documents/lumen-granuli-praecisi/")
+        self.assertEqual(r.status_code, 200)
+        original = (hosted.HOSTED_DIR / "lumen_granuli_praecisi_v1_0" / "index.html").read_bytes()
+        body = r.content
+        self.assertEqual(body.count(DISCLAIMER.encode()), 2)
+        stripped = re.sub(rb'<link rel="stylesheet" href="[^"]+"><p class="disclaimer">.*?</p>', b"", body)
+        self.assertEqual(stripped, original)
+        csp = r.headers["Content-Security-Policy"]
+        self.assertIn("'sha256-", csp)
+        self.assertNotIn("unsafe-inline", csp)
+
+    def test_images_and_bad_names(self):
+        self.assertEqual(self.client.get("/documents/lumen-granuli-praecisi/images_web/parts.jpg").status_code, 200)
+        self.assertEqual(self.client.get("/documents/lumen-granuli-praecisi/images_web/..%2fx.jpg").status_code, 404)
+        self.assertEqual(self.client.get("/documents/other/").status_code, 404)
+
+
+@override_settings(DEBUG=False)
+class Missing(TestCase):
+    def test_unknown_address_is_404(self):
+        self.assertEqual(self.client.get("/no-such-page/").status_code, 404)
+
+
+class ProductionStaticFiles(TestCase):
+    """With the production storage (hashed names from a manifest), a page that names a missing static file fails
+    with a server error. Collect the files as the server does and render every page."""
+
+    def test_every_page_renders_with_manifest_storage(self):
+        import tempfile
+
+        from django.core.management import call_command
+        from django.test import override_settings as override
+
+        with tempfile.TemporaryDirectory() as root:
+            storages = {
+                "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+                "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+            }
+            with override(STATIC_ROOT=root, STORAGES=storages):
+                call_command("collectstatic", interactive=False, verbosity=0)
+                for url in PUBLIC:
+                    self.assertEqual(self.client.get(url).status_code, 200, url)

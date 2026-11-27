@@ -1,0 +1,188 @@
+/* Gulf Coast Fungi — site stylesheet (proposal 2026-11-03).
+   Keeps every class the Records section and Phase 0 pages already use (.case .top .num .meta .scroll table nav .wrap .foot)
+   so one file serves the static pages, /records/, and the Django app.
+   Palette: oyster shell (background), longleaf pine (primary), chanterelle (accent), bay water (links in tables, "hand" cards). */
+:root{
+  --bg:#f4efe4; --card:#fffdf8; --ink:#1e2a24; --mute:#3f4a44; --line:#dcd3c1;
+  --acc:#1a523e; --acc-ink:#f4efe4; --acc-soft:#dfeae2;
+  --mine:#1e5b43; --other:#b85e1c; --hand:#3f6b7d; --chip:#ece6d8; --hit:#ffefb3;
+  --danger:#8a2626; --ok:#1a523e; --warn:#6e4800; --other-ink:#7a3a0c; --focus:#c2641f;
+  --radius:10px; --shadow:0 1px 2px rgba(30,42,36,.06),0 6px 20px -12px rgba(30,42,36,.25);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141a17; --card:#1d2521; --ink:#e9ebe5; --mute:#c2ccc5; --line:#333d37;
+  --acc:#78cba0; --acc-ink:#0f1a14; --acc-soft:#1f3a2d;
+  --mine:#78cba0; --other:#e6a35c; --hand:#8fc1d6; --chip:#283029; --hit:#5a4d00;
+  --danger:#f08f8f; --ok:#78cba0; --warn:#f0c674; --focus:#e6a35c; --other-ink:#e6a35c;
+  --shadow:none;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--other-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:6px;z-index:50}
+.skip:focus{left:8px}
+
+/* ---------- header / navigation ---------- */
+header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 18px;z-index:5}
+.wrap{max-width:1040px;margin:0 auto}
+.titlerow{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand .wm{font:600 21px/1.05 var(--serif);letter-spacing:.2px}
+.brand .wm small{display:block;font:500 12px/1.2 var(--sans);color:var(--mute);letter-spacing:.6px;text-transform:uppercase;margin-top:3px}
+h1{font:600 22px/1.2 var(--serif);margin:0}h1 a{color:inherit;text-decoration:none}
+main h1{font:600 27px/1.25 var(--serif);margin:30px 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{font-size:16px;color:var(--mute);padding:7px 11px;text-decoration:none;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+nav a:hover{color:var(--ink);background:var(--chip)}
+nav a.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+nav a.cta{margin-left:6px;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:7px 15px;border-bottom:0;font-weight:600}
+nav a.cta:hover{background:var(--other);color:#fff}
+.account{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.account .avatar{width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:13px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 18px;padding:0 0 2px}
+.subnav a{font-size:15px;padding:8px 12px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent}
+.subnav a.on{color:var(--ink);border-bottom-color:var(--other);font-weight:600}
+
+/* ---------- layout ---------- */
+main{padding:18px 18px 90px}
+.hero{padding:34px 0 18px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.hero h2{font:600 clamp(30px,4.2vw,42px)/1.12 var(--serif);margin:0 0 14px;letter-spacing:-.3px}
+.hero p.lead{font-size:19px;color:var(--mute);margin:0 0 18px}
+.hero .art{justify-self:end}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .art{display:none}}
+h2{font:600 27px/1.25 var(--serif);margin:30px 0 10px}
+h3{font:600 19px/1.3 var(--sans);margin:20px 0 6px;color:var(--acc)}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--other-ink);margin:0 0 8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.two{display:grid;gap:20px;grid-template-columns:1fr 1fr}@media (max-width:760px){.two{grid-template-columns:1fr}}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+
+/* ---------- cards ---------- */
+.case{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--mine);border-radius:var(--radius);padding:12px 16px;margin:10px 0;box-shadow:var(--shadow)}
+.case.observation{border-left-color:var(--other)}.case.manual{border-left-color:var(--hand)}
+a.case:hover{background:var(--chip);border-color:var(--acc)}
+.grid .case{margin:0}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.num{font-weight:700;font-variant-numeric:tabular-nums}.nm{font-style:italic}
+.tag{font-size:13px;border-radius:5px;padding:1px 7px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.tag.phase{background:var(--acc);color:var(--acc-ink)}
+.meta{color:var(--mute);font-size:14.5px;margin-top:3px;overflow-wrap:anywhere}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat .big{font:600 34px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--acc)}
+.stat .lbl{color:var(--mute);font-size:14px;margin-top:6px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;font-size:15px}
+.facts div{margin:3px 0;overflow-wrap:anywhere}.k{color:var(--mute)}
+.writeup{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-size:15px;line-height:1.5}
+.writeup h3{margin:16px 0 6px;white-space:normal}
+
+/* ---------- buttons ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+a.b,button,.btn,input[type=submit]{font:600 15px/1 var(--sans);border:1px solid var(--line);border-radius:8px;padding:10px 16px;color:var(--ink);background:var(--card);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+a.b:hover,button:hover,.btn:hover{background:var(--chip)}
+a.b.primary,.btn.primary,button.primary,input[type=submit]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+a.b.primary:hover,.btn.primary:hover,button.primary:hover,input[type=submit]:hover{background:var(--other);border-color:var(--other);color:#fff}
+.btn.danger,button.danger{color:var(--danger);border-color:var(--danger)}
+.btn.danger:hover,button.danger:hover{background:var(--danger);color:#fff}
+.btn.quiet,button.quiet{border-color:transparent;background:transparent;color:var(--acc)}
+button[disabled],.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+
+/* ---------- forms ---------- */
+form .field{margin:0 0 16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.help{color:var(--mute);font-size:13.5px;margin-top:4px}
+input:not([type=submit]):not([type=checkbox]):not([type=radio]),select,textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:3px solid var(--acc-soft);outline-offset:0}
+.field.error input,.field.error select,.field.error textarea{border-color:var(--danger)}
+.errorlist{color:var(--danger);font-size:14px;margin:4px 0 0;padding-left:0;list-style:none}
+fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px 4px;margin:0 0 16px}
+legend{font-weight:600;padding:0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:18px;height:18px;margin-top:3px}
+#q{width:100%;font-size:20px;padding:11px 14px;border:2px solid var(--acc);border-radius:9px;background:var(--card);color:var(--ink)}
+
+/* ---------- messages / alerts ---------- */
+.alert{border:1px solid var(--line);border-left-width:6px;border-radius:var(--radius);padding:10px 14px;margin:10px 0;background:var(--card);font-size:15px}
+.alert.ok{border-left-color:var(--ok)}.alert.warn{border-left-color:var(--warn)}.alert.error{border-left-color:var(--danger)}.alert.info{border-left-color:var(--hand)}
+.badge{display:inline-block;font:600 12px/1 var(--sans);padding:4px 8px;border-radius:999px;background:var(--chip);color:var(--mute);letter-spacing:.3px}
+.badge.ok{background:var(--acc-soft);color:var(--acc)}.badge.warn{background:var(--hit);color:var(--warn)}.badge.role{background:var(--acc);color:var(--acc-ink)}
+
+/* ---------- tables ---------- */
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:9px 11px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+th{color:var(--mute);font-weight:600;border-top:none;background:var(--chip);font-size:13.5px;letter-spacing:.3px;text-transform:uppercase}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+tbody tr:hover td{background:color-mix(in srgb,var(--chip) 55%,transparent)}
+.scroll{overflow-x:auto;border-radius:var(--radius)}
+td .actions{display:flex;gap:6px;flex-wrap:wrap}
+td .actions a{font-size:14px}
+
+/* ---------- misc ---------- */
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.count{margin-left:auto;color:var(--mute);font-size:14px}
+.log li{list-style:none;margin:0;border-top:1px solid var(--line);padding:7px 0;font-size:15px}
+.log{padding:0}.d{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:8px}
+.mute{color:var(--mute)}.none{color:var(--mute);padding:28px 0;text-align:center}
+mark{background:var(--hit);color:inherit}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:600 15px var(--sans)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 18px 40px;color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+footer a{color:inherit}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+/* ---------- large type: landing pages for specific volunteers (Will, 2026-11-05) ---------- */
+.large{font-size:20px;line-height:1.6}
+.large h1,.large h2{font-size:34px;line-height:1.2}
+.large h3{font-size:23px}
+.large .lead{font-size:23px;line-height:1.45}
+.large li{margin:0 0 10px}
+.large .facts,.large .meta{font-size:19px}
+.fit{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0}
+.fit a.case{border-left-width:8px;padding:16px 18px}
+.fit .ttl{display:block;font:600 26px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
+.fit .meta{font-size:17px;color:var(--ink)}
+.fit .go{display:block;margin-top:10px;font-weight:600;color:var(--acc)}
+@media print{header,nav,.btns,footer .noprint{display:none}body{background:#fff;color:#000}}
+
+/* 2026-11-27 accessibility audit (docs/ACCESSIBILITY.md): --mute, --acc, --danger, --warn darkened and --other-ink
+   added so all text reaches 7:1 (AAA); each page's main heading is now an h1, styled as the h2 it replaced. */
+
+/* ---------- 2026-11-27: one stylesheet for the whole Django site ----------
+   The Content-Security-Policy allows no inline styles, so what pages used to set with style="" is a class here. */
+.site-foot{border-top:0;margin-top:0;padding:0 18px 40px}
+.site-foot .wrap{display:block}
+.site-foot .foot{margin:10px 0 0}
+.inline{display:inline}
+.block{display:block}
+.ml-auto{margin-left:auto}
+.mt0{margin-top:0}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}.mt18{margin-top:18px}
+.my8{margin:8px 0}.mb10{margin:0 0 10px}.m6top{margin:6px 0 0}
+.list-tight{margin:6px 0 0 18px;padding:0}
+.fs13{font-size:13px}.fs14{font-size:14px}.fs16{font-size:16px}.fs19{font-size:19px}.fs32{font-size:32px}
+.headline{font-size:30px;margin-top:18px}
+.w320{max-width:320px}.w520{max-width:520px}.w560{max-width:560px}.w640{max-width:640px}
+.ta-left{text-align:left}
+.wrap-any{overflow-wrap:anywhere}
+.case.c-acc{border-left-color:var(--acc)}.case.c-other{border-left-color:var(--other)}.case.c-hand{border-left-color:var(--hand)}
+.danger-link{color:var(--danger)}
+td.tube{text-align:center;min-width:64px}
+table.small td,table.small th{font-size:13px}
+.footer-row{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+
+/* The shared disclaimer (Claude_AI/shared_reference/disclaimer/disclaimer.css), with a dark-mode version. */
+.disclaimer{background:#fff4e0;border-left:4px solid #8a4b00;padding:.4rem .7rem;color:#3b2a10;margin:.6rem 0}
+.disclaimer strong{font-weight:700}
+@media (prefers-color-scheme: dark){.disclaimer{background:#2e2414;border-left-color:#e6a35c;color:#f4e6cf}}
+
+/* Headings that follow the page's h1 keep their old look (h3 size) at the right level (audit 2026-11-27). */
+h2.as-h3{font:600 19px/1.3 var(--sans);margin:20px 0 6px;color:var(--acc)}
+.large h2.as-h3{font-size:23px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

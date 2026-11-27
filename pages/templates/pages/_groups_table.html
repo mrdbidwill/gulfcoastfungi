@@ -1,0 +1,5 @@
+<div class="scroll"><table><tr><th scope="col">Group</th><th scope="col">Where</th><th scope="col">Network</th><th scope="col">Last sign of activity</th></tr>
+{% for r in groups.shown %}<tr><td>{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td><td>{{ r.region }}</td><td>{{ r.umbrella }}</td><td>{{ r.activity_seen }}</td></tr>
+{% endfor %}</table></div>
+{% if groups.held %}<p class="mute">Heard of but not yet confirmed as active (not linked until they are): {{ groups.held }}. Send us an email if you know of an active group that should be listed here.</p>{% endif %}
+<p class="mute">Checked {{ groups.checked }}.</p>

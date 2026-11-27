@@ -1,0 +1,68 @@
+place,country,gulf,place_id,fungi_verifiable,fungi_research_grade,dna_its,dna_lsu
+Alabama,US,True,19,145689,41887,1964,8
+Alaska,US,False,6,118715,32377,1400,186
+Arizona,US,False,40,75254,16761,2860,304
+Arkansas,US,False,36,68374,15944,625,0
+California,US,False,14,1756280,548968,28422,729
+Colorado,US,False,34,131571,23735,2786,291
+Connecticut,US,False,49,113557,25834,150,0
+Delaware,US,False,4,25545,6513,13,0
+Florida,US,True,21,330512,75105,3862,102
+Georgia,US,False,23,270593,94957,951,3
+Hawaii,US,False,11,36804,7456,826,1
+Idaho,US,False,22,42991,11768,2506,3
+Illinois,US,False,35,204329,55761,434,1
+Indiana,US,False,20,181656,67449,21023,134
+Iowa,US,False,24,51432,13428,319,0
+Kansas,US,False,25,36412,8763,326,176
+Kentucky,US,False,26,98083,23656,329,0
+Louisiana,US,True,27,71974,12863,475,2
+Maine,US,False,17,170490,41295,209,2
+Maryland,US,False,39,264036,67126,359,0
+Massachusetts,US,False,2,381376,80331,1311,163
+Michigan,US,False,29,369975,106510,17720,50
+Minnesota,US,False,38,243374,74226,637,196
+Mississippi,US,True,37,42005,9629,361,8
+Missouri,US,False,28,106808,34734,4926,1
+Montana,US,False,16,38496,5683,279,1
+Nebraska,US,False,3,21425,5261,469,0
+Nevada,US,False,50,13813,1787,141,67
+New Hampshire,US,False,41,147537,30479,613,4
+New Jersey,US,False,51,229449,54037,525,13
+New Mexico,US,False,9,41789,6498,996,76
+New York,US,False,48,594420,154710,6735,33
+North Carolina,US,False,30,440294,97604,2735,41
+North Dakota,US,False,13,4193,945,9,0
+Ohio,US,False,31,367441,106919,6590,49
+Oklahoma,US,False,12,37876,5606,31,0
+Oregon,US,False,10,434606,114251,5969,1488
+Pennsylvania,US,False,42,612527,223625,10161,35
+Rhode Island,US,False,8,45901,9576,5,0
+South Carolina,US,False,43,95698,27168,131,3
+South Dakota,US,False,44,10163,1773,56,0
+Tennessee,US,False,45,208465,49024,1383,39
+Texas,US,True,18,432251,78556,639,1
+Utah,US,False,52,48855,7571,196,24
+Vermont,US,False,47,158230,37891,1337,0
+Virginia,US,False,7,381945,88594,3139,26
+Washington,US,False,46,623053,165644,13578,84
+West Virginia,US,False,33,108238,30495,2056,6
+Wisconsin,US,False,32,237869,62607,701,3
+Wyoming,US,False,15,19974,2237,65,0
+District of Columbia,US,False,5,54578,9568,1,0
+Alberta,CA,False,6834,115232,23085,769,0
+British Columbia,CA,False,7085,834518,167860,15273,3
+Manitoba,CA,False,7590,35087,6455,0,0
+New Brunswick,CA,False,7587,98140,27824,4923,0
+Newfoundland and Labrador,CA,False,7289,25654,4359,526,0
+Nova Scotia,CA,False,6853,179377,48337,660,0
+Ontario,CA,False,6883,793784,213916,709,4
+Prince Edward Island,CA,False,9116,36798,16939,1291,0
+Quebec,CA,False,13336,223836,55948,2623,42
+Saskatchewan,CA,False,7953,24247,4176,159,0
+Northwest Territories,CA,False,9079,4290,1030,0,0
+Nunavut,CA,False,13335,6438,1007,0,0
+Yukon,CA,False,13337,22234,5742,19,0
+United States,,False,1,10746938,2875201,153334,4353
+Canada,,False,6712,2399646,576679,26952,49
+World,,False,,22755245,6480363,190169,4885

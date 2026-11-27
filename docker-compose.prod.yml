@@ -1,0 +1,39 @@
+# Production (on the VPS): docker compose -f docker-compose.prod.yml up -d --build   (deploy/deploy.sh runs it)
+# Secrets come from .env (never in git; see .env.example).
+# The project name is explicit so it never collides with another site's containers on the same server.
+name: gulfcoastfungi
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: gulfcoastfungi
+      POSTGRES_USER: gulfcoastfungi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # volume gulfcoastfungi_pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gulfcoastfungi -d gulfcoastfungi"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  web:
+    build: .
+    user: "10001"
+    env_file: .env
+    environment:
+      DJANGO_DEBUG: "0"
+      DATABASE_HOST: db
+    ports:
+      - "127.0.0.1:8010:8000"   # nginx on the host proxies to this; fungalcharacters uses 8030, mrdbid.com 8020
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  pgdata:

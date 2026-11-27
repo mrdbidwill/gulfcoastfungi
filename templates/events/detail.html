@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ event.title }}{% endblock %}
+{% block description %}{{ event.title }}: {{ event.starts_at|date:"l j F Y" }}, {{ event.where }}. Posted by {{ event.group.name }}.{% endblock %}
+{% block content %}
+<p class="eyebrow">{{ event.group.name }}</p><h1 class="mt0">{{ event.title }}</h1>
+<div class="facts"><div><span class="k">When</span> {{ event.starts_at|date:"l j F Y, g:i a" }} – {{ event.ends_at|date:"g:i a" }}</div>
+<div><span class="k">Where</span> {{ event.where }}</div>
+{% if event.contact %}<div><span class="k">Contact</span> <a href="mailto:{{ event.contact }}">{{ event.contact }}</a></div>{% endif %}</div>
+{% if event.description %}<div class="writeup mt12">{{ event.description }}</div>{% endif %}
+<div class="btns"><a class="b" href="{% url 'event_list' %}">All events</a>{% if can_edit %}<a class="b" href="{% url 'event_edit' event.pk %}">Edit</a>{% endif %}</div>
+{% endblock %}

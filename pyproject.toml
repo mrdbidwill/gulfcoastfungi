@@ -1,0 +1,15 @@
+# Tool settings only; the site is not a Python package.
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "C4", "ERA", "T20", "FIX"]
+# E501: the formatter sets line length; long page-text strings stay whole. S101: assert is how tests check things.
+# S308: mark_safe is used only on escaped JSON-LD (pages/seo.py).
+ignore = ["E501", "S101", "S308"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests.py" = ["S105", "S106"]   # test passwords are fixtures, not secrets
+"tools/*.py" = ["T20", "S310"]

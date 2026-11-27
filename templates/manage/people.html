@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}People{% endblock %}
+{% block content %}
+<div class="titlerow"><h1 class="my8">People</h1><a class="b ml-auto" href="{% url 'manage_events' %}">Events</a></div>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Event planner for</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
+{% for p in people %}<tr><td><b>{{ p.display_name|default:"—" }}</b>{% if p.inat_login %}<br><span class="mute fs14">iNat: {{ p.inat_login }}</span>{% endif %}</td><td>{{ p.email }}</td>
+<td>{% if p.is_admin %}<span class="badge role">{{ p.get_role_display }}</span>{% else %}{{ p.get_role_display }}{% endif %}</td>
+<td>{% for m in p.memberships.all %}{% if m.role == 'planner' %}{{ m.group.name }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}</td>
+<td>{% if not p.is_active %}<span class="badge">Disabled</span>{% elif p.must_change_password %}<span class="badge warn">Temporary password</span>{% elif p.last_login %}<span class="badge ok">Active</span>{% else %}<span class="badge">Never signed in</span>{% endif %}</td>
+<td><a href="{% url 'person_edit' p.pk %}">Edit</a></td></tr>{% endfor %}</tbody></table></div>
+<div class="btns"><a class="b primary" href="{% url 'person_add' %}">+ Add person</a></div>
+{% endblock %}
