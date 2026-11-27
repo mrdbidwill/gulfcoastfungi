@@ -38,7 +38,9 @@ jobs:
           DJANGO_DEBUG=1 python manage.py test
           python -m unittest discover -s tools -t .
       - name: check --deploy (production settings)
-        run: DJANGO_DEBUG=0 DJANGO_ALLOWED_HOSTS=gulfcoastfungi.com python manage.py check --deploy --fail-level WARNING
+        run: |
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(50))')"
+          DJANGO_DEBUG=0 DJANGO_ALLOWED_HOSTS=gulfcoastfungi.com python manage.py check --deploy --fail-level WARNING
       - name: pip-audit
         run: pip-audit -r requirements.txt
       - name: gitleaks
