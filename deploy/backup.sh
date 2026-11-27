@@ -12,7 +12,6 @@ TODAY=$(date +%F)
 docker compose -f docker-compose.prod.yml exec -T db pg_dump -Fc -U gulfcoastfungi gulfcoastfungi > "$DIR/daily_$TODAY.dump.part"
 mv "$DIR/daily_$TODAY.dump.part" "$DIR/daily_$TODAY.dump"
 if [ "$(date +%d)" = "01" ]; then cp "$DIR/daily_$TODAY.dump" "$DIR/monthly_$(date +%Y-%m).dump"; fi
-ls -1t "$DIR"/daily_*.dump | tail -n +15 | xargs -r rm --
-ls -1t "$DIR"/monthly_*.dump 2>/dev/null | tail -n +7 | xargs -r rm --
+"$APP/deploy/prune_backups.sh" "$DIR"
 # Remove expired sign-in sessions.
 docker compose -f docker-compose.prod.yml exec -T web python manage.py clearsessions
