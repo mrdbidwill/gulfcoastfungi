@@ -20,7 +20,7 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /help/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
-Last run 2026-11-27: 27 pages × 2 color schemes = 54 page views, **0 violations** on the site's own pages:
+Last run 2026-12-02 (public pages after the home page change): 16 pages × 2 color schemes, 0 violations. Full run 2026-11-27: 27 pages × 2 color schemes = 54 page views, **0 violations** on the site's own pages:
 home, help, wanted, permission, connections, bench, field, about, data, data/all, data/counties, data/inat-help,
 events, track (empty and with a lookup), sign-in; signed in as an admin: manage events, add event, people, add person,
 specimens, add specimen, plates, add plate, a plate's tube grid, change password, sign-in security.

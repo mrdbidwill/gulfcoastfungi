@@ -67,3 +67,12 @@ Code and structure decisions only, dated. The site's plan, research and anything
   confirms their terms (DATA_LICENSE.md). `deploy/deploy.sh` refuses to deploy without them.
 - `data/groups.csv` keeps only the columns the Connections page shows; the old file's notes (names of people, private
   remarks) stayed in Claude_AI.
+
+## 2026-12-02 — Home page reorganized (Will, 2026-12-02: "cluttered … keep all of the information, but not necessarily as is")
+- New "What you have to do" card, Will's five steps: have an iNaturalist account, take good pictures, dry the specimen
+  properly, bag it with its iNaturalist number, send it to us (email first, as every other page says).
+- Order: what this is and who can take part (with an "Email for an invitation" button), then the five steps, then
+  what we do for you and the free/paid limits, then other ways in, who we are, background. Every fact the page carried
+  is still on it; text that duplicated the new steps was folded into them.
+- Cards in two columns (one on phones) with real h3 headings instead of bold spans, so the page has a heading outline.
+- On phones the header no longer stays on screen while scrolling: the menu wraps to two lines and covered too much.
