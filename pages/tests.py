@@ -14,12 +14,8 @@ from .urls import OLD_ADDRESSES
 
 PUBLIC = [
     "/",
-    "/help/",
-    "/wanted/",
     "/permission/",
     "/connections/",
-    "/bench/",
-    "/field/",
     "/about/",
     "/data/",
     "/data/all/",
@@ -98,9 +94,10 @@ class PublicPages(TestCase):
             self.assertIn(AI_LINE, body, url)
             self.assertIn("Text on this site: CC0 (no rights reserved)", body, url)
             main = body.split('<main id="main"><div class="wrap">', 1)[1].split("</main>", 1)[0].strip()
-            self.assertTrue(main.startswith(DISCLAIMER), url)  # first thing on the page
-            self.assertTrue(main.removesuffix("</div>").strip().endswith("</p>"), url)
-            self.assertEqual(main.count(DISCLAIMER), 2, url)  # top and bottom
+            self.assertFalse(main.startswith(DISCLAIMER), url)  # not at the top (Will, 2026-12-02)
+            self.assertEqual(main.count(DISCLAIMER), 1, url)
+            last = main.removesuffix("</div>").strip()
+            self.assertTrue(last.endswith("</p>") and DISCLAIMER in last[last.rfind("<p ") :], url)  # last thing
 
     def test_no_inline_styles_or_scripts(self):
         """The Content-Security-Policy allows no inline style or script; every page must work under it."""
@@ -218,7 +215,7 @@ class HostedPage(TestCase):
         self.assertEqual(r.status_code, 200)
         original = (hosted.HOSTED_DIR / "lumen_granuli_praecisi_v1_0" / "index.html").read_bytes()
         body = r.content
-        self.assertEqual(body.count(DISCLAIMER.encode()), 2)
+        self.assertEqual(body.count(DISCLAIMER.encode()), 1)
         stripped = re.sub(rb'<link rel="stylesheet" href="[^"]+"><p class="disclaimer">.*?</p>', b"", body)
         self.assertEqual(stripped, original)
         csp = r.headers["Content-Security-Policy"]

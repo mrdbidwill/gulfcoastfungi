@@ -15,7 +15,7 @@ tools that help citizen scientists do careful work. Nothing here needs permissio
 
 ## What is in it
 
-One Django site: the public pages (home, how to help, data pages, iNaturalist search help), the events list,
+One Django site: the public pages (home, data pages, iNaturalist search help), the events list,
 the public specimen tracker (`/track/`), and the signed-in screens where volunteers manage events, specimens and plates.
 
 | Folder | What |

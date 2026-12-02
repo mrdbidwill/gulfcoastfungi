@@ -27,17 +27,6 @@ PAGES = {
         "Get your mushroom sequenced. Improve science for everyone. A Baldwin County, Alabama effort to increase the number of DNA-sequenced fungi, through MycoMap and iNaturalist.",
         "home",
     ),
-    "help": Page(
-        "help/",
-        "How to help",
-        "What a collector, a bench volunteer, a foray leader, or a landowner can do now for Gulf Coast Fungi.",
-        "help",
-    ),
-    "wanted": Page(
-        "wanted/",
-        "Wanted",
-        "The genus wanted list: which fungi of Baldwin County, Alabama most need collections and DNA sequences, genus by genus.",
-    ),
     "permission": Page(
         "permission/",
         "Permission",
@@ -47,16 +36,6 @@ PAGES = {
         "connections/",
         "Connections",
         "The organizations and tools Gulf Coast Fungi works with: MycoMap, iNaturalist, FunDiS, Mycota Lab, dikarya.us.",
-    ),
-    "bench": Page(
-        "bench/",
-        "Bench volunteers",
-        "Bench volunteers take fungi specimens that collectors have already dried, bagged, and labeled, and get them ready for DNA sequencing.",
-    ),
-    "field": Page(
-        "field/",
-        "Field volunteers",
-        "Mushrooms as a hobby: find, photograph, and collect fungi, and send your best finds for DNA sequencing.",
     ),
     "about": Page(
         "about/",

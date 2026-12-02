@@ -2,7 +2,7 @@
 
 Brian Hunt's Lumen Granuli Praecisi (v1.0), hosted here since 2026-11-23 (PLAN.md; Will, 2026-11-11: keep it working
 in both places). The files in hosted/ are byte-for-byte the author's. As the page is served, the shared disclaimer
-(Claude_AI/shared_reference/disclaimer/) is added at the top and bottom of its body; the author's file is not edited.
+(Claude_AI/shared_reference/disclaimer/) is added at the bottom of its body; the author's file is not edited.
 
 The author's files are not in the public repository until Will confirms the author's terms allow it (DATA_LICENSE.md);
 hosted/ is kept on the Mac and deployed from there. Without it these addresses answer 404.
@@ -25,7 +25,6 @@ PAGES = {
     "lumen-granuli-praecisi": {"folder": "lumen_granuli_praecisi_v1_0", "page": "index.html"},
 }
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*\.(jpe?g|png|gif|webp)$", re.IGNORECASE)
-BODY_OPEN = re.compile(rb"<body\b[^>]*>", re.IGNORECASE)
 BODY_CLOSE = re.compile(rb"</body\s*>", re.IGNORECASE)
 STYLE_BLOCK = re.compile(rb"<style[^>]*>(.*?)</style>", re.IGNORECASE | re.DOTALL)
 
@@ -48,11 +47,10 @@ def _with_disclaimer(body):
         f'<link rel="stylesheet" href="{static("hosted.css")}">'.encode()
         + render_to_string("_disclaimer.html").strip().encode()
     )
-    m = BODY_OPEN.search(body)
     ends = list(BODY_CLOSE.finditer(body))
-    if m and ends and ends[-1].start() > m.end():
-        return body[: m.end()] + notice + body[m.end() : ends[-1].start()] + notice + body[ends[-1].start() :]
-    return notice + body + notice
+    if ends:
+        return body[: ends[-1].start()] + notice + body[ends[-1].start() :]
+    return body + notice
 
 
 @require_safe

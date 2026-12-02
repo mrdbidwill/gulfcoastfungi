@@ -51,11 +51,6 @@ nav a.cta:hover{background:var(--other);color:#fff}
 
 /* ---------- layout ---------- */
 main{padding:18px 18px 90px}
-.hero{padding:34px 0 18px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
-.hero h2{font:600 clamp(30px,4.2vw,42px)/1.12 var(--serif);margin:0 0 14px;letter-spacing:-.3px}
-.hero p.lead{font-size:19px;color:var(--mute);margin:0 0 18px}
-.hero .art{justify-self:end}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .art{display:none}}
 h2{font:600 27px/1.25 var(--serif);margin:30px 0 10px}
 h3{font:600 19px/1.3 var(--sans);margin:20px 0 6px;color:var(--acc)}
 .eyebrow{font:600 12px/1 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--other-ink);margin:0 0 8px}
@@ -138,18 +133,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 18px 40px;c
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
 footer a{color:inherit}
 .foot{color:var(--mute);font-size:14px;margin-top:28px}
-/* ---------- large type: landing pages for specific volunteers (Will, 2026-11-05) ---------- */
-.large{font-size:20px;line-height:1.6}
-.large h1,.large h2{font-size:34px;line-height:1.2}
-.large h3{font-size:23px}
-.large .lead{font-size:23px;line-height:1.45}
-.large li{margin:0 0 10px}
-.large .facts,.large .meta{font-size:19px}
-.fit{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0}
-.fit a.case{border-left-width:8px;padding:16px 18px}
-.fit .ttl{display:block;font:600 26px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
-.fit .meta{font-size:17px;color:var(--ink)}
-.fit .go{display:block;margin-top:10px;font-weight:600;color:var(--acc)}
 @media print{header,nav,.btns,footer .noprint{display:none}body{background:#fff;color:#000}}
 
 /* 2026-11-27 accessibility audit (docs/ACCESSIBILITY.md): --mute, --acc, --danger, --warn darkened and --other-ink
@@ -166,7 +149,7 @@ footer a{color:inherit}
 .mt0{margin-top:0}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}.mt18{margin-top:18px}
 .my8{margin:8px 0}.mb10{margin:0 0 10px}.m6top{margin:6px 0 0}
 .list-tight{margin:6px 0 0 18px;padding:0}
-.fs13{font-size:13px}.fs14{font-size:14px}.fs16{font-size:16px}.fs19{font-size:19px}.fs32{font-size:32px}
+.fs13{font-size:13px}.fs14{font-size:14px}.fs16{font-size:16px}.fs19{font-size:19px}
 .headline{font-size:30px;margin-top:18px}
 .w320{max-width:320px}.w520{max-width:520px}.w560{max-width:560px}.w640{max-width:640px}
 .ta-left{text-align:left}
@@ -184,7 +167,6 @@ table.small td,table.small th{font-size:13px}
 
 /* Headings that follow the page's h1 keep their old look (h3 size) at the right level (audit 2026-11-27). */
 h2.as-h3{font:600 19px/1.3 var(--sans);margin:20px 0 6px;color:var(--acc)}
-.large h2.as-h3{font-size:23px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---------- home page layout (2026-12-02, Will: less cluttered, same information) ---------- */
@@ -199,5 +181,6 @@ h2.as-h3{font:600 19px/1.3 var(--sans);margin:20px 0 6px;color:var(--acc)}
 .card-h{font:600 18px/1.3 var(--serif);color:var(--ink);margin:2px 0 4px}
 .case p.meta{margin:4px 0 0}
 .mb0{margin-bottom:0}
+a.b.big{font-size:17px;padding:13px 22px}
 /* On phones the menu wraps to several lines; a header that stays on screen would cover too much of the page. */
 @media (max-width:760px){header{position:static}}

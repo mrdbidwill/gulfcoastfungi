@@ -1,4 +1,5 @@
-"""Public page addresses. The old static file names (help.html …) answer 301 to the new clean addresses."""
+"""Public page addresses. The old static file names (about.html …) answer 301 to the new clean addresses, and the
+addresses of removed pages answer 301 to the home page."""
 
 from django.templatetags.static import static
 from django.urls import path, re_path
@@ -8,13 +9,17 @@ from . import hosted, views
 
 app_name = "pages"
 
-TEXT_PAGES = ["help", "wanted", "permission", "connections", "bench", "field", "about"]
+TEXT_PAGES = ["permission", "connections", "about"]
+# Removed 2026-12-02 (DECISIONS.md, "One path: get started collecting"); links to them land on the home page.
+REMOVED_PAGES = ["help", "wanted", "bench", "field"]
 
 # Old address -> new address (DECISIONS.md, "Pages app"). events.html was the unlinked static Events page; the
 # Events list has been /events/ since 2026-11-03.
 OLD_ADDRESSES = {
     "index.html": "/",
     **{f"{n}.html": f"/{n}/" for n in TEXT_PAGES},
+    **{f"{n}.html": "/" for n in REMOVED_PAGES},
+    **{f"{n}/": "/" for n in REMOVED_PAGES},
     "events.html": "/events/",
     "data.html": "/data/",
     "data-all.html": "/data/all/",

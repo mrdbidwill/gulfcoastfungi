@@ -5,7 +5,6 @@ from django.conf import settings
 
 MAIN_NAV = [
     {"key": "home", "href": "/", "label": "Home"},
-    {"key": "help", "href": "/help/", "label": "How to help"},
     {"key": "events", "href": "/events/", "label": "Events"},
     {"key": "track", "href": "/track/", "label": "Track"},
     {"key": "data", "href": "/data/", "label": "Data"},

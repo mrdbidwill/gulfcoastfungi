@@ -14,10 +14,10 @@ Code and structure decisions only, dated. The site's plan, research and anything
 
 ## 2026-11-27 — Pages app
 - The public pages keep their text exactly; the old and new pages were compared line by line (visible text). Changes
-  on purpose: the shared disclaimer at the top and bottom of every page, a "Skip to content" link, and the footer's
-  "Updated" date now set by hand (`TEXT_UPDATED`).
+  on purpose: the shared disclaimer at the top and bottom of every page (top removed 2026-12-02), a "Skip to content"
+  link, and the footer's "Updated" date now set by hand (`TEXT_UPDATED`).
 - Clean addresses: `/help/`, `/wanted/`, `/permission/`, `/connections/`, `/bench/`, `/field/`, `/about/`, `/data/`,
-  `/data/all/`, `/data/counties/`, `/data/inat-help/`. Every old `.html` address answers 301 to its new one
+  `/data/all/`, `/data/counties/`, `/data/inat-help/` (help, wanted, bench and field removed 2026-12-02). Every old `.html` address answers 301 to its new one
   (`pages/urls.py`, `OLD_ADDRESSES`), keeping any query string. `events.html` (the unlinked static Events page)
   redirects to `/events/`, the live Events list since 2026-11-03.
 - The Data pages read the newest dated CSV in `data/` on each request (cached per process), as the builders did.
@@ -76,3 +76,18 @@ Code and structure decisions only, dated. The site's plan, research and anything
   is still on it; text that duplicated the new steps was folded into them.
 - Cards in two columns (one on phones) with real h3 headings instead of bold spans, so the page has a heading outline.
 - On phones the header no longer stays on screen while scrolling: the menu wraps to two lines and covered too much.
+
+## 2026-12-02 — One path: get started collecting (Will, 2026-12-02)
+- "Focus all on motivating people to GET STARTED with collecting process … I don't want confusion, just a direct
+  method." The How to help, Wanted, Field volunteers and Bench volunteers pages are removed, with every link to them
+  and every call for volunteers. Their addresses (and the old `.html` names) answer 301 to the home page
+  (`REMOVED_PAGES` in pages/urls.py), so shared links still land somewhere useful.
+- The home page is one path: what this is, "Get started: 5 steps", the five steps with MycoMap's photo, drying, bag and
+  mailing details (each linked to that section of mycomap.org/protocols, read 2026-12-02), then what we do, the
+  limits, collecting with others, why it matters, who we are. Dates speak of now through Spring 2027.
+- The background cards not about getting started (Built on others' work, How we think about being wrong, Lumen Granuli
+  Praecisi, Not the Gulf Coast Fungi Fest) moved, unchanged, to About.
+- The menu's Sign in is a plain link; the highlighted button in the header is "Get started" (/#steps).
+- The shared disclaimer is at the bottom of every page only, Brian Hunt's hosted page included; the exception is noted
+  in Claude_AI/shared_reference/disclaimer/README.md.
+- The Track page explains failed sequences itself (sources on the page), since the help page that did is gone.

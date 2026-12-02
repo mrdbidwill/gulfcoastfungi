@@ -32,7 +32,8 @@ the checks on every push; run them locally before committing:
 - Nothing about eating mushrooms, anywhere (tests check the site's own words; the shared disclaimer is the exception).
 - US English. A source for every factual claim, on the page.
 - Every page carries, unchanged: the poison-control line, the AI disclosure (PLAN.md Decisions 2026-11-07, change
-  only at Will's word), the CC0 line, and the shared disclaimer at top and bottom (base.html, `_disclaimer.html`).
+  only at Will's word), the CC0 line, and the shared disclaimer at the bottom (base.html, `_disclaimer.html`; the
+  top copy removed at Will's word, 2026-12-02).
 - When page text changes, set `TEXT_UPDATED` in pages/context_processors.py to that date.
 
 ## Experiments
