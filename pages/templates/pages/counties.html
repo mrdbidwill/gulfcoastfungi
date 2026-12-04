@@ -3,7 +3,7 @@
 <h1>Counties of the five Gulf states</h1>
 <p>Fungi observations on iNaturalist and how many carry an ITS DNA barcode, county by county (parish by parish in Louisiana), read on {{ read_on }}. State totals here are sums of county places and can differ by a few observations from the state places on the state page. Each state's table is sorted by barcodes; jump: {% for s in counties.states %}<a href="#{{ s.code }}">{{ s.name }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}.</p>
 {% for s in counties.states %}<h2 id="{{ s.code }}">{{ s.name }}</h2><p>{{ s.rows|length }} {{ s.units }}: {{ s.obs|intcomma }} fungi observations, {{ s.its|intcomma }} with an ITS barcode; {{ s.with_any }} of {{ s.rows|length }} have at least one barcoded observation.</p>
-<div class="scroll"><table><tr><th scope="col">{{ s.unit }}</th><th scope="col">Fungi observations</th><th scope="col">With ITS barcode</th><th scope="col">ITS per 1,000</th></tr>
+<div class="scroll"><table><tr><th scope="col">{{ s.unit }}</th><th scope="col" class="num">Fungi observations</th><th scope="col" class="num">With ITS barcode</th><th scope="col" class="num">ITS per 1,000</th></tr>
 {% for r in s.rows %}<tr><td>{{ r.county }}</td><td class="num">{{ r.fungi_verifiable|intcomma }}</td><td class="num"><strong>{{ r.dna_its|intcomma }}</strong></td><td class="num">{{ r.rate1 }}</td></tr>
 {% endfor %}</table></div>
 {% endfor %}
