@@ -248,21 +248,29 @@ PIECES = [
     ),
 ]
 
+# (title, short explanation or "", query)
 READY = [
     (
-        "Fungi in Baldwin County with an ITS barcode (the standard fungal DNA barcode)",
+        "Fungi in Baldwin County with an ITS barcode",
+        "ITS is the standard fungal DNA barcode.",
         "taxon_id=47170&place_id=481&field:DNA%20Barcode%20ITS",
     ),
     (
-        "Fungi in Baldwin County with a provisional species name (a working name for a species not yet formally named)",
+        "Fungi in Baldwin County with a provisional species name",
+        "A working name for a species not yet formally named.",
         "taxon_id=47170&place_id=481&field:Provisional%20Species%20Name",
     ),
-    ("Fungi in Baldwin County with a voucher number", "taxon_id=47170&place_id=481&field:Voucher%20Number(s)"),
+    ("Fungi in Baldwin County with a voucher number", "", "taxon_id=47170&place_id=481&field:Voucher%20Number(s)"),
     (
         "Fungi in Baldwin County, Research Grade, no ITS barcode yet",
+        "",
         "taxon_id=47170&place_id=481&quality_grade=research&without_field=DNA%20Barcode%20ITS",
     ),
-    ("Amanita in Baldwin County, June through September, any year", "taxon_name=Amanita&place_id=481&month=6,7,8,9"),
+    (
+        "Amanita in Baldwin County, June through September",
+        "Any year.",
+        "taxon_name=Amanita&place_id=481&month=6,7,8,9",
+    ),
 ]
 
 
@@ -301,7 +309,7 @@ def context():
     return {
         "fields": rows,
         "groups": groups,
-        "ready": [{"label": t, "link": EXPLORE + q} for t, q in READY],
+        "ready": [{"title": t, "note": n, "link": EXPLORE + q} for t, n, q in READY],
         "keyword_count": len(keywords),
         "keywords_first": ", ".join(keywords[:5]),
         "min_values": data.get("min_values", 0),

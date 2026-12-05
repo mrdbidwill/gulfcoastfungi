@@ -1,57 +1,73 @@
 {% extends "pages/_data_base.html" %}{% load static humanize %}
 {% block content %}{% with h=help %}
 <h1>iNaturalist Help</h1>
-<p>Every search on iNaturalist's Explore page is a web address. Change the address and the search changes. It works on anyone's observations, not only your own.</p>
-<p>On this page: <a href="#build">build a search</a> · <a href="#ready">ready-made searches</a> · <a href="#pieces">every address piece</a> · <a href="#fields">find a field name</a> · <a href="#limits">limits</a>.</p>
+<p class="lead-sm">Find fungi observations on iNaturalist, anyone's, not only your own. Every search on iNaturalist's Explore page is a web address: change the address and the search changes. Start with a ready-made search, build your own, or look up the pieces.</p>
+<nav class="jump" aria-label="On this page"><a href="#ready">Ready-made searches</a><a href="#build">Build a search</a><a href="#pieces">Every address piece</a><a href="#fields">Find a field name</a><a href="#limits">Limits</a></nav>
 
-<h2 id="build">Build a search</h2>
-<p>Fill in any boxes; leave the rest empty. The address updates as you type. "Open on iNaturalist" opens it in a new tab.</p>
-<form id="bld" class="facts">
-<div class="field"><label for="b_user">Observer login (several: separate with commas)</label><input id="b_user" autocomplete="off" placeholder="the name in their profile address"></div>
-<div class="field"><label for="b_taxon">Genus, species, or common name (check the spelling: an unknown name finds everything)</label><input id="b_taxon" autocomplete="off" placeholder="e.g. Amanita, or Amanita persicina"></div>
-<div class="field"><label class="check"><input type="checkbox" id="b_fungi" checked> Fungi only (used when the name box is empty)</label></div>
+<h2 id="ready">Ready-made searches</h2>
+<p>Each opens on iNaturalist.</p>
+<div class="two">{% for r in h.ready %}
+<a class="case go-card" href="{{ r.link }}" rel="noopener"><span class="card-h">{{ r.title }}</span>{% if r.note %}<span class="meta block">{{ r.note }}</span>{% endif %}<span class="go">Open on iNaturalist →</span></a>{% endfor %}
+<div class="case c-hand"><span class="card-h block">One observer's fungi with an ITS barcode</span><span class="meta block">Put their login in place of LOGIN: <code>user_id=LOGIN&amp;taxon_id=47170&amp;field:DNA%20Barcode%20ITS</code>, or use the builder below.</span></div>
+</div>
+
+<section id="build" aria-labelledby="build-h">
+<h2 id="build-h">Build a search</h2>
+<p>Fill in any boxes; leave the rest empty. The address updates as you type.</p>
+<form id="bld" class="facts builder">
+<div class="form-grid">
+<div class="field"><label for="b_user">Observer login</label><input id="b_user" autocomplete="off" placeholder="the name in their profile address" aria-describedby="b_user_h"><div class="help" id="b_user_h">Several: separate with commas.</div></div>
+<div class="field"><label for="b_taxon">Genus, species, or common name</label><input id="b_taxon" autocomplete="off" placeholder="e.g. Amanita, or Amanita persicina" aria-describedby="b_taxon_h"><div class="help" id="b_taxon_h">Check the spelling: an unknown name finds everything.</div></div>
 <div class="field"><label for="b_place">Place</label><select id="b_place"><option value="481">Baldwin County, Alabama</option><option value="19">Alabama</option><option value="1">United States</option><option value="any">Anywhere</option><option value="other">Other place number…</option></select></div>
-<div class="field" id="b_pnum_w" hidden><label for="b_pnum">Place number (after place_id= in an Explore address)</label><input id="b_pnum" inputmode="numeric" autocomplete="off"></div>
+<div class="field" id="b_pnum_w" hidden><label for="b_pnum">Place number</label><input id="b_pnum" inputmode="numeric" autocomplete="off" aria-describedby="b_pnum_h"><div class="help" id="b_pnum_h">The number after place_id= in an Explore address.</div></div>
 <div class="field"><label for="b_d1">Observed from</label><input type="date" id="b_d1"></div>
 <div class="field"><label for="b_d2">Observed to</label><input type="date" id="b_d2"></div>
-<div class="field"><label for="b_month">Months of any year (numbers 1 to 12, e.g. 6,7,8)</label><input id="b_month" autocomplete="off" placeholder="e.g. 6,7,8,9"></div>
-<div class="field"><label for="b_field">Has this observation field</label><input id="b_field" list="b_fields" autocomplete="off" placeholder="e.g. DNA Barcode ITS"><datalist id="b_fields">{% for f in h.fields %}<option value="{{ f.name }}">{% endfor %}</datalist></div>
-<div class="field"><label for="b_fval">…with this exact value (optional; for a field that holds a taxon, its number; dates as year-month-day)</label><input id="b_fval" autocomplete="off"></div>
+<div class="field span-all"><label class="check"><input type="checkbox" id="b_fungi" checked> Fungi only (used when the name box is empty)</label></div>
+</div>
+<details class="more"><summary>More options: months, observation fields, words, quality</summary>
+<div class="form-grid">
+<div class="field"><label for="b_month">Months of any year</label><input id="b_month" autocomplete="off" placeholder="e.g. 6,7,8,9" aria-describedby="b_month_h"><div class="help" id="b_month_h">Numbers 1 to 12, separated by commas.</div></div>
+<div class="field"><label for="b_qg">Quality</label><select id="b_qg"><option value="">Research Grade and Needs ID (iNaturalist's default)</option><option value="research">Research Grade only</option><option value="needs_id">Needs ID only</option><option value="casual">Casual only</option><option value="any">All, casual included</option></select></div>
+<div class="field"><label for="b_field">Has this observation field</label><input id="b_field" list="b_fields" autocomplete="off" placeholder="e.g. DNA Barcode ITS" aria-describedby="b_field_h"><datalist id="b_fields">{% for f in h.fields %}<option value="{{ f.name }}">{% endfor %}</datalist><div class="help" id="b_field_h">Start typing to pick from the list; see <a href="#fields">Find a field name</a>.</div></div>
+<div class="field"><label for="b_fval">…with this exact value (optional)</label><input id="b_fval" autocomplete="off" aria-describedby="b_fval_h"><div class="help" id="b_fval_h">For a field that holds a taxon, its number; dates as year-month-day.</div></div>
 <div class="field"><label for="b_q">Words or tag</label><input id="b_q" autocomplete="off"></div>
 <div class="field"><label for="b_on">Look for the words in</label><select id="b_on"><option value="">Notes, tags, names and locality</option><option value="tags">Tags only</option><option value="description">Notes only</option><option value="place">Locality only</option><option value="names">Taxon names only</option></select></div>
-<div class="field"><label for="b_qg">Quality</label><select id="b_qg"><option value="">Research Grade and Needs ID (iNaturalist's default)</option><option value="research">Research Grade only</option><option value="needs_id">Needs ID only</option><option value="casual">Casual only</option><option value="any">All, casual included</option></select></div>
+</div>
+</details>
 </form>
-<p id="b_warn" class="alert" role="status" hidden></p>
-<p class="mt12"><strong>Address:</strong> <code id="b_url" class="wrap-any"></code></p>
-<p class="btns"><a class="b primary" id="b_go" href="https://www.inaturalist.org/observations?taxon_id=47170&amp;place_id=481" target="_blank" rel="noopener">Open on iNaturalist</a> <button type="button" id="b_copy">Copy address</button> <span id="b_msg" class="mute" aria-live="polite"></span></p>
-<noscript><p class="mute">The builder needs JavaScript. The lists below work without it.</p></noscript>
+<div class="result" id="b_result">
+<p id="b_warn" class="alert warn" role="status" hidden></p>
+<p class="mb0"><strong>Your search address</strong></p>
+<p class="my8"><code id="b_url" class="wrap-any">https://www.inaturalist.org/observations?taxon_id=47170&amp;place_id=481</code></p>
+<p class="btns mb0"><a class="b primary" id="b_go" href="https://www.inaturalist.org/observations?taxon_id=47170&amp;place_id=481" target="_blank" rel="noopener">Open on iNaturalist<span class="visually-hidden"> (opens in a new tab)</span></a> <button type="button" id="b_copy">Copy address</button> <span id="b_msg" class="mute" aria-live="polite"></span></p>
+</div>
+<noscript><p class="mute">The builder needs JavaScript. The ready-made searches and the lists below work without it.</p></noscript>
+</section>
 
 <h2>Type it yourself</h2>
 <ol class="steps">
 <li>Open iNaturalist's Explore page, <a href="https://www.inaturalist.org/observations" rel="noopener">inaturalist.org/observations</a>.</li>
 <li>Set what you can with the search boxes at the top and the Filters button.</li>
-<li>For anything else, click in the address bar and go to the very end. Type <code>&amp;</code> and a piece from the table below (if the address has no <code>?</code> in it, type <code>?</code> instead of <code>&amp;</code>), then press Return.</li>
+<li>For anything else, click in the address bar and go to the very end. Type <code>&amp;</code> and a piece from the tables below (if the address has no <code>?</code> in it, type <code>?</code> instead of <code>&amp;</code>), then press Return.</li>
 <li>Bookmark the page to keep the search.</li>
 </ol>
 <p>Most of the same pieces work on the Identify page (<code>inaturalist.org/observations/identify?</code>), which by default shows only Needs ID observations you have not yet reviewed.</p>
 
-<h2 id="ready">Ready-made searches</h2>
-<ol>{% for r in h.ready %}<li><a href="{{ r.link }}" rel="noopener">{{ r.label }}</a></li>{% endfor %}<li>One observer's fungi with an ITS barcode: put their login in place of LOGIN, <code>user_id=LOGIN&amp;taxon_id=47170&amp;field:DNA%20Barcode%20ITS</code>, or use the builder.</li></ol>
-
 <h2 id="pieces">Every address piece</h2>
-<p>Join pieces with <code>&amp;</code>. LOGIN, NUMBER, NAME, WORD and VALUE stand for what you fill in. "Open" links search Fungi in Baldwin County unless the piece names something else. <span class="mute">†</span> = in iNaturalist's API documentation but not in its help article; worked on {{ h.tested }}.</p>
-{% for group, rows in h.groups %}<h3>{{ group }}</h3><div class="scroll"><table><tr><th scope="col">To find</th><th scope="col">Add</th><th scope="col">Notes</th><th scope="col">Try it</th></tr>
-{% for r in rows %}<tr><td>{{ r.find }}{% if r.api %} <span class="mute">†</span>{% endif %}</td><td><code>{{ r.piece }}</code></td><td>{{ r.note }}</td><td>{% if r.link %}<a href="{{ r.link }}" rel="noopener">open</a>{% endif %}</td></tr>
-{% endfor %}</table></div>{% endfor %}
+<p>Join pieces with <code>&amp;</code>. LOGIN, NUMBER, NAME, WORD and VALUE stand for what you fill in. "Try it" links search Fungi in Baldwin County unless the piece names something else. <span class="mute">†</span> = in iNaturalist's API documentation but not in its help article; worked on {{ h.tested }}. Open a group to see its pieces.</p>
+{% for group, rows in h.groups %}<details class="group"><summary>{{ group }} <span class="mute fs14">({{ rows|length }} piece{{ rows|length|pluralize }})</span></summary><div class="scroll"><table><tr><th scope="col">To find</th><th scope="col">Add</th><th scope="col">Notes</th><th scope="col" class="nowrap">Try it</th></tr>
+{% for r in rows %}<tr><td>{{ r.find }}{% if r.api %} <span class="mute">†</span>{% endif %}</td><td><code>{{ r.piece }}</code></td><td>{{ r.note }}</td><td>{% if r.link %}<a href="{{ r.link }}" rel="noopener">open<span class="visually-hidden">: {{ r.find }}</span></a>{% endif %}</td></tr>
+{% endfor %}</table></div></details>{% endfor %}
 
 <h2 id="fields">Find a field name</h2>
-<p>Observation fields are labeled boxes observers fill in, such as <em>DNA Barcode ITS</em> or <em>Provisional Species Name</em>. A search must use the exact name. This list has {{ h.fields|length }} fields, found by searching iNaturalist's field list for {{ h.keyword_count }} fungus-related words ({{ h.keywords_first }} and others), each used at least {{ h.min_values|intcomma }} times on iNaturalist and on at least {{ h.field_min }} Fungi observations (all quality grades, worldwide); two fields are left out. Most used on Fungi first. Read {{ h.read_on }}. Type part of a name or description to narrow it.</p>
-<div class="field"><label for="f_q">Filter</label><input id="f_q" autocomplete="off" placeholder="e.g. barcode, voucher, provisional, substrate"></div>
+<p>Observation fields are labeled boxes observers fill in, such as <em>DNA Barcode ITS</em> or <em>Provisional Species Name</em>. A search must use the exact name. Type part of a name or description to find one.</p>
+<div class="field w560"><label for="f_q">Find a field</label><input id="f_q" type="search" autocomplete="off" placeholder="e.g. barcode, voucher, provisional, substrate"></div>
 <p class="mute" id="f_n" aria-live="polite"></p>
+<details id="f_d" class="group"><summary>All {{ h.fields|length }} fields, most used on Fungi first</summary>
 <div class="scroll"><table id="f_t"><caption class="mute ta-left">Observation fields used on Fungi, {{ h.read_on }}</caption><tr><th scope="col">Field name</th><th scope="col">Holds</th><th scope="col" class="num">Fungi observations</th><th scope="col">Description by its creator (shortened)</th><th scope="col">Search</th></tr>
-{% for f in h.fields %}<tr data-s="{{ f.search }}"><td><a href="https://www.inaturalist.org/observation_fields/{{ f.id }}" rel="noopener">{{ f.name }}</a></td><td>{{ f.kind }}</td><td class="num">{{ f.count|intcomma }}</td><td>{{ f.description }}</td><td><a href="{{ f.link }}" rel="noopener">Fungi with it</a></td></tr>
-{% endfor %}</table></div>
-<p class="mute">The field name links to its page on iNaturalist. "Holds" is the kind of value: text, a number, a DNA sequence, a date, or a taxon number. Several fields are near-duplicates made by different people, so a search on one spelling misses the others. <a href="https://www.inaturalist.org/observation_fields" rel="noopener">iNaturalist's full field list</a> has every field.</p>
+{% for f in h.fields %}<tr data-s="{{ f.search }}"><td><a href="https://www.inaturalist.org/observation_fields/{{ f.id }}" rel="noopener">{{ f.name }}</a></td><td>{{ f.kind }}</td><td class="num">{{ f.count|intcomma }}</td><td>{{ f.description }}</td><td><a href="{{ f.link }}" rel="noopener">Fungi with it<span class="visually-hidden">: {{ f.name }}</span></a></td></tr>
+{% endfor %}</table></div></details>
+<p class="mute">The field name links to its page on iNaturalist. "Holds" is the kind of value: text, a number, a DNA sequence, a date, or a taxon number. Several fields are near-duplicates made by different people, so a search on one spelling misses the others. <a href="https://www.inaturalist.org/observation_fields" rel="noopener">iNaturalist's full field list</a> has every field. How this list was made: {{ h.fields|length }} fields, found by searching iNaturalist's field list for {{ h.keyword_count }} fungus-related words ({{ h.keywords_first }} and others), each used at least {{ h.min_values|intcomma }} times on iNaturalist and on at least {{ h.field_min }} Fungi observations (all quality grades, worldwide); two fields are left out. Read {{ h.read_on }}.</p>
 
 <h2 id="limits">Limits worth knowing</h2>
 <ul>

@@ -91,3 +91,14 @@ Code and structure decisions only, dated. The site's plan, research and anything
 - The shared disclaimer is at the bottom of every page only, Brian Hunt's hosted page included; the exception is noted
   in Claude_AI/shared_reference/disclaimer/README.md.
 - The Track page explains failed sequences itself (sources on the page), since the help page that did is gone.
+
+## 2026-12-04 — iNaturalist Help page reworked for use (Will: "needs a big user experience improvement")
+- Order: ready-made searches first (cards), then the builder, then the reference. Same facts, links and example
+  searches as before (tools/inat_help_check.py still finds every example link).
+- Builder: two columns; the common boxes shown, the rest under "More options"; long label notes moved into hints
+  under each box (aria-describedby); the search address and its buttons stay in view at the bottom of the screen
+  while the builder is (not on phones, where the box would cover too much).
+- The address-piece tables and the 247-row field list are folded (`<details>`); typing in the field filter opens the
+  list. Repeated "open" links carry the row's name for screen readers.
+- Long code samples wrap, so the page no longer scrolls sideways on phones. The page went from about 23,000 to
+  3,500 pixels tall on a desktop.

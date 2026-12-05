@@ -34,11 +34,14 @@
   else $("b_msg").textContent="Select the address and copy it.";
  });
  build();
+ // Values the browser restored after Back, in the folded "More options": show them.
+ if(["b_month","b_field","b_fval","b_q","b_on","b_qg"].some(function(i){return $(i).value})) document.querySelector("details.more").open=true;
  var rows=[].slice.call(document.querySelectorAll("#f_t tr[data-s]"));
  function filt(){
   var q=$("f_q").value.trim().toLowerCase(), k=0;
   rows.forEach(function(r){ var on=!q||r.getAttribute("data-s").indexOf(q)>=0; r.hidden=!on; if(on)k++; });
-  $("f_n").textContent=k+" of "+rows.length+" fields shown.";
+  if(q) $("f_d").open=true;
+  $("f_n").textContent=q?(k+" of "+rows.length+" fields match."):"";
  }
  $("f_q").addEventListener("input",filt); filt();
 })();
