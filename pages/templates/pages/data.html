@@ -1,7 +1,7 @@
 {% extends "pages/_data_base.html" %}{% load humanize %}
 {% block content %}{% with c=counts %}
 <h1>Baseline</h1>
-<p>Gulf Coast Fungi works in Louisiana, Mississippi, Alabama and Florida, starting in Baldwin County, Alabama. This page is the baseline: how many fungi observations on iNaturalist in the five Gulf states carry a DNA sequence today, next to the rest of the continent, so that progress can be measured against something.</p>
+<p>Gulf Coast Fungi works in coastal areas of Louisiana, Mississippi, Alabama and Florida, starting in Baldwin County, Alabama. This page is the baseline: how many fungi observations on iNaturalist in the five Gulf states carry a DNA sequence today, next to the rest of the continent, so that progress can be measured against something.</p>
 
 <h2>The five Gulf states</h2>
 {% include "pages/_count_table.html" with rows=c.gulf ranked=True us_count=c.us_count star=False %}
