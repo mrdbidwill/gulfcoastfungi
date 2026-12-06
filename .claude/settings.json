@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./deploy/deploy.sh)",
+      "Bash(./deploy/deploy.sh *)"
+    ]
+  }
+}
