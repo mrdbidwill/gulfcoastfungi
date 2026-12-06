@@ -59,7 +59,7 @@ class _Text(HTMLParser):
         a = dict(attrs)
         skip = tag in self.SKIP or a.get("class") == "disclaimer" or a.get("id") == "f_t"
         if tag not in ("br", "img", "input", "meta", "link", "option", "col", "hr"):
-            self.stack.append(skip or (self.stack and self.stack[-1]))
+            self.stack.append(bool(skip or (self.stack and self.stack[-1])))
 
     def handle_endtag(self, tag):
         if tag not in ("br", "img", "input", "meta", "link", "option", "col", "hr") and self.stack:
@@ -168,6 +168,42 @@ class SearchEngines(TestCase):
             self.assertRegex(body, r'<meta name="description" content="[^"]{20,}">', url)
             self.assertIn(f'<link rel="canonical" href="https://gulfcoastfungi.com{url}">', body, url)
             self.assertIn('<meta property="og:image" content="https://gulfcoastfungi.com/static/og-image.png">', body)
+
+    def test_home_page_coverage_and_six_steps(self):
+        """GCF_UPDATE_2026-12-06: the four Gulf states, no invitation, no "Then we do the rest", six steps."""
+        body = self.client.get("/").content.decode()
+        text = visible_text(body)
+        self.assertIn("Send us your specimens from Louisiana, Mississippi, Alabama or Florida", text)
+        self.assertIn("Texas and other states are not included for now.", text)
+        for gone in ("invitation", "Invited", "Then we do the rest", "up to 8", "Baldwin County, Alabama only"):
+            self.assertNotIn(gone, text)
+        steps = body.split('<ol class="steps">', 1)[1].split("</ol>", 1)[0]
+        self.assertEqual(steps.count("<li>"), 6)
+        heads = re.findall(r"<li><strong>([^<]+)</strong>", steps)
+        self.assertEqual(
+            heads,
+            [
+                "Have an iNaturalist account.",
+                "Get field data slips.",
+                "Take good pictures.",
+                "Dry the specimen properly.",
+                "Bag it with its slip.",
+                "Send it to us.",
+            ],
+        )
+        self.assertIn("Get started: 6 steps", text)
+        self.assertIn('href="https://mycomap.org/field-data-slips"', steps)
+
+    def test_no_county_in_header_or_footer(self):
+        for url in PUBLIC:
+            body = self.client.get(url).content.decode()
+            header = body.split("<header>", 1)[1].split("</header>", 1)[0]
+            footer = body.split('<footer class="site-foot">', 1)[1]
+            self.assertNotIn("Baldwin County, Alabama", header, url)
+            self.assertNotIn("Baldwin County, Alabama", footer, url)
+            self.assertNotIn("Baldwin County", body.split('property="og:image:alt"', 1)[1].split(">", 1)[0], url)
+        org = self._jsonld("/")[0]["@graph"][1]
+        self.assertEqual([a["name"] for a in org["areaServed"]], ["Louisiana", "Mississippi", "Alabama", "Florida"])
 
     def _jsonld(self, url):
         body = self.client.get(url).content.decode()

@@ -2,7 +2,7 @@
 {% block content %}
 <div class="titlerow"><h1 class="my8">Plates</h1><a class="b ml-auto" href="{% url 'specimens' %}">Specimens</a><a class="b" href="{% url 'manage_events' %}">Events</a></div>
 <div class="scroll"><table><thead><tr><th>Plate</th><th>MycoMap plate</th><th>Status</th><th class="num">Specimens</th><th class="num">Shipped</th></tr></thead><tbody>
-{% for t in plates %}<tr><td><a href="{% url 'plate_detail' t.pk %}"><b>{{ t.name }}</b></a></td><td>{{ t.mycomap_plate|default:"—" }}</td><td><span class="badge">{{ t.get_status_display }}</span></td><td class="num">{{ t.n }} of 96</td><td class="num">{{ t.shipped_on|date:"M j, Y"|default:"—" }}</td></tr>
+{% for t in plates %}<tr><td><a href="{% url 'plate_detail' t.pk %}"><b>{{ t.name }}</b></a>{% if t.practice %} <span class="badge practice">Practice</span>{% endif %}</td><td>{{ t.mycomap_plate|default:"—" }}</td><td><span class="badge">{{ t.get_status_display }}</span></td><td class="num">{{ t.n }} of 96</td><td class="num">{{ t.shipped_on|date:"M j, Y"|default:"—" }}</td></tr>
 {% empty %}<tr><td colspan="5" class="none">No plates yet.</td></tr>{% endfor %}</tbody></table></div>
 <div class="btns"><a class="b primary" href="{% url 'plate_add' %}">+ Add plate</a></div>
 {% endblock %}

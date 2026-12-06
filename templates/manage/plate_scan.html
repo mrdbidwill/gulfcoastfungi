@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Scan tubes: plate {{ plate.name }}{% endblock %}
+{% block content %}
+<div class="titlerow"><h1 class="my8">Scan tubes: plate {{ plate.name }}{% if plate.practice %} <span class="badge practice">Practice</span>{% endif %}</h1><a class="b ml-auto" href="{% url 'plate_detail' plate.pk %}">Back to the plate</a></div>
+<p class="mute">{{ filled }} of 96 tubes filled · Tube order: {{ plate.get_orientation_display }}{% if not filled and not plate.skipped %} (<a href="{% url 'plate_edit' plate.pk %}">change</a>){% endif %}. Turn the rack so strip 1 is at the top and each strip runs left to right, as drawn below.</p>
+{% if refusal %}<div class="alert error" role="alert"><b>Refused.</b> {{ refusal.text }}{% if refusal.add %} <a href="{{ refusal.add }}">Add this specimen</a>.{% endif %}</div>{% endif %}
+{% if now %}<div class="nextbox now" role="status"><p class="lbl">Fill tube <span class="bigpos">{{ now_pos }}</span> now</p><p class="where">{{ now_where|capfirst }}</p><p class="mono">{{ now.numbers }}</p><p class="mute">Close the cap, then scan the next bag. Next tube: {% if next %}{{ next }} ({{ next_where }}){% else %}none, the plate is full{% endif %}.</p></div>
+{% else %}<div class="nextbox"><p class="lbl">Next tube <span class="bigpos">{{ next|default:"none" }}</span></p><p class="where">{% if next %}{{ next_where|capfirst }}. Scan a bag to fill it.{% else %}The plate is full.{% endif %}</p></div>{% endif %}
+<form method="post" class="btns scanbox">{% csrf_token %}<label for="id_code">{{ form.code.label }}</label><input id="id_code" name="code" maxlength="200" required autofocus autocomplete="off" spellcheck="false"><button class="primary" type="submit">Record</button></form>
+<div class="btns"><form method="post" action="{% url 'plate_skip' plate.pk %}" class="inline">{% csrf_token %}<button type="submit"{% if not next %} disabled{% endif %}>Leave {{ next|default:"the next tube" }} empty</button></form><form method="post" action="{% url 'plate_undo' plate.pk %}" class="inline">{% csrf_token %}<button type="submit"{% if not can_undo %} disabled{% endif %}>Undo last</button></form></div>
+{% include "manage/_rack.html" %}
+{% endblock %}

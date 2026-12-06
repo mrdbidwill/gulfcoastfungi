@@ -2,10 +2,11 @@
 
 from django.shortcuts import render
 
+from . import codes
 from .forms import LookupForm
 from .models import Specimen
 
-# Shown publicly only once the specimen itself has arrived: an email or an invitation alone stays private (who asked is
+# Shown publicly only once the specimen itself has arrived: an email, or being told where to send it, stays private (who asked is
 # not public). Review 2026-11-08.
 PUBLIC_FROM = {
     Specimen.Status.RECEIVED,
@@ -31,8 +32,14 @@ def track(request):
     ctx = {"form": form, "nav": "track", "searched": False}
     if form.is_bound and form.is_valid():
         ctx["searched"] = True
-        ctx["inat"] = form.cleaned_data["inat"]
-        sp = Specimen.objects.filter(inat_id=ctx["inat"]).select_related("plate").first()
+        code = form.cleaned_data["inat"]
+        ctx["code"] = code
+        ctx["looked_up"] = (
+            f"observation number {code.value}" if code.kind == codes.INAT else f"field slip number {code.value}"
+        )
+        match = {"inat_id": code.value} if code.kind == codes.INAT else {"slip_number": code.value}
+        # practice specimens are never public: answered as if not tracked
+        sp = Specimen.objects.filter(practice=False, **match).select_related("plate").first()
         reached = {}
         if sp:
             for h in sp.history.all():

@@ -11,9 +11,9 @@ class HistoryInline(admin.TabularInline):
 
 @admin.register(Specimen)
 class SpecimenAdmin(admin.ModelAdmin):
-    list_display = ("inat_id", "submitter_name", "status", "plate", "position", "updated_at")
-    list_filter = ("status", "plate")
-    search_fields = ("inat_id", "submitter_name", "submitter_email")
+    list_display = ("slip_number", "inat_id", "submitter_name", "status", "plate", "position", "practice", "updated_at")
+    list_filter = ("practice", "status", "plate")
+    search_fields = ("slip_number", "inat_id", "submitter_name", "submitter_email")
     inlines = [HistoryInline]
     readonly_fields = (
         "status",
@@ -23,4 +23,5 @@ class SpecimenAdmin(admin.ModelAdmin):
 
 @admin.register(Plate)
 class PlateAdmin(admin.ModelAdmin):
-    list_display = ("name", "mycomap_plate", "status", "shipped_on")
+    list_display = ("name", "mycomap_plate", "status", "practice", "shipped_on")
+    list_filter = ("practice", "status")

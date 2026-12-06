@@ -1,0 +1,5 @@
+<div class="scroll" tabindex="0" role="region" aria-label="The plate as strips">
+<table class="small rack"><caption class="visually-hidden">The plate as strips, tubes in fill order</caption><thead><tr><th scope="col">Strip</th>{% for n in tubes %}<th scope="col">tube {{ n }}</th>{% endfor %}</tr></thead><tbody>
+{% for s in rack %}<tr><th scope="row">{{ s.n }}{% if s.verified %} <span class="badge ok">✓<span class="visually-hidden"> verified</span></span>{% endif %}</th>{% for c in s.cells %}<td class="tube{% if c.now %} now{% elif c.next %} next{% endif %}{% if c.sp %} filled{% elif c.skipped %} skip{% endif %}"><span class="p">{{ c.pos }}</span>{% if c.sp %} {{ c.sp.slip_number|default:c.sp.inat_id|default:"no number" }}{% elif c.skipped %} empty{% endif %}{% if c.now %}<span class="visually-hidden"> (fill now)</span>{% elif c.next %}<span class="visually-hidden"> (next)</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+<p class="help">Filled tubes show their slip number. Thick outline: fill this tube now. Dashed outline: the next tube.</p>

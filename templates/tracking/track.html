@@ -1,14 +1,14 @@
 {% extends "base.html" %}{% block title %}Track a specimen{% endblock %}
-{% block description %}Sent Gulf Coast Fungi a specimen for DNA sequencing? Look up which step it has reached by its iNaturalist observation number.{% endblock %}
+{% block description %}Sent Gulf Coast Fungi a specimen for DNA sequencing? Look up which step it has reached by its iNaturalist observation number or field slip number.{% endblock %}
 {% block content %}
 <p class="eyebrow">Gulf Coast Fungi</p><h1 class="mt0">Track a specimen</h1>
-<p>Sent us a specimen for DNA sequencing? Enter its iNaturalist observation number to see which step it has reached. No account needed. This page never shows the sender's name or email address.</p>
+<p>Sent us a specimen for DNA sequencing? Enter its iNaturalist observation number or its field slip number to see which step it has reached. No account needed. This page never shows the sender's name or email address.</p>
 <form class="w520" method="get">
-<div class="field {% if form.inat.errors %}error{% endif %}"><label for="id_inat">{{ form.inat.label }}</label>{{ form.inat }}{{ form.inat.errors }}<div class="help">The number at the end of the observation's web link, for example 312345678. You can also paste the whole link.</div></div>
+<div class="field {% if form.inat.errors %}error{% endif %}"><label for="id_inat">{{ form.inat.label }}</label>{{ form.inat }}{{ form.inat.errors }}<div class="help">The number at the end of the observation's web link, for example 312345678, or the whole link; or the number printed on the field slip, for example AL26-00018.</div></div>
 <div class="btns"><button class="primary" type="submit">Look it up</button></div>
 </form>
 {% if searched %}{% if sp %}
-<div class="case c-acc"><div class="top"><span class="num">iNaturalist observation <a href="{{ sp.inat_url }}" rel="noopener">{{ sp.inat_id }}</a></span><span class="tag phase">{{ sp.get_status_display }}</span>{% if sp.plate %}<span class="tag">Plate {{ sp.plate.name }}</span>{% endif %}</div>
+<div class="case c-acc"><div class="top"><span class="num">{% if sp.inat_id %}iNaturalist observation <a href="{{ sp.inat_url }}" rel="noopener">{{ sp.inat_id }}</a>{% else %}Field slip {{ sp.slip_number }}{% endif %}</span><span class="tag phase">{{ sp.get_status_display }}</span>{% if sp.plate %}<span class="tag">Plate {{ sp.plate.name }}</span>{% endif %}</div>
 {% if sp.public_note %}<div class="meta">{{ sp.public_note }}</div>{% endif %}</div>
 <ol class="log mt8">{% for s in steps %}<li>{% if s.done %}<span class="d">{% if s.at %}{{ s.at|date:"M j, Y" }}{% else %}Date not recorded{% endif %}</span><b>{{ s.label }}</b>{% if s.current %} <span class="badge ok">{% if forloop.last %}done{% else %}current step{% endif %}</span>{% endif %}{% else %}<span class="d">Not yet</span><span class="mute">{{ s.label }}</span>{% endif %}</li>{% endfor %}
 {% if ended %}<li><span class="d">{{ sp.status_changed_at|date:"M j, Y"|default:"" }}</span><b>{{ sp.get_status_display }}</b></li>{% endif %}</ol>
@@ -17,12 +17,12 @@
 {% if sp.status == 'no_result' %}<p class="mute">Not every specimen gives a usable DNA sequence. The standard DNA barcode for fungi, the ITS region, does not work equally well in every group (chanterelles are a known problem), and older material fails more often. Sources: <a href="https://www.pnas.org/doi/10.1073/pnas.1117018109" rel="noopener">Schoch et al. 2012, PNAS</a> (ITS as the fungal barcode; <em>Cantharellus</em> named as a challenge); <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3640088" rel="noopener">Osmundson et al. 2013</a> (specimen age and taxon affect success). We still count the specimen: it is a documented collection.</p>{% endif %}
 {% if sp.status == 'withdrawn' or sp.status == 'declined' %}<p class="mute">This specimen is not being sequenced. Questions: <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>{% endif %}
 {% else %}
-<p class="none">No specimen with observation number {{ inat }} is being tracked here. If you sent it recently, it may not be entered yet. Questions: <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>
+<p class="none">No specimen with {{ looked_up }} is being tracked here. If you sent it recently, it may not be entered yet. Questions: <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>
 {% endif %}{% endif %}
 <h2 class="as-h3">What the steps mean</h2>
 <ul>
 <li><b>Email received:</b> we have your email about the specimen.</li>
-<li><b>Invited:</b> you have been invited to send it and told where.</li>
+<li><b>Told where to send it:</b> we have told you where to send it, or arranged to collect it.</li>
 <li><b>Specimen received:</b> we have the dried specimen.</li>
 <li><b>In a plate:</b> a tiny tissue sample is in one of our 96-tube plates.</li>
 <li><b>Shipped to the lab:</b> the plate has been sent to MycoMap for sequencing.</li>

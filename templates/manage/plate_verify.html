@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Verify strip {{ strip }}: plate {{ plate.name }}{% endblock %}
+{% block content %}
+<div class="titlerow"><h1 class="my8">Verify strip {{ strip }}: plate {{ plate.name }}{% if plate.practice %} <span class="badge practice">Practice</span>{% endif %}</h1><a class="b ml-auto" href="{% url 'plate_detail' plate.pk %}">Back to the plate</a></div>
+<p>Scan the strip's bags again, in tube order. A bag that does not match stops the check, so a sample in the wrong tube is caught before the plate ships.</p>
+{% if refusal %}<div class="alert error" role="alert"><b>Stop.</b> {{ refusal.text }}</div>{% endif %}
+{% if not total %}<p class="none">Strip {{ strip }} has no tubes yet.</p>
+{% else %}
+{% if want %}<div class="nextbox"><p class="lbl">Scan the bag for tube <span class="bigpos">{{ want.position }}</span></p><p class="where">Tube {{ at|add:1 }} of {{ total }} on this strip{% if verified %}; the strip is already verified, and this checks it again{% endif %}.</p></div>
+<form method="post" class="btns scanbox">{% csrf_token %}<label for="id_code">{{ form.code.label }}</label><input id="id_code" name="code" maxlength="200" required autofocus autocomplete="off" spellcheck="false"><button class="primary" type="submit">Check</button></form>
+{% else %}<div class="alert ok" role="status">Strip {{ strip }} is verified: every tube matches its bag. <a href="?again=1">Check it again</a></div>{% endif %}
+<ol class="log">{% for t in tubes %}<li><span class="d">{{ t.pos }} · tube {{ t.n }}</span>{% if t.done %}<b>{{ t.sp.numbers }}</b> <span class="badge ok">matches</span>{% elif t.current %}<b>scan this one now</b>{% else %}<span class="mute">not yet</span>{% endif %}</li>{% endfor %}</ol>
+{% endif %}
+{% endblock %}

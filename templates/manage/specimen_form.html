@@ -1,10 +1,12 @@
-{% extends "base.html" %}{% block title %}{% if specimen %}Edit specimen{% else %}Add specimen{% endif %}{% endblock %}
+{% extends "base.html" %}{% load static %}{% block title %}{% if specimen %}Edit specimen{% else %}Add specimen{% endif %}{% endblock %}
 {% block content %}
-<h1 class="mt8">{% if specimen %}Edit: {{ specimen }}{% else %}Add a specimen{% endif %}</h1>
-<form class="w640" method="post">{% csrf_token %}
+<h1 class="mt8">{% if specimen %}Edit: {{ specimen }}{% if specimen.practice %} <span class="badge practice">Practice</span>{% endif %}{% else %}Add a specimen{% endif %}</h1>
+<p class="help">Scan the slip's code into the first box, then the observation's code or number into the second: Enter moves to the next box. Enter on the last box, or the Save button, saves.</p>
+<form class="w640" method="post" data-scan-form>{% csrf_token %}
 {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
 {% for f in form.visible_fields %}<div class="field {% if f.errors %}error{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endfor %}
-<div class="btns"><button class="primary" type="submit">Save specimen</button><a class="b" href="{% url 'specimens' %}">Cancel</a>{% if specimen.inat_id %}<a class="b ml-auto" href="{% url 'track' %}?inat={{ specimen.inat_id }}">Public status page</a>{% endif %}</div>
+<div class="btns"><button class="primary" type="submit">Save specimen</button><a class="b" href="{% url 'specimens' %}">Cancel</a>{% if not specimen.practice %}{% if specimen.inat_id %}<a class="b ml-auto" href="{% url 'track' %}?inat={{ specimen.inat_id }}">Public status page</a>{% elif specimen.slip_number %}<a class="b ml-auto" href="{% url 'track' %}?inat={{ specimen.slip_number|urlencode }}">Public status page</a>{% endif %}{% endif %}</div>
 </form>
 {% if history %}<h3>Status history</h3><ul class="log">{% for h in history %}<li><span class="d">{{ h.at|date:"M j, Y, g:i a" }}</span>{{ h.get_status_display }}{% if h.by %} <span class="mute">· {{ h.by }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/scan-fields.js' %}"></script>{% endblock %}

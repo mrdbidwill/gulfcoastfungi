@@ -24,13 +24,14 @@ PAGES = {
     "home": Page(
         "",
         "Home",
-        "Get your mushroom sequenced. Improve science for everyone. A Baldwin County, Alabama effort to increase the number of DNA-sequenced fungi, through MycoMap and iNaturalist.",
+        "Get your mushroom sequenced. Improve science for everyone. A volunteer effort on the U.S. Gulf Coast to increase the number of DNA-sequenced fungi, through MycoMap and iNaturalist.",
         "home",
     ),
     "permission": Page(
         "permission/",
         "Permission",
-        "Where collecting fungi for science is and is not allowed in Baldwin County, Alabama, with the published rules.",
+        "Where collecting fungi for science is and is not allowed, with the published rules as checked for Baldwin County, "
+        "Alabama.",
     ),
     "connections": Page(
         "connections/",

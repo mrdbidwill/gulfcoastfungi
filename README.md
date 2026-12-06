@@ -1,8 +1,8 @@
 # gulfcoastfungi
 
 The code and public data of [gulfcoastfungi.com](https://gulfcoastfungi.com): Gulf Coast Fungi, a volunteer effort in
-Baldwin County, Alabama, to get more mushroom specimens DNA-sequenced (through MycoMap) and the results onto their
-public iNaturalist observations.
+four U.S. Gulf states (Louisiana, Mississippi, Alabama and Florida) to get more mushroom specimens DNA-sequenced (through
+MycoMap) and the results onto their public iNaturalist observations.
 
 ## Open to all
 

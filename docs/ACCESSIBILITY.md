@@ -20,7 +20,14 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
-Last run 2026-12-02 (public pages after the pages were cut to one path): home, permission, connections, about,
+Last run 2026-12-06 (scanner-ready tracker, four-state coverage): public pages (home, permission, connections, about,
+data, data/all, data/counties, data/inat-help, events, track empty, with a slip lookup and with bad input, sign-in) and,
+signed in as an admin, specimens (with the Practice tab), add specimen (empty and from a scan), plates, add plate, a
+practice plate, edit plate, Scan tubes (before and after a scan), Verify strip (verified and checking again), people:
+0 violations in light and dark. Fixed on the way: the Practice badge, `.badge.warn` and `.badge.ok` in dark mode
+(below 7:1), the plate page's heading order, and a keyboard stop on the scrolling strip table.
+
+Run 2026-12-02 (public pages after the pages were cut to one path): home, permission, connections, about,
 data, data/all, data/counties, data/inat-help, events, track (empty and with a lookup), sign-in: 24 page views,
 0 violations. Full run 2026-11-27 (help, wanted, bench and field have since been removed): 27 pages × 2 color schemes = 54 page views, **0 violations** on the site's own pages:
 home, help, wanted, permission, connections, bench, field, about, data, data/all, data/counties, data/inat-help,

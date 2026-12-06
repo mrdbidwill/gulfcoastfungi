@@ -18,7 +18,7 @@ ORGANIZATION = {
     "url": f"{settings.SITE_URL}/",
     "email": settings.CONTACT_EMAIL,
     "logo": f"{settings.SITE_URL}/static/logo.svg",
-    "areaServed": "Baldwin County, Alabama",
+    "areaServed": [{"@type": "State", "name": state} for state in ("Louisiana", "Mississippi", "Alabama", "Florida")],
 }
 
 

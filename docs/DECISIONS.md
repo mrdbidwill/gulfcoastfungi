@@ -102,3 +102,34 @@ Code and structure decisions only, dated. The site's plan, research and anything
   list. Repeated "open" links carry the row's name for screen readers.
 - Long code samples wrap, so the page no longer scrolls sideways on phones. The page went from about 23,000 to
   3,500 pixels tall on a desktop.
+
+## 2026-12-06 — Scanner-ready tracker (Will's go, 2026-12-05 07:06; GCF_UPDATE_2026-12-06)
+- One code reader, `tracking/codes.py`, used by the specimen form, the specimens search, Scan tubes, Verify strip and
+  the public /track/. An iNaturalist number is 5 to 15 digits, or a link to `/observations/<n>` on an inaturalist
+  domain; a slip number is 2 to 4 hyphen-separated letter-and-digit parts with at least one digit, upper-cased. This
+  fixed /track/ reading `AL26-00018` as observation 18. A bare number under 5 digits is no longer accepted.
+- Specimen gains `slip_number` (unique when not blank, stored upper-case) and `practice`; Plate gains `orientation`
+  (H to A, MycoMap's "Left to Right", by default), `practice`, `skipped`, `verified_strips` and `scan_trail` (JSON
+  lists on the plate rather than new tables: one plate holds at most 96 tubes). Migration 0003. The "Invited" status
+  is shown as "Told where to send it"; the stored value stays `invited`.
+- Scan tubes and Verify strip live in `tracking/scan_views.py`. Each scan is a POST, then a redirect. A refusal
+  changes nothing and says why. Undo takes back the last fill or skip on that plate, and refuses if that tube was
+  changed since. Verify progress is kept in the session and restarts if the strip's tubes change; any change to a
+  strip (scan, skip, undo, a specimen form edit or add) clears its verified mark.
+- Practice records never appear on /track/ and sit only under the specimens list's Practice tab; the other tabs and
+  counts are real specimens only. Practice and real never share a plate (Specimen.clean and Scan tubes).
+- Download for MycoMap: filled tubes only, in plate order; Order is the tube's place in that order (1 to 96), so a
+  left-empty tube shows as a gap. To be checked against MycoMap's Pending Plates CSV before the first real plate.
+- `static/js/scan-fields.js`: in forms marked `data-scan-form`, Enter moves to the next field (a scanner ends each code
+  with Enter); Enter on the last field or the Save button submits.
+
+## 2026-12-06 — Coverage: Louisiana, Mississippi, Alabama and Florida (Will, 2026-12-06)
+- Every place the site says where it works names the four states (read on mycomap.org/network/ the same day: Alabama
+  and Florida as Mycota Lab, Mississippi and Louisiana as "2026 Addition"); the header's county line is gone and the
+  link-preview image was remade without it. Statements that are still true about Baldwin County stay (Will's own
+  county, the first plate, Tammy, the Permission page's rules, iNaturalist Help's examples).
+- Home page: the invitation notice, the "Then we do the rest" cards and the free/paid card are gone; six steps, the
+  new second step being field data slips. Pages tests now check the home page's six steps and that no header or footer
+  names the county.
+- Pages tests: `_Text` had appended its own (empty) stack list as the first entry, so every page read as hidden text
+  and the eating-words and US-English checks ran on nothing. Fixed; every public page passes them.
