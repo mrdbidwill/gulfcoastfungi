@@ -173,7 +173,7 @@ class SearchEngines(TestCase):
         """GCF_UPDATE_2026-12-06: the four Gulf states, no invitation, no "Then we do the rest", six steps."""
         body = self.client.get("/").content.decode()
         text = visible_text(body)
-        self.assertIn("Send us your specimens from Louisiana, Mississippi, Alabama or Florida", text)
+        self.assertIn("Send us your specimens from coastal areas of Louisiana, Mississippi, Alabama or Florida", text)
         self.assertIn("Texas and other states are not included for now.", text)
         for gone in ("invitation", "Invited", "Then we do the rest", "up to 8", "Baldwin County, Alabama only"):
             self.assertNotIn(gone, text)
