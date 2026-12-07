@@ -133,3 +133,11 @@ Code and structure decisions only, dated. The site's plan, research and anything
   names the county.
 - Pages tests: `_Text` had appended its own (empty) stack list as the first entry, so every page read as hidden text
   and the eating-words and US-English checks ran on nothing. Fixed; every public page passes them.
+- Narrowed to coastal areas of the four states (Will, 2026-12-06): Home notice, About, Data and README.
+
+## 2026-12-07 — About's acknowledgments rest on Will's own contact (Will, 2026-12-07)
+- The people in "Built on others' work" are there because Will worked with them directly (Harte Singer, Elora Adamson
+  and Marshall Archibald each led the validation training meetings Will attended). That is first-hand fact, not
+  third-party information, so these credits need no outside source on the page.
+- Roles change. Each entry gives the person's role as it stands when written, and the entry is updated when Will
+  says it has changed; earlier credit stays.
