@@ -146,12 +146,12 @@ class PublicPages(TestCase):
     def test_data_pages_read_the_csv_files(self):
         body = self.client.get("/data/").content.decode()
         self.assertIn('<a href="/data/counties/#AL">Alabama</a>', body)
-        self.assertIn("Counts read from iNaturalist on 2026-11-03.", body)
+        self.assertIn("Counts read from iNaturalist on November 3, 2026.", body)
         counties = self.client.get("/data/counties/").content.decode()
         self.assertIn("<td>Baldwin County</td>", counties)
         self.assertIn("67 counties", counties)
         self.assertIn(
-            "Field list read from iNaturalist on 2026-11-08.", self.client.get("/data/inat-help/").content.decode()
+            "Field list read from iNaturalist on November 8, 2026.", self.client.get("/data/inat-help/").content.decode()
         )
 
     def test_connections_groups_from_csv(self):
@@ -173,7 +173,7 @@ class SearchEngines(TestCase):
         """GCF_UPDATE_2026-12-06: the four Gulf states, no invitation, no "Then we do the rest", six steps."""
         body = self.client.get("/").content.decode()
         text = visible_text(body)
-        self.assertIn("Send us your specimens from coastal areas of Louisiana, Mississippi, Alabama or Florida", text)
+        self.assertIn("Send us your specimens from coastal areas of Louisiana, Mississippi, Alabama, or Florida", text)
         self.assertIn("Texas and other states are not included for now.", text)
         self.assertIn("Winter Online MycoBlitz 2027: January 1–17", text)
         for gone in ("invitation", "Invited", "Then we do the rest", "up to 8", "Baldwin County, Alabama only"):

@@ -20,7 +20,9 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
-Run 2026-12-10 (Winter MycoBlitz card on the home page): home and about, 0 violations in light and dark.
+Run 2026-12-10 (review fixes: notice, blitz card, US dates): home, about, data, data/all, data/counties,
+data/inat-help, permission: 0 violations in light and dark. Earlier the same day (Winter MycoBlitz card): home and
+about, 0 violations.
 
 Run 2026-12-06 (scanner-ready tracker, four-state coverage): public pages (home, permission, connections, about,
 data, data/all, data/counties, data/inat-help, events, track empty, with a slip lookup and with bad input, sign-in) and,

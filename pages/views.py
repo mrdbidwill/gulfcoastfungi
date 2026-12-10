@@ -2,6 +2,7 @@
 build_data_pages.py; the text is unchanged (docs/DECISIONS.md, "Pages app")."""
 
 from dataclasses import dataclass
+from datetime import date
 
 from django.http import HttpResponse
 from django.shortcuts import render
@@ -77,6 +78,12 @@ DATA_SUBNAV = [
 ]
 
 
+def _us_date(iso):
+    """2026-11-03 -> November 3, 2026 (US style in running text)."""
+    d = date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 def _render(request, name, template=None, **extra):
     page = PAGES[name]
     ctx = {"title": page.title, "description": page.description, "nav": page.nav, "page": name}
@@ -106,7 +113,7 @@ def baseline(request):
         c["date"],
         "Alabama, Florida, Louisiana, Mississippi and Texas, United States",
     )
-    return _render(request, "data", counts=c, read_on=c["date"], structured_data=sd)
+    return _render(request, "data", counts=c, read_on=_us_date(c["date"]), structured_data=sd)
 
 
 @require_safe
@@ -119,7 +126,7 @@ def every_state(request):
         c["date"],
         "United States and Canada",
     )
-    return _render(request, "data_all", counts=c, read_on=c["date"], structured_data=sd)
+    return _render(request, "data_all", counts=c, read_on=_us_date(c["date"]), structured_data=sd)
 
 
 @require_safe
@@ -132,12 +139,13 @@ def counties(request):
         c["date"],
         "Counties and parishes of Alabama, Florida, Louisiana, Mississippi and Texas, United States",
     )
-    return _render(request, "counties", counties=c, read_on=c["date"], structured_data=sd)
+    return _render(request, "counties", counties=c, read_on=_us_date(c["date"]), structured_data=sd)
 
 
 @require_safe
 def inat_help_page(request):
-    ctx = inat_help.context()
+    ctx = {**inat_help.context()}
+    ctx["read_on"] = _us_date(ctx["read_on"])
     return _render(request, "inat_help", help=ctx, read_on=ctx["read_on"], footer_label="Field list")
 
 
