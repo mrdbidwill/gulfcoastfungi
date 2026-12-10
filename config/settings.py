@@ -117,9 +117,9 @@ LOGIN_REDIRECT_URL = "/manage/"
 ACCOUNT_PASSWORD_CHANGE_REDIRECT_URL = "/manage/"  # noqa: S105 (an address, not a password)
 ACCOUNT_LOGOUT_REDIRECT_URL = "/"
 
-# Email. Mac: Mailpit (docker-compose.yml). Server: an SMTP relay from .env; none is chosen yet (PLAN.md, Open),
-# so the server prints messages to the log until one is.
-EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
+# Email. Mac: Mailpit (docker-compose.yml). Server: Resend's SMTP relay from .env (ADMIN.md, 2026-12-10). The backend
+# is Django's SMTP backend that also records failed sends for /health/mail/ (config/mail.py).
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "config.mail.EmailBackend")
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "mail")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "1025"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
@@ -193,6 +193,16 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", 
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "filters": {"require_debug_false": {"()": "django.utils.log.RequireDebugFalse"}},
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+        # Error emails to ADMINS, capped so they cannot use up the relay's daily quota (config/mail.py).
+        "mail_admins": {
+            "level": "ERROR",
+            "filters": ["require_debug_false"],
+            "class": "config.mail.ThrottledAdminEmailHandler",
+        },
+    },
+    "loggers": {"django": {"handlers": ["mail_admins"], "level": "INFO"}},
     "root": {"handlers": ["console"], "level": os.environ.get("DJANGO_LOG_LEVEL", "INFO")},
 }

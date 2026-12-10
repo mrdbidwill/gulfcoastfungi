@@ -141,3 +141,14 @@ Code and structure decisions only, dated. The site's plan, research and anything
   third-party information, so these credits need no outside source on the page.
 - Roles change. Each entry gives the person's role as it stands when written, and the entry is updated when Will
   says it has changed; earlier credit stays.
+
+## 2026-12-10 — Mail health page and capped error emails (Will, 2026-12-10)
+- Resend's free plan (100 emails a day, shared by three sites) refuses mail over the quota without telling anyone, and
+  Django logged a refused error email only to the server log. Two changes, both in `config/mail.py`:
+- `config.mail.EmailBackend` (the default `EMAIL_BACKEND`) is Django's SMTP backend that records any batch that does
+  not go out, by exception or by a short count under `fail_silently`. `/health/mail/` answers plain text, never
+  cached: "mail ok", or "mail failing since <UTC time>, <reason>" until a send succeeds or a day passes. UptimeRobot
+  watches it with a keyword monitor (Website Administrator), and its alerts do not go through Resend.
+- `ThrottledAdminEmailHandler` replaces Django's error email: each distinct error (exception type and the line it
+  was raised on) at most once an hour, and at most 10 error emails a UTC day, so password resets keep their share.
+  Suppressed errors still go to the server log.
