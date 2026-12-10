@@ -20,7 +20,9 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
-Last run 2026-12-06 (scanner-ready tracker, four-state coverage): public pages (home, permission, connections, about,
+Run 2026-12-10 (Winter MycoBlitz card on the home page): home and about, 0 violations in light and dark.
+
+Run 2026-12-06 (scanner-ready tracker, four-state coverage): public pages (home, permission, connections, about,
 data, data/all, data/counties, data/inat-help, events, track empty, with a slip lookup and with bad input, sign-in) and,
 signed in as an admin, specimens (with the Practice tab), add specimen (empty and from a scan), plates, add plate, a
 practice plate, edit plate, Scan tubes (before and after a scan), Verify strip (verified and checking again), people:

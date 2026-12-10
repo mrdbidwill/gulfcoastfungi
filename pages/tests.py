@@ -175,6 +175,7 @@ class SearchEngines(TestCase):
         text = visible_text(body)
         self.assertIn("Send us your specimens from coastal areas of Louisiana, Mississippi, Alabama or Florida", text)
         self.assertIn("Texas and other states are not included for now.", text)
+        self.assertIn("Winter Online MycoBlitz 2027: January 1–17", text)
         for gone in ("invitation", "Invited", "Then we do the rest", "up to 8", "Baldwin County, Alabama only"):
             self.assertNotIn(gone, text)
         steps = body.split('<ol class="steps">', 1)[1].split("</ol>", 1)[0]
