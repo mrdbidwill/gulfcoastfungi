@@ -151,7 +151,8 @@ class PublicPages(TestCase):
         self.assertIn("<td>Baldwin County</td>", counties)
         self.assertIn("67 counties", counties)
         self.assertIn(
-            "Field list read from iNaturalist on November 8, 2026.", self.client.get("/data/inat-help/").content.decode()
+            "Field list read from iNaturalist on November 8, 2026.",
+            self.client.get("/data/inat-help/").content.decode(),
         )
 
     def test_connections_groups_from_csv(self):
