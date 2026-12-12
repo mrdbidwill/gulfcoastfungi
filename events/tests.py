@@ -230,3 +230,35 @@ class Guardrails(TestCase):
     def test_description_limit(self):
         r = self.client.post("/manage/events/add/", self.form(description="x" * 1600))
         self.assertContains(r, "under 1500 characters")
+
+
+class SignInPlacesAndDates(TestCase):
+    """Sign-in is in the footer and on the Events page, not the main menu; event dates are US style."""
+
+    def setUp(self):
+        self.g = Group.objects.create(name="Gulf Coast Fungi", slug="gcf", trusted=True)
+        tz = timezone.get_current_timezone()
+        self.blitz = Event.objects.create(
+            group=self.g,
+            title="Winter Online MycoBlitz 2027",
+            starts_at=timezone.datetime(2027, 1, 1, 0, 0, tzinfo=tz),
+            ends_at=timezone.datetime(2027, 1, 17, 23, 59, tzinfo=tz),
+            where="Gulf Coast",
+            published=True,
+        )
+
+    def test_main_menu_has_no_sign_in_but_the_footer_does(self):
+        body = self.client.get("/").content.decode()
+        nav = body.split('<nav aria-label="Main">', 1)[1].split("</nav>", 1)[0]
+        self.assertNotIn("/accounts/login/", nav)
+        self.assertIn("Sign in (event planners)", body.split('<footer class="site-foot">', 1)[1])
+
+    def test_events_page_invites_planners_to_sign_in(self):
+        self.assertContains(self.client.get("/events/"), "to add or edit your events")
+
+    def test_multi_day_event_shows_both_dates(self):
+        body = self.client.get("/events/").content.decode()
+        self.assertIn("Fri, Jan 1 to Sun, Jan 17", body)
+        self.assertIn("Friday, January 1, 2027, 12:00 a.m. to Sunday, January 17, 2027, 11:59 p.m.", body)
+        detail = self.client.get(f"/events/{self.blitz.pk}/").content.decode()
+        self.assertIn("Friday, January 1, 2027, 12:00 a.m. to Sunday, January 17, 2027, 11:59 p.m.", detail)

@@ -1,0 +1,1 @@
+{# An event's span in US style: one day "Friday, January 1, 2027, 9:00 a.m.–11:00 a.m."; several days with both dates. #}{% if e.starts_at|date:"Ymd" == e.ends_at|date:"Ymd" %}{{ e.starts_at|date:"l, F j, Y, g:i a" }}–{{ e.ends_at|date:"g:i a" }}{% else %}{{ e.starts_at|date:"l, F j, Y, g:i a" }} to {{ e.ends_at|date:"l, F j, Y, g:i a" }}{% endif %}

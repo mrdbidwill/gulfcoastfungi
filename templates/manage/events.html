@@ -4,10 +4,10 @@
 {% if user.is_admin %}<a class="b ml-auto" href="{% url 'specimens' %}">Specimens</a><a class="b" href="{% url 'plates' %}">Plates</a><a class="b" href="{% url 'people' %}">People</a>{% endif %}</div>
 <div class="subnav"><a href="?tab=upcoming" {% if tab == 'upcoming' %}class="on"{% endif %}>Upcoming</a><a href="?tab=past" {% if tab == 'past' %}class="on"{% endif %}>Past</a>{% if user.is_admin %}<a href="?tab=pending" {% if tab == 'pending' %}class="on"{% endif %}>Pending{% if pending %} <span class="badge warn">{{ pending }}</span>{% endif %}</a>{% endif %}<a href="?tab=deleted" {% if tab == 'deleted' %}class="on"{% endif %}>Deleted</a></div>
 <div class="scroll"><table><thead><tr><th class="num">Date</th><th>Event</th><th>Where</th>{% if not groups %}<th>Group</th>{% endif %}<th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
-{% for e in events %}<tr><td class="num">{{ e.starts_at|date:"D j M Y" }}<br><span class="mute">{{ e.starts_at|date:"g:i a" }}</span></td>
+{% for e in events %}<tr><td class="num">{{ e.starts_at|date:"D, M j, Y" }}<br><span class="mute">{{ e.starts_at|date:"g:i a" }}{% if e.starts_at|date:"Ymd" != e.ends_at|date:"Ymd" %} to {{ e.ends_at|date:"M j" }}{% endif %}</span></td>
 <td><b>{{ e.title }}</b>{% if e.description %}<br><span class="mute fs14">{{ e.description|truncatechars:90 }}</span>{% endif %}</td>
 <td>{{ e.where }}</td>{% if not groups %}<td>{{ e.group.name }}</td>{% endif %}
-<td>{% if e.is_deleted %}<span class="badge">Deleted {{ e.deleted_at|date:"j M" }}</span>{% elif e.published %}<span class="badge ok">Published</span>{% else %}<span class="badge">Draft</span>{% endif %}</td>
+<td>{% if e.is_deleted %}<span class="badge">Deleted {{ e.deleted_at|date:"M j" }}</span>{% elif e.published %}<span class="badge ok">Published</span>{% else %}<span class="badge">Draft</span>{% endif %}</td>
 <td><div class="actions">{% if e.is_deleted %}{% if user.is_admin %}<form method="post" action="{% url 'event_restore' e.pk %}">{% csrf_token %}<button class="quiet" type="submit">Restore</button></form>{% endif %}{% else %}<a href="{% url 'event_edit' e.pk %}">Edit</a><a class="danger-link" href="{% url 'event_delete' e.pk %}">Delete</a>{% endif %}</div></td></tr>
 {% empty %}<tr><td colspan="6" class="none">Nothing here yet.</td></tr>{% endfor %}</tbody></table></div>
 <div class="btns"><a class="b primary" href="{% url 'event_add' %}">+ Add event</a></div>
