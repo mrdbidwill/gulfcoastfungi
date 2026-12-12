@@ -20,6 +20,8 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
+Run 2026-12-12 (grey "(limits apply)" in the home notice): home, 0 violations in light and dark.
+
 Run 2026-12-11 (review fixes: all-day dates, event write-up paragraphs, sign-in text): events, sign-in,
 sign-up, 0 violations in light and dark.
 
