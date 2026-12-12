@@ -45,6 +45,12 @@ PAGES = {
         "What Gulf Coast Fungi is, who is behind it, how to get in touch, and what this site will and will not say.",
         "about",
     ),
+    "flyer": Page(
+        "flyer/",
+        "Flyer",
+        "A one-page flyer to print: how to get a Gulf Coast mushroom specimen DNA sequenced through Gulf Coast Fungi, "
+        "in six steps, with a diagram and a QR code to the site.",
+    ),
     "data": Page(
         "data/",
         "Baseline",

@@ -152,3 +152,12 @@ Code and structure decisions only, dated. The site's plan, research and anything
 - `ThrottledAdminEmailHandler` replaces Django's error email: each distinct error (exception type and the line it
   was raised on) at most once an hour, and at most 10 error emails a UTC day, so password resets keep their share.
   Suppressed errors still go to the server log.
+
+## 2026-12-12 — Printable flyer
+Will asked for a one-page flyer to post or hand out. It is a site page, `/flyer/`, linked from the home page's steps,
+so it carries the footer lines every page does and stays current with the site. Print styles (`@media print` in
+`static/gcf.css`) keep light colors and fit one letter-size sheet; the menu, buttons and the page's own note are left
+off paper. The diagram is shared with the home page through `pages/_flow_svg.html`. The QR code
+(`static/qr-home.svg`, to https://gulfcoastfungi.com/) is a static file made once with segno 1.6.6 outside the
+repo (error correction Q, 4-module quiet zone) and checked by decoding it from the printed PDF; it is not a
+dependency of the site. The flyer names the Winter Online MycoBlitz 2027 and comes off when the blitz is over.

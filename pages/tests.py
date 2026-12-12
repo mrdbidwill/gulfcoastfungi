@@ -17,6 +17,7 @@ PUBLIC = [
     "/permission/",
     "/connections/",
     "/about/",
+    "/flyer/",
     "/data/",
     "/data/all/",
     "/data/counties/",
@@ -169,6 +170,15 @@ class SearchEngines(TestCase):
             self.assertRegex(body, r'<meta name="description" content="[^"]{20,}">', url)
             self.assertIn(f'<link rel="canonical" href="https://gulfcoastfungi.com{url}">', body, url)
             self.assertIn('<meta property="og:image" content="https://gulfcoastfungi.com/static/og-image.png">', body)
+
+    def test_flyer(self):
+        """The printable flyer (Will, 2026-12-12): linked from home, six steps, the shared diagram, a QR code."""
+        self.assertContains(self.client.get("/"), '<a class="b" href="/flyer/">Printable flyer</a>')
+        body = self.client.get("/flyer/").content.decode()
+        steps = body.split('<ol class="steps flyer-steps">', 1)[1].split("</ol>", 1)[0]
+        self.assertEqual(steps.count("<li>"), 6)
+        self.assertIn("How a specimen moves between iNaturalist, Gulf Coast Fungi and MycoMap", body)
+        self.assertIn('alt="QR code for gulfcoastfungi.com"', body)
 
     def test_home_page_coverage_and_six_steps(self):
         """GCF_UPDATE_2026-12-06: the four Gulf states, no invitation, no "Then we do the rest", six steps."""

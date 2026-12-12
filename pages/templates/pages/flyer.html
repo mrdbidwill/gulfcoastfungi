@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<div class="flyer">
+<p class="noprint">A one-page flyer to print and post or hand out (letter size). Use your browser's Print command; the site's menu and buttons are left off the printed page. The full steps, with every link, are on the <a href="/#steps">home page</a>.</p>
+<div class="flyer-top">
+<div>
+<p class="eyebrow mt0">Gulf Coast Fungi</p>
+<h1 class="headline mt0">Get your mushroom DNA sequenced.<br>Improve science for everyone.</h1>
+<p>Gulf Coast Fungi is a volunteer effort that gets mushroom specimens from coastal areas of Louisiana, Mississippi, Alabama, and Florida DNA sequenced through MycoMap. Sequencing costs you nothing; your only cost is postage if you mail your specimen. Limits apply: recent collections (2026 or later), as long as MycoMap accepts them. Details are on the website.</p>
+</div>
+<div class="flyer-qr"><img src="{% static 'qr-home.svg' %}" width="148" height="148" alt="QR code for gulfcoastfungi.com"><p><strong>gulfcoastfungi.com</strong><br>contact@gulfcoastfungi.com</p></div>
+</div>
+<p class="notice"><strong>Winter Online MycoBlitz 2027: January 1&ndash;17.</strong> Send us what you find along the Gulf Coast during the blitz.</p>
+<h2>What you do: 6 steps</h2>
+<ol class="steps flyer-steps">
+<li><strong>Have an iNaturalist account</strong> (inaturalist.org).</li>
+<li><strong>Get field data slips:</strong> print them free at mycomap.org/field-data-slips, or email us and we will send you a page. One slip per specimen.</li>
+<li><strong>Take good pictures:</strong> side, top, stem, and underside, with a ruler or coin for scale, and one with the slip in view.</li>
+<li><strong>Dry the specimen properly</strong> (MycoMap's drying guidelines, mycomap.org/protocols).</li>
+<li><strong>Bag it with its slip:</strong> post the observation to iNaturalist (location Open or Obscured, slip number in Voucher Number(s)), then put the dried specimen in a snack-size zip bag with its slip, its iNaturalist number written on the slip.</li>
+<li><strong>Send it to us:</strong> email first. We reply with where to send it, or we may collect it in person.</li>
+</ol>
+<h2>What happens to your specimen</h2>
+<div class="scroll flow-wrap" tabindex="0" role="region" aria-label="Diagram: how the pieces fit together">
+{% include "pages/_flow_svg.html" with flow_desc="The six numbered steps are listed in order on the home page, under How the pieces fit together." %}
+</div>
+<p class="fs14 mute">The steps follow MycoMap's protocols (mycomap.org/protocols, read December 2, 2026).</p>
+</div>
+{% endblock %}

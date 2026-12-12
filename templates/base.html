@@ -34,7 +34,7 @@
 <p class="foot mt10"><strong>If you suspect a mushroom poisoning:</strong> call US Poison Control, <a href="tel:18002221222">1-800-222-1222</a>, or your nearest emergency room.</p>
 <p class="foot">Built with help from Claude, an AI assistant made by Anthropic. Will Johnston reviews and approves what is published here. AI can make mistakes, and so can people: please report errors to <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>
 {% block footer_line %}<p class="foot">Gulf Coast Fungi · <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a> · <a href="/permission/">Permission and disclaimers</a> · <a href="/connections/">Connections</a> · Text on this site: CC0 (no rights reserved) · Updated {{ text_updated }}.</p>{% endblock %}
-{% if not user.is_authenticated %}<p class="foot"><a href="{% url 'account_login' %}">Sign in (event planners)</a></p>{% endif %}
+{% if not user.is_authenticated %}<p class="foot noprint"><a href="{% url 'account_login' %}">Sign in (event planners)</a></p>{% endif %}
 </div></footer>
 {% block scripts %}{% endblock %}
 </body></html>

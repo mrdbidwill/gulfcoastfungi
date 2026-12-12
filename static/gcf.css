@@ -235,3 +235,36 @@ table.rack td.next{outline:2px dashed var(--hand);outline-offset:-3px}
 .flow .flow-head{fill:var(--acc)}
 .flow-steps{margin:10px 0 0;padding-left:22px}
 .flow-steps li{margin:4px 0}
+
+/* 2026-12-12: the printable flyer (/flyer/). On paper it keeps the light colors and fits one letter-size sheet with the
+   footer lines every page carries. */
+.flyer-top{display:flex;gap:20px;align-items:flex-start}
+.flyer-top>div:first-child{flex:1}
+.flyer-qr{flex:0 0 auto;text-align:center;font-size:14px}
+.flyer-qr img{display:block;margin:0 auto 4px;background:#fff;border-radius:4px}
+.flyer-qr p{margin:0}
+.flyer-steps li{padding-bottom:8px}
+@media (max-width:560px){.flyer-top{flex-direction:column}}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--acc:#1a523e;--acc-ink:#fff;--hit:#ffefb3;
+    --other:#b85e1c;--other-ink:#7a3a0c;--shadow:none}
+  @page{size:letter;margin:.4in}
+  .noprint,.skip{display:none}
+  main{padding:0 0 6px}
+  main .wrap,.site-foot .wrap{max-width:none;padding:0}
+  .flyer{font-size:13.5px;line-height:1.38}
+  .flyer .fs14{font-size:11.5px}
+  .flyer .headline{font-size:28px;margin:2px 0 8px}
+  .flyer h2{font-size:17px;margin:10px 0 5px}
+  .flyer p{margin:4px 0}
+  .flyer .notice{margin:4px 0;padding:4px 10px}
+  .flyer .steps{margin:4px 0}
+  .flyer .steps li{padding:0 0 5px 34px}
+  .flyer .steps li::before{width:22px;height:22px;font-size:12px;top:-1px}
+  .flyer .flow{min-width:0}
+  .flyer .flow-wrap{overflow:visible}
+  .flyer-qr img{width:140px;height:140px}
+  .site-foot{padding:0}
+  .site-foot .foot,.disclaimer{font-size:10px;margin:3px 0 0}
+  .disclaimer{background:#fff4e0;border-left-color:#8a4b00;color:#3b2a10}
+}

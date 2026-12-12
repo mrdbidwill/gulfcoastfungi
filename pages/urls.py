@@ -9,7 +9,7 @@ from . import hosted, views
 
 app_name = "pages"
 
-TEXT_PAGES = ["permission", "connections", "about"]
+TEXT_PAGES = ["permission", "connections", "about", "flyer"]
 # Removed 2026-12-02 (DECISIONS.md, "One path: get started collecting"); links to them land on the home page.
 REMOVED_PAGES = ["help", "wanted", "bench", "field"]
 
