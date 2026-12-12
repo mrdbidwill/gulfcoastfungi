@@ -259,6 +259,27 @@ class SignInPlacesAndDates(TestCase):
     def test_multi_day_event_shows_both_dates(self):
         body = self.client.get("/events/").content.decode()
         self.assertIn("Fri, Jan 1 to Sun, Jan 17", body)
-        self.assertIn("Friday, January 1, 2027, 12:00 a.m. to Sunday, January 17, 2027, 11:59 p.m.", body)
+        self.assertIn("Friday, January 1, 2027 to Sunday, January 17, 2027", body)
         detail = self.client.get(f"/events/{self.blitz.pk}/").content.decode()
-        self.assertIn("Friday, January 1, 2027, 12:00 a.m. to Sunday, January 17, 2027, 11:59 p.m.", detail)
+        self.assertIn("Friday, January 1, 2027 to Sunday, January 17, 2027", detail)
+
+    def test_timed_event_names_the_time_zone_and_detail_description_has_the_range(self):
+        tz = timezone.get_current_timezone()
+        foray = Event.objects.create(
+            group=self.g,
+            title="Foray",
+            starts_at=timezone.datetime(2027, 2, 6, 8, 0, tzinfo=tz),
+            ends_at=timezone.datetime(2027, 2, 6, 11, 0, tzinfo=tz),
+            where="Weeks Bay.",
+            description="Line one.\n\nLine two.",
+            published=True,
+        )
+        body = self.client.get(f"/events/{foray.pk}/").content.decode()
+        self.assertIn("Saturday, February 6, 2027, 8:00 a.m.–11:00 a.m. (Central Time)", body)
+        self.assertIn("<p>Line one.</p>", body)
+        blitz = self.client.get(f"/events/{self.blitz.pk}/").content.decode()
+        self.assertIn(
+            '<meta name="description" content="Winter Online MycoBlitz 2027: January 1, 2027 to January 17, 2027. '
+            'Posted by Gulf Coast Fungi.">',
+            blitz,
+        )

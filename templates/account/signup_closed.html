@@ -1,12 +1,10 @@
 {% extends "account/base_entrance.html" %}
 {% load allauth %}
+{% block description %}Sign-up is closed: accounts are set up by Gulf Coast Fungi.{% endblock %}
 {% block head_title %}Sign-up is closed{% endblock head_title %}
 {% block content %}
     {% element h1 %}Sign-up is closed{% endelement %}
     {% element p %}
         {% include "account/_who_has_accounts.html" %}
-    {% endelement %}
-    {% element p %}
-        A group that wants to list its collecting events can email <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.
     {% endelement %}
 {% endblock content %}

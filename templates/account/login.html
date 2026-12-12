@@ -3,11 +3,11 @@
 {% load i18n %}
 {% load allauth account %}
 {% block head_title %}
-    {% trans "Sign In" %}
+    Sign in
 {% endblock head_title %}
 {% block content %}
     {% element h1 %}
-        {% trans "Sign In" %}
+        Sign in
     {% endelement %}
     {% if not SOCIALACCOUNT_ONLY %}
         {% element p %}
@@ -23,7 +23,7 @@
             {% endslot %}
             {% slot actions %}
                 {% element button type="submit" tags="prominent,login" %}
-                    {% trans "Sign In" %}
+                    Sign in
                 {% endelement %}
             {% endslot %}
         {% endelement %}
