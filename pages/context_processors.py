@@ -12,7 +12,7 @@ MAIN_NAV = [
 ]
 PRIVATE_PREFIXES = ("/accounts/", "/manage/", "/django-admin/")
 # The date the public page text last changed; shown in the footer. Change it with the text (CLAUDE.md).
-TEXT_UPDATED = "2026-12-10"
+TEXT_UPDATED = "2026-12-11"
 
 
 def site(request):

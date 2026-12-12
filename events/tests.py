@@ -125,7 +125,13 @@ class RolesAndEvents(TestCase):
 
     def test_signup_closed(self):
         self.assertEqual(self.client.get("/accounts/signup/").status_code, 200)
-        self.assertContains(self.client.get("/accounts/signup/"), "closed", status_code=200)
+        self.assertContains(self.client.get("/accounts/signup/"), "Sign-up is closed", status_code=200)
+
+    def test_sign_in_page_does_not_send_people_to_sign_up(self):
+        """Sign-up is closed, so the sign-in page offers no sign-up link; it says who has accounts instead."""
+        body = self.client.get("/accounts/login/").content.decode()
+        self.assertNotIn("/accounts/signup/", body)
+        self.assertIn("You do not need one to send a specimen or to track it", body)
 
 
 NEW_PASSWORD = "weeks-bay-foray-2026"  # gitleaks:allow (a test password, not a secret)
