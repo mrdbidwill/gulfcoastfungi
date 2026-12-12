@@ -7,9 +7,9 @@ MAX_DESCRIPTION = 1500
 MAX_UPCOMING_PER_GROUP = 8
 MAX_NEW_PER_WEEK = 5
 POSTING_RULE = (
-    "Events here are in-person mycology and natural-history gatherings run by your group: forays, meetings, "
-    "talks, drying and labeling days. Plain text only. No sales or promotions, and nothing about consuming "
-    "mushrooms. Gulf Coast Fungi may edit or remove any listing; every change is logged with who made it."
+    "Events here are mycology and natural-history gatherings run by your group: forays, meetings, talks, and "
+    "specimen processing days. Plain text only. No sales or promotions. Gulf Coast Fungi may edit or remove any "
+    "listing; every change is logged with who made it."
 )
 
 
