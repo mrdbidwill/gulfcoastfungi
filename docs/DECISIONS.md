@@ -161,3 +161,9 @@ off paper. The diagram is shared with the home page through `pages/_flow_svg.htm
 (`static/qr-home.svg`, to https://gulfcoastfungi.com/) is a static file made once with segno 1.6.6 outside the
 repo (error correction Q, 4-module quiet zone) and checked by decoding it from the printed PDF; it is not a
 dependency of the site. The flyer names the Winter Online MycoBlitz 2027 and comes off when the blitz is over.
+
+## 2026-12-12 — Specimen status "Sequence back; being checked"
+Will's diagram has three steps after shipping (sequence, monitor, validate) that the tracker had no status for: a
+collector saw "Shipped to the lab" until the result was posted. A new status, `checking`, sits between `shipped` and
+`posted`. It is set by hand in Manage when the sequence comes back, needs a plate like the other plate statuses, and
+shows on the public Track page with a line saying we validate it if MycoMap has not done so automatically.

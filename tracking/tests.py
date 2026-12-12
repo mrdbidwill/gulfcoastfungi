@@ -133,6 +133,18 @@ class Tracker(TestCase):
         self.assertContains(r, "Date not recorded")
         self.assertContains(r, "current step")
 
+    def test_sequence_back_being_checked(self):
+        """Will, 2026-12-12: the diagram's steps 3 to 5 get their own public step between shipped and posted."""
+        self.client.force_login(self.admin)
+        self.add(status="checking", plate=self.plate.pk, position="A1")
+        sp = Specimen.objects.get(inat_id=312345678)
+        self.assertEqual(sp.get_status_display(), "Sequence back; being checked")
+        r = self.client.get("/track/", {"inat": "312345678"})
+        body = r.content.decode()
+        self.assertContains(r, "if MycoMap has not validated it automatically; then it is added")
+        self.assertLess(body.index("<b>Shipped to the lab</b>"), body.index("<b>Sequence back; being checked</b>"))
+        self.assertIn('<span class="mute">Result posted on iNaturalist</span>', body)
+
     def test_position_rules(self):
         self.client.force_login(self.admin)
         self.assertEqual(self.add(position="A1").status_code, 200)  # position without plate -> form error

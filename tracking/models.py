@@ -1,5 +1,6 @@
 """Sequencing tracker (Will, 2026-11-08). The PROCESS between a collected specimen and its DNA result on iNaturalist:
-email received -> told where to send it -> specimen received -> in a plate -> shipped to the lab -> result posted.
+email received -> told where to send it -> specimen received -> in a plate -> shipped to the lab -> sequence back,
+being checked (Will, 2026-12-12: the diagram's steps 3 to 5) -> result posted.
 This is the only record of plate and tube positions, for every specimen, Will's own included. iNaturalist holds the final
 public record. The public lookup (by iNaturalist or field slip number) shows status only, never the submitter's name or email."""
 
@@ -111,12 +112,13 @@ class Specimen(models.Model):
         RECEIVED = "received", "Specimen received"
         TUBED = "tubed", "In a plate"
         SHIPPED = "shipped", "Shipped to the lab"
+        CHECKING = "checking", "Sequence back; being checked"
         POSTED = "posted", "Result posted on iNaturalist"
         NO_RESULT = "no_result", "No result"
         WITHDRAWN = "withdrawn", "Withdrawn"
         DECLINED = "declined", "Not accepted"
 
-    IN_PLATE = (Status.TUBED, Status.SHIPPED, Status.POSTED, Status.NO_RESULT)
+    IN_PLATE = (Status.TUBED, Status.SHIPPED, Status.CHECKING, Status.POSTED, Status.NO_RESULT)
 
     slip_number = models.CharField(
         "Field slip number", max_length=30, blank=True, help_text="As printed on the slip, e.g. AL26-00018"

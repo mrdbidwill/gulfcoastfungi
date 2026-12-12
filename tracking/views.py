@@ -12,6 +12,7 @@ PUBLIC_FROM = {
     Specimen.Status.RECEIVED,
     Specimen.Status.TUBED,
     Specimen.Status.SHIPPED,
+    Specimen.Status.CHECKING,
     Specimen.Status.POSTED,
     Specimen.Status.NO_RESULT,
 }
@@ -23,6 +24,7 @@ STEPS = [
     Specimen.Status.RECEIVED,
     Specimen.Status.TUBED,
     Specimen.Status.SHIPPED,
+    Specimen.Status.CHECKING,
     Specimen.Status.POSTED,
 ]
 

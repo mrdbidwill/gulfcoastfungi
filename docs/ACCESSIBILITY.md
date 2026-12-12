@@ -20,6 +20,9 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
+Run 2026-12-12 (Track page: new step "Sequence back; being checked" and its line in "What the steps mean"):
+track, 0 violations in light and dark.
+
 Run 2026-12-12 (printable flyer at /flyer/: QR code image with alt text, the shared diagram, print styles; link
 from home): home and flyer, 0 violations in light and dark.
 
