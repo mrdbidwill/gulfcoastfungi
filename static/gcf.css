@@ -221,3 +221,17 @@ table.rack td.now{outline:4px solid var(--other);outline-offset:-4px;font-weight
 table.rack td.next{outline:2px dashed var(--hand);outline-offset:-3px}
 .badge.practice{background:transparent;color:var(--ink);border:2px solid var(--other);padding:3px 7px}
 @media (prefers-color-scheme:dark){.badge.warn{background:var(--chip)}.badge.ok{background:var(--bg)}}
+/* "How the pieces fit together" diagram (pages/_how_it_fits.html); scrolls sideways on narrow screens */
+.flow-wrap{margin:8px 0 4px}
+.flow{display:block;width:100%;min-width:720px;height:auto}
+.flow text{font:15px/1 var(--sans);fill:var(--ink)}
+.flow .flow-lane{font:700 17px/1 var(--serif)}
+.flow .flow-note{font-size:13px;fill:var(--mute)}
+.flow .flow-rule{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}
+.flow .flow-time{stroke:var(--ink);stroke-width:4}
+.flow .flow-dot{fill:var(--ink)}
+.flow .flow-band{fill:var(--hit)}
+.flow .flow-arw{stroke:var(--acc);stroke-width:2;fill:none}
+.flow .flow-head{fill:var(--acc)}
+.flow-steps{margin:10px 0 0;padding-left:22px}
+.flow-steps li{margin:4px 0}
