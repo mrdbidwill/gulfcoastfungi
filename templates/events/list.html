@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block title %}Events{% endblock %}
-{% block description %}Forays and other events on the U.S. Gulf Coast, posted by the groups that run them.{% endblock %}
+{% block description %}Forays and other events on the U.S. Gulf Coast, posted by the groups that run them or by Gulf Coast Fungi.{% endblock %}
 {% block content %}
 <p class="eyebrow">Gulf Coast Fungi</p><h1 class="mt0">Events</h1>
-<p class="mute">Forays and other events posted by the groups that run them.</p>
-{% if user.is_authenticated %}<p><a href="/manage/">Add or edit your events</a></p>{% else %}<p>Run a group that lists events here? <a href="{% url 'account_login' %}">Sign in</a> to add or edit your events.</p>{% endif %}
+<p class="mute">Forays and other events, posted by the groups that run them or by Gulf Coast Fungi.</p>
+{% if user.is_authenticated %}<p><a href="/manage/">Add or edit your events</a></p>{% else %}<p>Run a group that lists events here? <a href="{% url 'account_login' %}">Sign in</a> to add or edit your events. New groups: email <a href="mailto:contact@gulfcoastfungi.com">contact@gulfcoastfungi.com</a>.</p>{% endif %}
 {% for e in events %}
 <a class="case" href="{% url 'event_detail' e.pk %}"><div class="top"><span class="num">{{ e.starts_at|date:"D, M j" }}{% if e.starts_at|date:"Ymd" != e.ends_at|date:"Ymd" %} to {{ e.ends_at|date:"D, M j" }}{% endif %}</span><span>{{ e.title }}</span><span class="tag">{{ e.group.name }}</span></div>
 <div class="meta">{% include "events/_when.html" %} · {{ e.where }}</div></a>
