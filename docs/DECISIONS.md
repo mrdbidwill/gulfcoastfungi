@@ -177,3 +177,9 @@ year-round with no end date; blitzes are extra pushes. On the printed flyer only
 the footer (Will, 2026-12-13); the web page at /flyer/ keeps every footer line.
 - 2026-12-13 (same day): the two beginner email links fill in the subject "Get started", and the flyer asks for it,
   so a Proton filter can send the welcome reply to beginners only, when Will turns it on.
+
+## 2026-12-13 — Post to iNaturalist in step 3
+Will: posting comes first because it gives the iNaturalist number that tracking uses; collectors in these projects
+intend to post. Step 3 is now "Take good pictures and post them to iNaturalist" (Open or Obscured, slip number in
+Voucher Number(s)); step 5, "Bag it with its slip", now writes the iNaturalist number on the slip and bags it. Same
+order as the diagram. Field data slips stay (Will: too many other references depend on them).

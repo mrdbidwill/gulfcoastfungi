@@ -20,6 +20,8 @@ from its cache), then
 `cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
 (pass a session id instead of `-` to audit signed-in pages).
 
+Run 2026-12-13 (again after step 3 became "Take good pictures and post them to iNaturalist": 0 violations).
+
 Run 2026-12-13 (home: beginner "one step" box, the six steps folded under their titles with details and summary;
 flyer reworked; dark mode gives the box the card background, since a link on the green tint measured 6.37:1): home and
 flyer, 0 violations in light and dark.

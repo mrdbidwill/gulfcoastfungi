@@ -179,7 +179,10 @@ class SearchEngines(TestCase):
         self.assertIn(
             "New to this? Start with one step: email contact@gulfcoastfungi.com with the subject “Get started.”", text
         )
-        self.assertIn("The 6 steps: Have an iNaturalist account · Get field data slips · Take good pictures", text)
+        self.assertIn(
+            "The 6 steps: Have an iNaturalist account · Get field data slips · Take good pictures and post them to iNaturalist",
+            text,
+        )
         self.assertIn('<body class="flyer-page">', body)
         self.assertIn('<p class="foot mt10 poison">', body)  # the one footer line kept on paper (Will, 2026-12-13)
         self.assertIn("How a specimen moves between iNaturalist, Gulf Coast Fungi and MycoMap", body)
@@ -206,7 +209,7 @@ class SearchEngines(TestCase):
             [
                 "Have an iNaturalist account.",
                 "Get field data slips.",
-                "Take good pictures.",
+                "Take good pictures and post them to iNaturalist.",
                 "Dry the specimen properly.",
                 "Bag it with its slip.",
                 "Send it to us.",
