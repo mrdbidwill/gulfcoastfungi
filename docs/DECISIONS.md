@@ -167,3 +167,11 @@ Will's diagram has three steps after shipping (sequence, monitor, validate) that
 collector saw "Shipped to the lab" until the result was posted. A new status, `checking`, sits between `shipped` and
 `posted`. It is set by hand in Manage when the sequence comes back, needs a plate like the other plate statuses, and
 shows on the public Track page with a line saying we validate it if MycoMap has not done so automatically.
+
+## 2026-12-13 — One step for beginners; steps folded; year-round
+Will: beginners are wanted in numbers and should decide to start before meeting the details (slips, drying). The
+home page and the flyer open with one step, "email us", and a short line for experienced collectors pointing to the
+six steps. On the home page each step shows its bold title; its details open under it (`<details>`, no script). The
+"through spring 2027" line becomes a planning nudge for the first plate, and the site says Gulf Coast Fungi runs
+year-round with no end date; blitzes are extra pushes. On the printed flyer only the poison-control line is kept from
+the footer (Will, 2026-12-13); the web page at /flyer/ keeps every footer line.

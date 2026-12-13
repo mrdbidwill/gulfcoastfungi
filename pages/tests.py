@@ -175,8 +175,11 @@ class SearchEngines(TestCase):
         """The printable flyer (Will, 2026-12-12): linked from home, six steps, the shared diagram, a QR code."""
         self.assertContains(self.client.get("/"), '<a class="b" href="/flyer/">Printable flyer</a>')
         body = self.client.get("/flyer/").content.decode()
-        steps = body.split('<ol class="steps flyer-steps">', 1)[1].split("</ol>", 1)[0]
-        self.assertEqual(steps.count("<li>"), 6)
+        text = visible_text(body)
+        self.assertIn("New to this? Start with one step: email contact@gulfcoastfungi.com.", text)
+        self.assertIn("The 6 steps: Have an iNaturalist account · Get field data slips · Take good pictures", text)
+        self.assertIn('<body class="flyer-page">', body)
+        self.assertIn('<p class="foot mt10 poison">', body)  # the one footer line kept on paper (Will, 2026-12-13)
         self.assertIn("How a specimen moves between iNaturalist, Gulf Coast Fungi and MycoMap", body)
         self.assertIn('alt="QR code for gulfcoastfungi.com"', body)
 
@@ -194,7 +197,8 @@ class SearchEngines(TestCase):
             self.assertNotIn(gone, text)
         steps = body.split('<ol class="steps">', 1)[1].split("</ol>", 1)[0]
         self.assertEqual(steps.count("<li>"), 6)
-        heads = re.findall(r"<li><strong>([^<]+)</strong>", steps)
+        self.assertEqual(steps.count("<details><summary>"), 6)  # details folded under the titles (Will, 2026-12-13)
+        heads = re.findall(r"<li><details><summary><strong>([^<]+)</strong></summary>", steps)
         self.assertEqual(
             heads,
             [
@@ -206,7 +210,9 @@ class SearchEngines(TestCase):
                 "Send it to us.",
             ],
         )
-        self.assertIn("Get started: 6 steps", text)
+        self.assertIn("New to this? Start with one step: email us.", text)
+        self.assertIn("Gulf Coast Fungi runs year-round, with no end date", text)
+        self.assertNotIn("through spring 2027", text)
         self.assertIn('href="https://mycomap.org/field-data-slips"', steps)
 
     def test_no_county_in_header_or_footer(self):

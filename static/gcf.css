@@ -243,7 +243,6 @@ table.rack td.next{outline:2px dashed var(--hand);outline-offset:-3px}
 .flyer-qr{flex:0 0 auto;text-align:center;font-size:14px}
 .flyer-qr img{display:block;margin:0 auto 4px;background:#fff;border-radius:4px}
 .flyer-qr p{margin:0}
-.flyer-steps li{padding-bottom:8px}
 @media (max-width:560px){.flyer-top{flex-direction:column}}
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--acc:#1a523e;--acc-ink:#fff;--hit:#ffefb3;
@@ -258,13 +257,21 @@ table.rack td.next{outline:2px dashed var(--hand);outline-offset:-3px}
   .flyer h2{font-size:17px;margin:10px 0 5px}
   .flyer p{margin:4px 0}
   .flyer .notice{margin:4px 0;padding:4px 10px}
-  .flyer .steps{margin:4px 0}
-  .flyer .steps li{padding:0 0 5px 34px}
-  .flyer .steps li::before{width:22px;height:22px;font-size:12px;top:-1px}
   .flyer .flow{min-width:0}
   .flyer .flow-wrap{overflow:visible}
   .flyer-qr img{width:140px;height:140px}
   .site-foot{padding:0}
+  .flyer-page .site-foot .foot:not(.poison){display:none}
+  .flyer .start{padding:6px 12px;margin:6px 0}
+  .flyer .start-h{font-size:16px}
   .site-foot .foot,.disclaimer{font-size:10px;margin:3px 0 0}
   .disclaimer{background:#fff4e0;border-left-color:#8a4b00;color:#3b2a10}
 }
+
+/* 2026-12-13: one step for beginners (home and flyer), and the six steps folded under their bold titles. */
+.start{background:var(--acc-soft);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:var(--radius);padding:10px 16px;margin:10px 0}
+.start .start-h{font-size:19px;margin:4px 0 6px}
+.start .btns{margin:8px 0}
+.steps summary{cursor:pointer}
+.steps summary::marker{color:var(--acc)}
+.steps details p{margin:6px 0 0}
