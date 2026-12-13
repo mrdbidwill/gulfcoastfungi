@@ -21,7 +21,8 @@ from its cache), then
 (pass a session id instead of `-` to audit signed-in pages).
 
 Run 2026-12-13 (home: beginner "one step" box, the six steps folded under their titles with details and summary;
-flyer reworked): home and flyer, 0 violations in light and dark.
+flyer reworked; dark mode gives the box the card background, since a link on the green tint measured 6.37:1): home and
+flyer, 0 violations in light and dark.
 
 Run 2026-12-12 (Track page: new step "Sequence back; being checked" and its line in "What the steps mean"):
 track, 0 violations in light and dark.
