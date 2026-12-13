@@ -175,3 +175,5 @@ six steps. On the home page each step shows its bold title; its details open und
 "through spring 2027" line becomes a planning nudge for the first plate, and the site says Gulf Coast Fungi runs
 year-round with no end date; blitzes are extra pushes. On the printed flyer only the poison-control line is kept from
 the footer (Will, 2026-12-13); the web page at /flyer/ keeps every footer line.
+- 2026-12-13 (same day): the two beginner email links fill in the subject "Get started", and the flyer asks for it,
+  so a Proton filter can send the welcome reply to beginners only, when Will turns it on.

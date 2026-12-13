@@ -176,7 +176,9 @@ class SearchEngines(TestCase):
         self.assertContains(self.client.get("/"), '<a class="b" href="/flyer/">Printable flyer</a>')
         body = self.client.get("/flyer/").content.decode()
         text = visible_text(body)
-        self.assertIn("New to this? Start with one step: email contact@gulfcoastfungi.com.", text)
+        self.assertIn(
+            "New to this? Start with one step: email contact@gulfcoastfungi.com with the subject “Get started.”", text
+        )
         self.assertIn("The 6 steps: Have an iNaturalist account · Get field data slips · Take good pictures", text)
         self.assertIn('<body class="flyer-page">', body)
         self.assertIn('<p class="foot mt10 poison">', body)  # the one footer line kept on paper (Will, 2026-12-13)
@@ -211,6 +213,9 @@ class SearchEngines(TestCase):
             ],
         )
         self.assertIn("New to this? Start with one step: email us.", text)
+        self.assertEqual(
+            body.count('href="mailto:contact@gulfcoastfungi.com?subject=Get%20started"'), 2
+        )  # Proton filter
         self.assertIn("Gulf Coast Fungi runs year-round, with no end date", text)
         self.assertNotIn("through spring 2027", text)
         self.assertIn('href="https://mycomap.org/field-data-slips"', steps)
