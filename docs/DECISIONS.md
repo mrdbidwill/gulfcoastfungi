@@ -183,3 +183,9 @@ Will: posting comes first because it gives the iNaturalist number that tracking 
 intend to post. Step 3 is now "Take good pictures and post them to iNaturalist" (Open or Obscured, slip number in
 Voucher Number(s)); step 5, "Bag it with its slip", now writes the iNaturalist number on the slip and bags it. Same
 order as the diagram. Field data slips stay (Will: too many other references depend on them).
+
+## 2026-12-14 — Official address for the hosted page, in a header
+Google Search Console listed /documents/lumen-granuli-praecisi/ as "Duplicate without user-selected canonical".
+Brian Hunt's page is served exactly as he sent it, so its official address is sent in an HTTP `Link: <…>;
+rel="canonical"` header instead of a tag in his page. The other reasons in the same email (404s for removed pages,
+redirects from old addresses, noindex on sign-in, Manage and Track lookups) are intentional.

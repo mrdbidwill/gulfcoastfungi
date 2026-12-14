@@ -62,6 +62,9 @@ def page(request, slug):
     response = HttpResponse(_with_disclaimer(body), content_type="text/html; charset=utf-8")
     # The same policy as every page, plus the author's <style> blocks by hash (what @csp_override sets).
     response._csp_config = {**settings.SECURE_CSP, "style-src": [CSP.SELF, *_style_hashes(body)]}
+    # The page is served as its author sent it, so its official address goes in a header, not a <link> tag
+    # (Google Search Console, 2026-12-13: "Duplicate without user-selected canonical").
+    response["Link"] = f'<{settings.SITE_URL}{request.path}>; rel="canonical"'
     return response
 
 

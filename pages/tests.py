@@ -286,6 +286,9 @@ class HostedPage(TestCase):
         csp = r.headers["Content-Security-Policy"]
         self.assertIn("'sha256-", csp)
         self.assertNotIn("unsafe-inline", csp)
+        self.assertEqual(
+            r.headers["Link"], '<https://gulfcoastfungi.com/documents/lumen-granuli-praecisi/>; rel="canonical"'
+        )
 
     def test_images_and_bad_names(self):
         self.assertEqual(self.client.get("/documents/lumen-granuli-praecisi/images_web/parts.jpg").status_code, 200)
