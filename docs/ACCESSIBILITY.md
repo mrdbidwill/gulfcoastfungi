@@ -14,11 +14,14 @@ standard as fungalcharacters.org.
 Tool: `tools/a11y/audit.js` (axe-core 4.10.3 through Chrome), copied from fungalcharacters. It checks every rule
 tagged WCAG 2.0/2.1/2.2 A, AA, AAA and best-practice, in light and dark mode.
 
-How to run (Claude runs it): start the local site (`docker compose up -d`), start Chrome headless with
-`--remote-debugging-port=9334 --user-data-dir=<a new empty folder>` (a fresh folder, or Chrome serves an old stylesheet
-from its cache), then
-`cd tools/a11y && npm install && node audit.js 9334 http://127.0.0.1:8010 - / /about/ ...`
-(pass a session id instead of `-` to audit signed-in pages).
+How to run (Claude runs it): start the local site (`docker compose up -d`), then
+`cd tools/a11y && npm install && npm run install-browser` (once), and
+`node audit.js http://127.0.0.1:8010 - / /about/ ...` (pass a session id instead of `-` to audit signed-in pages).
+The tool starts its own headless test browser (Chrome for Testing's chrome-headless-shell, version pinned in
+package.json, kept in tools/a11y/.browsers/) with a fresh throwaway profile, and closes it and deletes the profile when
+the run ends, fails or is interrupted; the next run also sweeps any left by a run killed outright. It never uses
+/Applications/Google Chrome.app, which once left hidden browsers that caught Will's file opens (2026-12-15).
+Screenshots and PDF prints of pages (the flyer) use the same test browser, never Will's Chrome.
 
 Run 2026-12-13 (again after step 3 became "Take good pictures and post them to iNaturalist": 0 violations).
 

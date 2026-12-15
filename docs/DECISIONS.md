@@ -189,3 +189,12 @@ Google Search Console listed /documents/lumen-granuli-praecisi/ as "Duplicate wi
 Brian Hunt's page is served exactly as he sent it, so its official address is sent in an HTTP `Link: <…>;
 rel="canonical"` header instead of a tag in his page. The other reasons in the same email (404s for removed pages,
 redirects from old addresses, noindex on sign-in, Manage and Track lookups) are intentional.
+
+## 2026-12-15 — The accessibility checker runs its own test browser and always closes it
+Shared DECISIONS.md 2026-12-15 (Website Administrator): runs of `tools/a11y` against /Applications/Google Chrome.app
+left seven hidden Chrome copies that caught Will's double-clicked .html files. `audit.js` now launches a pinned
+chrome-headless-shell (Chrome for Testing, `npm run install-browser`, in the gitignored `.browsers/`), headless, on a
+port it picks itself, with a throwaway profile; it closes the browser and deletes the profile in a `finally` block and on
+exit, Ctrl-C, SIGTERM and SIGHUP, and each run first sweeps orphans of a run killed with kill -9. Tested: a full run, an
+interrupted run, a terminated run and a kill -9 followed by a run; nothing left running, no profile left. Usage drops the
+port: `node audit.js <base> <session or -> <paths>`.
