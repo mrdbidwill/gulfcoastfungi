@@ -3,10 +3,12 @@
 import io
 import re
 import unittest
+import unittest.mock
 import urllib.error
 from pathlib import Path
 
-from tools.throttle import Throttle, TooManyRequests
+from tools import inat
+from tools.throttle import RequestCap, Throttle, TooManyRequests
 
 ROOT = Path(__file__).resolve().parent.parent
 NETWORK_CALL = re.compile(r"\b(urlopen|requests\.(get|post|put|delete|head|Session)|httpx\.|fetch\(|XMLHttpRequest)")
@@ -37,7 +39,7 @@ def http_error(code):
 
 
 class ThrottleTest(unittest.TestCase):
-    def make(self, replies):
+    def make(self, replies, limit=None):
         clock = FakeClock()
         seen = []
 
@@ -48,7 +50,7 @@ class ThrottleTest(unittest.TestCase):
                 raise r
             return Response(r)
 
-        return Throttle(interval=1.0, opener=opener, sleep=clock.sleep, clock=clock), clock, seen
+        return Throttle(interval=1.0, limit=limit, opener=opener, sleep=clock.sleep, clock=clock), clock, seen
 
     def test_one_request_per_second_with_user_agent(self):
         t, clock, seen = self.make([b'{"a": 1}', b'{"a": 2}', b'{"a": 3}'])
@@ -67,6 +69,18 @@ class ThrottleTest(unittest.TestCase):
         self.assertTrue(t.get_json("https://x")["ok"])
         self.assertEqual((len(seen), clock.slept), (2, [1.0]))
 
+    def test_cap_stops_before_the_next_request(self):
+        t, _, seen = self.make([b"{}", b"{}", b"{}"], limit=2)
+        t.get_json("https://x")
+        t.get_json("https://x")
+        with self.assertRaises(RequestCap):
+            t.get_json("https://x")
+        self.assertEqual(len(seen), 2)
+
+    def test_inaturalist_pace(self):
+        """WORKSPACE.md R8 iNaturalist pace: one request every 3 seconds, at most 1,000 a run."""
+        self.assertEqual((inat.throttle.interval, inat.throttle.limit), (3.0, 1000))
+
     def test_client_error_not_retried(self):
         t, _, seen = self.make([http_error(404)])
         with self.assertRaises(urllib.error.HTTPError):
@@ -79,7 +93,8 @@ class OneThrottle(unittest.TestCase):
         """Every call to someone else's service goes through tools/throttle.py (CLAUDE.md, quality bar)."""
         offenders = []
         for path in ROOT.rglob("*"):
-            if path.suffix not in (".py", ".js") or any(p in path.parts for p in (".venv", "node_modules", ".git")):
+            skip = (".venv", "node_modules", ".git", ".browsers")  # .browsers: tools/a11y's test browser
+            if path.suffix not in (".py", ".js") or any(p in path.parts for p in skip):
                 continue
             rel = path.relative_to(ROOT).as_posix()
             if rel in ("tools/throttle.py", "tools/test_throttle.py"):
@@ -88,3 +103,37 @@ class OneThrottle(unittest.TestCase):
                 if NETWORK_CALL.search(line):
                     offenders.append(f"{rel}:{n}: {line.strip()}")
         self.assertEqual(offenders, [])
+
+
+class ProgressKept(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+
+        self.dir = Path(tempfile.mkdtemp())
+        self.patch = unittest.mock.patch.object(inat, "HELD", self.dir)
+        self.patch.start()
+
+    def tearDown(self):
+        import shutil
+
+        self.patch.stop()
+        shutil.rmtree(self.dir)
+
+    def test_finished_items_survive_a_new_run_and_finish_clears_them(self):
+        first = inat.Progress("job")
+        first["AL|Baldwin County"] = {"dna_its": 46}
+        again = inat.Progress("job")
+        self.assertIn("AL|Baldwin County", again)
+        self.assertEqual(again["AL|Baldwin County"], {"dna_its": 46})
+        again.finish()
+        self.assertNotIn("AL|Baldwin County", inat.Progress("job"))
+
+    def test_an_old_job_starts_over(self):
+        import datetime
+        import json
+
+        old = (datetime.date.today() - datetime.timedelta(days=30)).isoformat()
+        (self.dir / "job_progress.json").write_text(json.dumps({"started": old, "items": {"x": 1}}))
+        p = inat.Progress("job")
+        self.assertNotIn("x", p)
+        self.assertEqual(p.started, datetime.date.today())

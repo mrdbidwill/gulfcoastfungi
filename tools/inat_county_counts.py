@@ -1,19 +1,20 @@
 """Counts for /data/counties/: fungi observations on iNaturalist, and how many carry DNA Barcode ITS, for every county
 (parish in Louisiana) of the five Gulf states. Counties come from the US Census 2020 county list
 (national_county2020.txt, pipe-separated, columns STATE and COUNTYNAME), downloaded by hand from census.gov and given
-as the argument. About 1,600 requests at 1 a second, roughly 30 minutes (tools/throttle.py).
+as the argument. About 1,600 requests at one every 3 seconds (R8 iNaturalist pace, tools/inat.py): two runs, as
+each run stops at 1,000 requests. Finished counties are kept (tools.inat.Progress), so run the same command again
+until it writes the file.
 
 Usage (from the repository folder): python3 -m tools.inat_county_counts national_county2020.txt
-    -> data/inat_county_counts_<date>.csv
+    -> data/inat_county_counts_<date the job started>.csv
 """
 
 import csv
-import datetime
 import re
 import sys
 import unicodedata
 
-from tools.inat import count_fungi, get
+from tools.inat import Progress, count_fungi, get
 from tools.paths import DATA
 
 STATE_PLACES = {"AL": 19, "FL": 21, "LA": 27, "MS": 37, "TX": 18}
@@ -39,14 +40,21 @@ def find_county(name, state_place):
 
 
 def main(census_file):
-    for code, place_id in STATE_PLACES.items():
-        name = get(f"places/{place_id}")["results"][0]["name"]
-        if name != STATE_NAMES[code]:
-            sys.exit(f"place {place_id} is {name}, not {STATE_NAMES[code]}: stopping")
+    done = Progress("inat_county_counts")
+    if "states checked" not in done:
+        for code, place_id in STATE_PLACES.items():
+            name = get(f"places/{place_id}")["results"][0]["name"]
+            if name != STATE_NAMES[code]:
+                sys.exit(f"place {place_id} is {name}, not {STATE_NAMES[code]}: stopping")
+        done["states checked"] = True
     with open(census_file, encoding="utf-8") as f:
         counties = [r for r in csv.DictReader(f, delimiter="|") if r["STATE"] in STATE_PLACES]
     rows = []
     for c in counties:
+        key = f"{c['STATE']}|{c['COUNTYNAME']}"
+        if key in done:
+            rows.append(done[key])
+            continue
         p = find_county(c["COUNTYNAME"], STATE_PLACES[c["STATE"]])
         r = {"state": c["STATE"], "county": c["COUNTYNAME"], "place_id": "", "fungi_verifiable": "", "dna_its": ""}
         if p is None:
@@ -58,12 +66,14 @@ def main(census_file):
                 dna_its=count_fungi(p["id"], **{"field:DNA Barcode ITS": ""}),
             )
         rows.append(r)
+        done[key] = r
         print(r, flush=True)
-    out = DATA / f"inat_county_counts_{datetime.date.today().isoformat()}.csv"
+    out = DATA / f"inat_county_counts_{done.started.isoformat()}.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
         w.writerows(rows)
+    done.finish()
     print("wrote", out)
 
 

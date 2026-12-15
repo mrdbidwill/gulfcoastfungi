@@ -1,6 +1,6 @@
 """Checks every example search on /data/inat-help/ against the iNaturalist API, and the facts the page states
 (taxon and place numbers, the project name, that without_field works, and that field values ignore capital letters).
-About 60 requests at 1 a second (tools/throttle.py).
+About 60 requests at one every 3 seconds (R8 iNaturalist pace, tools/inat.py).
 
 Usage (from the repository folder): python3 -m tools.inat_help_check PAGE.html
     PAGE.html: the page saved from the site (or the site's address, fetched through the same throttle)
@@ -11,7 +11,7 @@ import re
 import sys
 import urllib.parse
 
-from tools.inat import get, throttle
+from tools.inat import get, get_text
 
 
 def count(query):
@@ -22,7 +22,7 @@ def count(query):
 
 def main(source):
     if source.startswith("https://"):
-        page = throttle.get_bytes(source).decode("utf-8")
+        page = get_text(source)
     else:
         with open(source, encoding="utf-8") as f:
             page = f.read()

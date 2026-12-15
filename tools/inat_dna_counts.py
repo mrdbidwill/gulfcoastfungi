@@ -1,6 +1,6 @@
 """Counts for the Data pages (/data/, /data/all/): fungi observations on iNaturalist, and how many carry the
 observation fields DNA Barcode ITS or DNA Barcode LSU, for every US state, Canadian province and territory, the two
-countries and the world. About 340 requests at 1 a second (tools/throttle.py).
+countries and the world. About 340 requests at one every 3 seconds, about 17 minutes (R8 iNaturalist pace, tools/inat.py).
 
 Usage (from the repository folder): python3 -m tools.inat_dna_counts   -> data/inat_dna_counts_<date>.csv
 """

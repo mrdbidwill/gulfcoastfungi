@@ -198,3 +198,13 @@ port it picks itself, with a throwaway profile; it closes the browser and delete
 exit, Ctrl-C, SIGTERM and SIGHUP, and each run first sweeps orphans of a run killed with kill -9. Tested: a full run, an
 interrupted run, a terminated run and a kill -9 followed by a run; nothing left running, no profile left. Usage drops the
 port: `node audit.js <base> <session or -> <paths>`.
+
+## 2026-12-15 — iNaturalist pace in the data tools
+Shared DECISIONS.md 2026-12-09 (15:25), WORKSPACE.md R8 "iNaturalist pace": every iNaturalist request from the
+workspace runs one every 3 seconds, at most 1,000 a run, one iNaturalist job at a time. In this repository it lives in
+the one throttle: `tools/throttle.py` gains a per-run cap (`RequestCap`, raised before the request past it), and
+`tools/inat.py` sets 3 seconds and 1,000 and holds a lock file (`.inat.lock`, gitignored) so a second iNaturalist job
+stops at once. Jobs over 1,000 requests (county counts, about 1,600; the field list) keep each finished item in
+`data/held/<job>_progress.json` and carry on when run again; the output is dated by the day the job started, and a job
+older than 14 days starts over. The older copies in the project folder (Gulf_Coast_Fungi/data/) got the same 3 seconds
+and cap; their county script points here, since it cannot carry on.

@@ -1,6 +1,6 @@
 """How well agreed are the iNaturalist fungi observations that carry an ITS barcode? Pulls every verifiable fungi
-observation with the DNA Barcode ITS field in the given places (200 per request, 1 request a second,
-tools/throttle.py) and writes a per-observation summary. For the "Compare with sequenced finds" proposal
+observation with the DNA Barcode ITS field in the given places (200 per request, one request every 3 seconds
+and at most 1,000 a run, tools/inat.py) and writes a per-observation summary. For the "Compare with sequenced finds" proposal
 (PLAN.md Incoming 2026-11-08). The output names iNaturalist users, so it is written to data/held/ and never committed.
 
 Usage (from the repository folder): python3 -m tools.inat_dna_quality PLACE_ID [PLACE_ID ...]

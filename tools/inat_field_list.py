@@ -1,6 +1,7 @@
 """The observation-field list for /data/inat-help/. Searches iNaturalist's observation fields for fungus-related
 words, keeps fields used at least MIN_VALUES times, and counts how many Fungi observations (all quality grades,
-worldwide) carry each one with at least COUNT_MIN values. About 30 minutes at 1 request a second (tools/throttle.py).
+worldwide) carry each one with at least COUNT_MIN values. One request every 3 seconds, at most 1,000 a run (R8
+iNaturalist pace, tools/inat.py); if a run stops at the cap, run it again: finished work is kept (tools.inat.Progress).
 
 Writes two files:
   data/inat_fields_<date>.json                  names, kinds and counts (facts; public, CC0)
@@ -10,11 +11,10 @@ Writes two files:
 Usage (from the repository folder): python3 -m tools.inat_field_list
 """
 
-import datetime
 import json
 import os
 
-from tools.inat import FUNGI, get
+from tools.inat import FUNGI, Progress, get
 from tools.paths import DATA, HELD
 
 KEYWORDS = [
@@ -95,21 +95,28 @@ def search_fields():
 
 
 def main():
-    found = search_fields()
+    done = Progress("inat_field_list")
+    if "search" not in done:
+        done["search"] = search_fields()
+    found = {int(k): v for k, v in done["search"].items()}
     fields, descriptions = [], {}
     for fid, f in sorted(found.items(), key=lambda kv: -kv[1]["values_count"]):
         if f["values_count"] < COUNT_MIN:
             continue
-        n = get("observations", taxon_id=FUNGI, per_page=0, **{"field:" + f["name"]: ""})["total_results"]
+        key = f"count {fid}"
+        if key not in done:
+            done[key] = get("observations", taxon_id=FUNGI, per_page=0, **{"field:" + f["name"]: ""})["total_results"]
+        n = done[key]
         fields.append({"id": fid, "name": f["name"], "datatype": f["datatype"], "fungi_count": n})
         descriptions[str(fid)] = f.get("description") or ""
-    day = datetime.date.today().isoformat()
+    day = done.started.isoformat()
     public = {"read_on": day, "min_values": COUNT_MIN, "keywords": KEYWORDS, "fields": fields}
     (DATA / f"inat_fields_{day}.json").write_text(json.dumps(public, indent=1, ensure_ascii=False), encoding="utf-8")
     HELD.mkdir(exist_ok=True)
     (HELD / f"inat_field_descriptions_{day}.json").write_text(
         json.dumps(descriptions, indent=1, ensure_ascii=False), encoding="utf-8"
     )
+    done.finish()
     print("wrote", len(fields), "fields for", day)
 
 
