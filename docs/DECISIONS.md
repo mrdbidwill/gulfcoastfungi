@@ -234,3 +234,13 @@ example searches on the page are still re-tested by hand; the page gives the dat
 ## 2026-12-17 — Tammy's full name and museum on the home page
 Will: she approved her full name, Tammy Havel Kinney, in "Tammy got here first". The card names her with the Baldwin
 County Heritage Museum in Elberta, Alabama, and ends with thanks to the museum for a foray location.
+
+## 2026-12-17 — Tammy's figures refresh with the counts
+Will: "Add Tammy's figures for the monthly refresh." The card's numbers (her fungi observations, her ITS barcodes in
+all and in Baldwin County, the county's barcodes from everyone, and the fungi and species barcoded through her) come
+from `data/inat_tammy319_<date>.csv`, eight requests a month (`tools/inat_observer_counts.py`). The first file holds the
+figures of 2026-11-03 the card was written from (Gulf_Coast_Fungi/data/tammy319_2026-11-03.json). "Because of her" counts the fungi no one else has
+barcoded in the county. She is found by user number, so a new login changes nothing. The first barcoded observation (a
+wood ear, Foley, October 27, 2021) stays as written, and each month checks it is still her first; if not, or the
+figures disagree with each other, her figures are held back alone (the counts still go up). The first file lacks the
+species count (the card's 30 was counted in a way not recorded; 29 by rank "species" on 2026-12-17).

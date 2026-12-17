@@ -33,7 +33,7 @@ retired Records section, and updated for this repository.
 The counts refresh by themselves once a month (DECISIONS.md 2026-12-17). launchd on the Mac starts
 `tools/monthly_refresh.py` every morning at 5:10, or at the next wake (`com.wrj.gulfcoastfungi-refresh`; log
 `~/Library/Logs/gulfcoastfungi_refresh.log`). From the 1st it collects the month's counts and the
-iNaturalist Help field list (about 2,000 requests, one every 3 seconds, at most 1,000 a run, so two or three
+iNaturalist Help field list and the home page's figures for Tammy (about 2,000 requests, one every 3 seconds, at most 1,000 a run, so two or three
 mornings), checks them, runs the page tests, commits and pushes the new files in `data/`, deploys them alone (`deploy/deploy.sh --data`), and checks the live pages. On other days it does nothing. A
 macOS notification says when new counts are up, or what stopped it; it tries again the next morning. It needs Docker
 running and the repository on `main` with nothing else waiting to be pushed.
@@ -43,8 +43,8 @@ running and the repository on `main` with nothing else waiting to be pushed.
   minutes) or `python3 -m tools.inat_county_counts` (about 55 minutes, two runs).
 - Counts that failed the checks wait in `data/held/new/`. If they are right after all, move the
   `inat_dna_counts`, `inat_county_counts` or `inat_fields` file to `data/` (and `inat_field_descriptions` to
-  `data/held/`, never `data/`: it stays out of git) and run it. A field list that fails is held back alone: the counts
-  still go up, and the next month collects a new list.
+  `data/held/`, never `data/`: it stays out of git) and run it. A field list or Tammy's figures that fail are held
+  back alone: the counts still go up, and the next month collects them again.
 - Compare any two dates: `python3 -m tools.compare_counts counties 2026-11-03 2026-12-17`. Every dated file stays in
   `data/`; the pages use the newest, and the Baseline page compares it with the first.
 

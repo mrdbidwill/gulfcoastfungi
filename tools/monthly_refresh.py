@@ -1,5 +1,5 @@
-"""The monthly refresh of the Data pages: collect new counts and the iNaturalist Help field
-list from iNaturalist, check them, commit them, put them on
+"""The monthly refresh of the Data pages: collect new counts, the iNaturalist Help field
+list and the home page's figures for Tammy from iNaturalist, check them, commit them, put them on
 the site. launchd starts it every morning (tools/install_monthly_refresh.py); on most days the month is already done
 and it sends nothing. Each start is one run under the R8 iNaturalist pace (tools/inat.py): the month's 2,000 or so
 requests take two or three mornings, as a run stops at 1,000. Anything that fails is tried again the next morning, with a macOS
@@ -17,7 +17,7 @@ import subprocess
 import time
 import traceback
 
-from tools import counts, inat_county_counts, inat_dna_counts, inat_field_list
+from tools import counts, inat_county_counts, inat_dna_counts, inat_field_list, inat_observer_counts
 from tools.paths import DATA, HELD, ROOT
 from tools.throttle import RequestCap, Throttle
 
@@ -25,6 +25,7 @@ COLLECT = {
     counts.STATES: inat_dna_counts.main,
     counts.COUNTIES: inat_county_counts.main,
     counts.FIELDS: inat_field_list.main,
+    counts.TAMMY: inat_observer_counts.main,
 }
 SITE = "https://gulfcoastfungi.com/"
 # Each page, and how its HTML says the last day its numbers were read
@@ -32,10 +33,16 @@ PAGES = {
     counts.STATES: ("data/", '"dateModified":"{}"'),
     counts.COUNTIES: ("data/counties/", '"dateModified":"{}"'),
     counts.FIELDS: ("data/inat-help/", 'data-read-on="{}"'),
+    counts.TAMMY: ("", 'data-read-on="{}"'),
 }
 BATCH = HELD / "refresh_started.txt"  # the date of a refresh begun and not yet on the site
 PUBLISHED = HELD / "refresh_published.txt"  # the last month that reached the site, as 2026-12
 TEST = ["docker", "compose", "exec", "-T", "web", "python", "manage.py", "test", "pages"]
+
+
+CHECK = {counts.FIELDS: counts.field_problems, counts.TAMMY: counts.tammy_problems}
+# Held back alone when they look wrong; the month's counts still go up
+HELD_ALONE = {counts.FIELDS: "The Help field list was", counts.TAMMY: "Tammy's figures were"}
 
 
 class Stop(Exception):
@@ -89,12 +96,12 @@ def accept(date):
         if (DATA / path.name).exists():
             raise Stop(f"{path.name} is already in data/")
         old, new = counts.read(counts.files(kind)[-1]), counts.read(path)
-        found = counts.field_problems(old, new) if kind == counts.FIELDS else counts.problems(kind, old, new)
+        found = CHECK.get(kind, lambda o, n, kind=kind: counts.problems(kind, o, n))(old, new)
         if found:
             print("\n".join(found), flush=True)
-            if kind != counts.FIELDS:
+            if kind not in HELD_ALONE:
                 raise Stop(f"{len(found)} counts look wrong, not published: {found[0]}")
-            held_back = f" The Help field list looks wrong and was held back: {found[0]}"
+            held_back += f" {HELD_ALONE[kind]} held back: {found[0]}."
             del waiting[kind]
     if counts.FIELDS in waiting:
         name = f"inat_field_descriptions_{date}.json"

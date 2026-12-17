@@ -11,7 +11,7 @@ SSH="ssh -i $HOME/.ssh/gulfcoastfungi_deploy -o IdentitiesOnly=yes -o BatchMode=
 COMPOSE="docker compose -f docker-compose.prod.yml"
 if [ "${1:-}" = "--data" ]; then
   # The code on the server stays as last deployed, whatever is unfinished in this folder.
-  rsync -az -e "$SSH" data/inat_dna_counts_*.csv data/inat_county_counts_*.csv data/inat_fields_*.json "$HOST:$APP/data/"
+  rsync -az -e "$SSH" data/inat_dna_counts_*.csv data/inat_county_counts_*.csv data/inat_fields_*.json data/inat_tammy319_*.csv "$HOST:$APP/data/"
   rsync -az -e "$SSH" data/held/inat_field_descriptions_*.json "$HOST:$APP/data/held/"
   $SSH $HOST "cd $APP && chmod 644 data/*.csv data/*.json data/held/*.json && $COMPOSE up -d --build web"
   exit 0

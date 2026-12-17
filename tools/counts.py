@@ -12,8 +12,13 @@ import json
 
 from tools.paths import DATA, HELD
 
-STATES, COUNTIES, FIELDS = "inat_dna_counts", "inat_county_counts", "inat_fields"
-KEYS = {STATES: ("country", "place"), COUNTIES: ("state", "county"), FIELDS: ("id", "name")}
+STATES, COUNTIES, FIELDS, TAMMY = "inat_dna_counts", "inat_county_counts", "inat_fields", "inat_tammy319"
+KEYS = {
+    STATES: ("country", "place"),
+    COUNTIES: ("state", "county"),
+    FIELDS: ("id", "name"),
+    TAMMY: ("measure",),
+}
 COUNTS = {
     STATES: ("fungi_verifiable", "fungi_research_grade", "dna_its", "dna_lsu"),
     COUNTIES: ("fungi_verifiable", "dna_its"),
@@ -65,7 +70,7 @@ def problems(kind, old_rows, new_rows):
         for field in COUNTS[kind]:
             a, b = int(old[key][field]), int(new[key][field])
             most = 1.5 * a + 500 if field.startswith("fungi") else 3 * a + 1000
-            if b < 0.9 * a - 10 or b > most or b > int(new[key]["fungi_verifiable"]):
+            if b < 0.9 * a - 10 or b > most or b > int(new[key].get("fungi_verifiable", b)):
                 found.append(f"{' '.join(key)} {field}: {a} -> {b}")
     return found
 
@@ -82,4 +87,25 @@ def field_problems(old_rows, new_rows):
         a = old[key]["fungi_count"] if key in old else None
         if (a is None and b > largest) or (a is not None and not 0.5 * a - 10 <= b <= 3 * a + 10_000):
             found.append(f"{' '.join(key)}: {a} -> {b}")
+    return found
+
+
+def tammy_problems(old_rows, new_rows):
+    """The same for the home page card's figures, which must also agree with each other and with its words."""
+    old = {r["measure"]: int(r["value"]) for r in old_rows}
+    v = {r["measure"]: int(r["value"]) for r in new_rows}
+    moved = [m for m, a in old.items() if m in v and not 0.9 * a - 10 <= v[m] <= 3 * a + 1000]
+    found = [f"{m}: {old[m]} -> {v[m]}" for m in moved if m != "first_its_observation"]
+    if v["first_its_observation"] != 99586648:
+        found.append("her first barcoded observation is no longer the wood ear the card names")
+    for small, large in (
+        ("its", "fungi_verifiable"),
+        ("its_in_baldwin", "its"),
+        ("its_in_baldwin", "baldwin_its_all_users"),
+        ("fungi_in_baldwin", "fungi_verifiable"),
+        ("species_only_hers", "taxa_only_hers"),
+        ("taxa_only_hers", "taxa_with_its_in_baldwin"),
+    ):
+        if v[small] > v[large]:
+            found.append(f"{small} {v[small]} > {large} {v[large]}")
     return found

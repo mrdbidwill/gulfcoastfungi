@@ -144,6 +144,16 @@ def county_counts():
 
 
 @functools.cache
+def tammy():
+    """The figures on the home page card "Tammy got here first" (tools/inat_observer_counts.py)."""
+    path, date = newest("inat_tammy319_*.csv")
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    values = {r["measure"]: int(r["value"]) for r in rows}
+    return values | _read_dates(rows, date) | {"about": round(values["fungi_verifiable"], -1)}
+
+
+@functools.cache
 def groups():
     with (DATA_DIR / "groups.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

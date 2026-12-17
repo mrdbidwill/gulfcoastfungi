@@ -189,6 +189,13 @@ class PublicPages(TestCase):
         self.assertIn("DNA Barcode ITS", shown)
         self.assertEqual([n for n, i in shown.items() if inat_help.EATING.search(n)], [])
 
+    def test_tammy_card_reads_the_newest_figures(self):
+        t = data.tammy()
+        body = visible_text(self.client.get("/").content.decode())
+        self.assertIn(f"so {t['its_in_baldwin']} of its {t['baldwin_its_all_users']} are hers", body)
+        self.assertIn(f"Counts from the iNaturalist API, {_read_on(t)}, refreshed each month", body)
+        self.assertNotIn("{{", body)
+
     def test_names_in_a_sentence(self):
         self.assertEqual([data._and(n) for n in ("", "A", "AB", "ABC")], ["", "A", "A and B", "A, B, and C"])
 

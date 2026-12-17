@@ -112,6 +112,11 @@ def text_page(request, name):
     extra = {}
     if name == "home":
         extra["structured_data"] = seo.home_data()
+        t = data.tammy()
+        extra["tammy"] = t | {
+            "read_on": _read_on(t),
+            "nearly_all": t["fungi_in_baldwin"] >= 0.9 * t["fungi_verifiable"],
+        }
     if name == "connections":
         extra["groups"] = data.groups()
     return _render(request, name, **extra)

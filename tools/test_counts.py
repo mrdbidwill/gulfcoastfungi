@@ -16,6 +16,19 @@ def county(name, obs, its):
     return {"state": "AL", "county": name, "place_id": "1", "fungi_verifiable": str(obs), "dna_its": str(its)}
 
 
+TAMMY = {
+    "fungi_verifiable": 1444,
+    "fungi_in_baldwin": 1438,
+    "its": 44,
+    "its_in_baldwin": 44,
+    "baldwin_its_all_users": 51,
+    "taxa_with_its_in_baldwin": 33,
+    "taxa_only_hers": 31,
+    "species_only_hers": 27,
+    "first_its_observation": 99586648,
+}
+
+
 class Checks(unittest.TestCase):
     old = [county("Baldwin County", 5000, 46), county("Bibb County", 300, 0)]
 
@@ -41,6 +54,21 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(counts.field_problems(old, old[5:])), 1)  # a quarter gone
         self.assertEqual(len(counts.field_problems(old, [field(0, 23_000_000), *old[1:]])), 1)  # the filter ignored
         self.assertEqual(len(counts.field_problems(old, [*old, field(99, 23_000_000)])), 1)
+
+    def test_tammy_checks(self):
+        def rows(**change):
+            return [{"measure": m, "value": str(v)} for m, v in (TAMMY | change).items()]
+
+        self.assertEqual(counts.tammy_problems(rows(), rows(its=46, its_in_baldwin=46)), [])
+        self.assertEqual(len(counts.tammy_problems(rows(), rows(its_in_baldwin=60))), 2)  # "60 of its 51"
+        self.assertEqual(len(counts.tammy_problems(rows(), rows(first_its_observation=1))), 1)
+        self.assertEqual(len(counts.tammy_problems(rows(), rows(fungi_verifiable=23_000_000))), 1)
+
+    def test_tammy_figures_held_back_alone(self):
+        """A test of the monthly job lives in Monthly; this checks the job's table of what may be held back."""
+        from tools import monthly_refresh
+
+        self.assertEqual(set(monthly_refresh.HELD_ALONE), {counts.FIELDS, counts.TAMMY})
 
     def test_the_kept_files_agree_with_each_other(self):
         for kind in (counts.STATES, counts.COUNTIES):
@@ -84,7 +112,7 @@ class Monthly(unittest.TestCase):
             self.addCleanup(p.stop)
         self.its = 5
         self.collected = []
-        kinds = (counts.STATES, counts.COUNTIES, counts.FIELDS)
+        kinds = tuple(counts.KEYS)
         jobs = {kind: lambda date, kind=kind: self.collect(kind, date) for kind in kinds}
         p = mock.patch.object(monthly_refresh, "COLLECT", jobs)
         p.start()
@@ -105,6 +133,9 @@ class Monthly(unittest.TestCase):
             return [county("Baldwin County", 5000, its)]
         if kind == counts.FIELDS:
             return [{"id": 1, "name": "DNA Barcode ITS", "fungi_count": 5}]
+        if kind == counts.TAMMY:
+            values = TAMMY | {"its": its, "its_in_baldwin": min(its, 44), "fungi_verifiable": max(its * 10, 1444)}
+            return [{"measure": m, "value": str(v)} for m, v in values.items()]
         values = {"fungi_verifiable": 5000, "fungi_research_grade": 900, "dna_its": its, "dna_lsu": 0}
         return [{"place": "Alabama", "country": "US", "gulf": "True", "place_id": "19", **values}]
 
@@ -119,26 +150,26 @@ class Monthly(unittest.TestCase):
     def test_publishes_once_a_month_and_keeps_the_old_files(self):
         self.start()
         self.start()
-        self.assertEqual(self.collected, [counts.STATES, counts.COUNTIES, counts.FIELDS])
-        self.assertEqual([len(counts.files(k)) for k in monthly_refresh.COLLECT], [2, 2, 2])
+        self.assertEqual(self.collected, list(monthly_refresh.COLLECT))
+        self.assertEqual([len(counts.files(k)) for k in monthly_refresh.COLLECT], [2, 2, 2, 2])
         today = monthly_refresh.datetime.date.today()
         self.assertTrue((monthly_refresh.HELD / f"inat_field_descriptions_{today}.json").exists())
         self.assertEqual(self.calls["run"].mock_calls[-1], mock.call("deploy/deploy.sh", "--data"))
-        self.assertEqual(self.calls["wait_for"].call_count, 4)  # the network, then the three live pages
+        self.assertEqual(self.calls["wait_for"].call_count, 5)  # the network, then the four live pages
 
     def test_wrong_counts_are_not_published_or_fetched_again(self):
         self.its = 4900
         self.start()
         self.start()
-        self.assertEqual(self.collected, [counts.STATES, counts.COUNTIES, counts.FIELDS])
+        self.assertEqual(self.collected, list(monthly_refresh.COLLECT))
         self.assertEqual(len(counts.files(counts.STATES)), 1)
         self.calls["commit"].assert_not_called()
         self.assertIn("look wrong", self.calls["notify"].call_args[0][0])
 
     def test_a_wrong_field_list_is_held_back_alone(self):
-        with mock.patch.object(counts, "field_problems", return_value=["ITS: 5 -> 0"]):
+        with mock.patch.dict(monthly_refresh.CHECK, {counts.FIELDS: lambda old, new: ["ITS: 5 -> 0"]}):
             self.start()
-        self.assertEqual([len(counts.files(k)) for k in monthly_refresh.COLLECT], [2, 2, 1])
+        self.assertEqual([len(counts.files(k)) for k in monthly_refresh.COLLECT], [2, 2, 1, 2])
         self.assertTrue(monthly_refresh.PUBLISHED.exists())
         self.assertIn("held back: ITS: 5 -> 0", self.calls["notify"].call_args[0][0])
 
@@ -177,7 +208,7 @@ class Monthly(unittest.TestCase):
         self.assertFalse(monthly_refresh.PUBLISHED.exists())
         self.start()
         self.assertTrue(monthly_refresh.PUBLISHED.exists())
-        self.assertEqual(len(self.collected), 3)
+        self.assertEqual(len(self.collected), 4)
 
     def test_a_count_is_never_overwritten(self):
         with contextlib.redirect_stdout(io.StringIO()):
