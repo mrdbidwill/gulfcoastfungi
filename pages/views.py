@@ -90,6 +90,14 @@ def _us_date(iso):
     return f"{d:%B} {d.day}, {d.year}"
 
 
+def _read_on(c):
+    """The day the counts were read, or the first and last: January 1 to January 2, 2027."""
+    first, last = _us_date(c["first_read"]), _us_date(c["date"])
+    if first == last:
+        return last
+    return f"{first.removesuffix(last[-6:])} to {last}"
+
+
 def _render(request, name, template=None, **extra):
     page = PAGES[name]
     ctx = {"title": page.title, "description": page.description, "nav": page.nav, "page": name}
@@ -119,7 +127,16 @@ def baseline(request):
         c["date"],
         "Alabama, Florida, Louisiana, Mississippi and Texas, United States",
     )
-    return _render(request, "data", counts=c, read_on=_us_date(c["date"]), structured_data=sd)
+    p = data.progress()
+    return _render(
+        request,
+        "data",
+        counts=c,
+        read_on=_read_on(c),
+        progress=p["rows"],
+        baseline_on=_us_date(p["baseline"]),
+        structured_data=sd,
+    )
 
 
 @require_safe
@@ -132,7 +149,7 @@ def every_state(request):
         c["date"],
         "United States and Canada",
     )
-    return _render(request, "data_all", counts=c, read_on=_us_date(c["date"]), structured_data=sd)
+    return _render(request, "data_all", counts=c, read_on=_read_on(c), structured_data=sd)
 
 
 @require_safe
@@ -145,7 +162,7 @@ def counties(request):
         c["date"],
         "Counties and parishes of Alabama, Florida, Louisiana, Mississippi and Texas, United States",
     )
-    return _render(request, "counties", counties=c, read_on=_us_date(c["date"]), structured_data=sd)
+    return _render(request, "counties", counties=c, read_on=_read_on(c), structured_data=sd)
 
 
 @require_safe

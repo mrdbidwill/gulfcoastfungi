@@ -87,7 +87,9 @@ class Progress:
         self.items[key] = value
         HELD.mkdir(exist_ok=True)
         body = {"started": self.started.isoformat(), "items": self.items}
-        self.path.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+        part = self.path.with_suffix(".part")  # replaced in one step, so a crash never leaves half a file
+        part.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+        part.replace(self.path)
 
     def finish(self):
         self.path.unlink(missing_ok=True)

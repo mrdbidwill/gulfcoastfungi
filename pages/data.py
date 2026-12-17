@@ -33,11 +33,42 @@ def pct(a, b):
     return f"{100 * a / b:.1f}%" if b else "–"
 
 
+def _read_dates(rows, file_date):
+    """The first and last day the rows were read: their read_on column, or the file's date in files without one."""
+    days = [r.get("read_on") or file_date for r in rows]
+    return {"first_read": min(days), "date": max(days)}
+
+
+def _and(names):
+    """California, Indiana, and Michigan"""
+    *rest, last = list(names) or [""]
+    return f"{', '.join(rest)}{',' if len(rest) > 1 else ''} and {last}" if rest else last
+
+
 def _rates(r):
     """Rates formatted exactly as the old builder printed them."""
     r["per1000"] = per1000(r["dna_its"], r["fungi_verifiable"])
     r["rate1"] = f"{r['per1000']:.1f}"
     r["rate0"] = f"{r['per1000']:.0f}"
+
+
+def _gulf_its(path):
+    """ITS counts of the Gulf states and the United States in one dated file, with the Gulf total."""
+    with path.open(encoding="utf-8") as f:
+        its = {r["place"]: int(r["dna_its"]) for r in csv.DictReader(f) if r["gulf"] == "True" or r["place_id"] == "1"}
+    return its | {"Gulf states together": sum(its[name] for name in GULF_ABBR)}
+
+
+@functools.cache
+def progress():
+    """The Gulf states' ITS counts in the first file kept (the baseline) and in the newest."""
+    paths = sorted(DATA_DIR.glob("inat_dna_counts_*.csv"))
+    first, last = _gulf_its(paths[0]), _gulf_its(paths[-1])
+    order = [*sorted(GULF_ABBR, key=lambda name: -last[name]), "Gulf states together", "United States"]
+    return {
+        "baseline": paths[0].stem[-10:],
+        "rows": [{"place": n, "then": first[n], "now": last[n], "change": last[n] - first[n]} for n in order],
+    }
 
 
 @functools.cache
@@ -63,8 +94,9 @@ def state_counts():
     usa = nations["United States"]
     gulf_obs = sum(r["fungi_verifiable"] for r in gulf)
     gulf_its = sum(r["dna_its"] for r in gulf)
+    bc = next(r for r in ca if r["place"] == "British Columbia")
     return {
-        "date": date,
+        **_read_dates(rows, date),
         "us": by_its,
         "us_count": len(us),
         "ca": sorted(ca, key=lambda r: -r["dna_its"]),
@@ -76,8 +108,9 @@ def state_counts():
         "usa": usa,
         "can": nations["Canada"],
         "world": nations["World"],
-        "bc": next(r for r in ca if r["place"] == "British Columbia"),
-        "texas_its": next(r["dna_its"] for r in gulf if r["place"] == "Texas"),
+        "bc": bc,
+        "ahead_of_bc": _and(r["place"] for r in by_its if r["dna_its"] > bc["dna_its"]),
+        "most_observed": max(gulf, key=lambda r: r["fungi_verifiable"]),
         "leaders": by_its[:5],
         "by_rate": sorted(us, key=lambda r: -r["per1000"])[:5],
     }
@@ -107,7 +140,7 @@ def county_counts():
                 "with_any": sum(1 for r in rs if r["dna_its"] > 0),
             }
         )
-    return {"date": date, "states": states}
+    return {**_read_dates(rows, date), "states": states}
 
 
 @functools.cache

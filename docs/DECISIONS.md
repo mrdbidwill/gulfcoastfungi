@@ -208,3 +208,18 @@ stops at once. Jobs over 1,000 requests (county counts, about 1,600; the field l
 `data/held/<job>_progress.json` and carry on when run again; the output is dated by the day the job started, and a job
 older than 14 days starts over. The older copies in the project folder (Gulf_Coast_Fungi/data/) got the same 3 seconds
 and cap; their county script points here, since it cannot carry on.
+
+## 2026-12-17 — The counts refresh every month, and every count is kept
+Will: "set up a regular monthly refresh. Keep historical records so we can compare progress over time."
+- `data/inat_dna_counts_<date>.csv` and `data/inat_county_counts_<date>.csv`: one of each a month, in git, never
+  overwritten or deleted. `tools/compare_counts.py` compares any two. The Baseline page keeps the first count
+  (2026-11-03) beside the newest, under "Since the baseline".
+- Every file counts the same places, by the place numbers in the file before it, so the once-only name lookups (about
+  600 requests a refresh, and the Census county list) are gone.
+- `tools/monthly_refresh.py`, started each morning by launchd on the Mac, does the month's work unattended within the
+  iNaturalist pace: one run a morning, at most 1,000 requests. New counts wait in `data/held/new/` until checked
+  against the last ones (places missing, sudden drops or jumps); wrong-looking counts are not published.
+- Each row carries the day it was read (`read_on`), since a count can take two days; the pages show those days.
+- It commits and deploys the count files alone (`deploy/deploy.sh --data`): never other work in the folder.
+- Page text tied to a count is now computed or carries its own date (the states ahead of British Columbia; the MycoMap
+  BC project's 14,296 on November 3, 2026).

@@ -9,8 +9,9 @@ from django.utils import timezone
 from accounts.models import Group
 from events.models import Event
 
-from . import hosted
+from . import data, hosted
 from .urls import OLD_ADDRESSES
+from .views import _read_on
 
 PUBLIC = [
     "/",
@@ -147,7 +148,8 @@ class PublicPages(TestCase):
     def test_data_pages_read_the_csv_files(self):
         body = self.client.get("/data/").content.decode()
         self.assertIn('<a href="/data/counties/#AL">Alabama</a>', body)
-        self.assertIn("Counts read from iNaturalist on November 3, 2026.", body)
+        newest = _read_on(data.state_counts())
+        self.assertIn(f"Counts read from iNaturalist on {newest}.", body)
         counties = self.client.get("/data/counties/").content.decode()
         self.assertIn("<td>Baldwin County</td>", counties)
         self.assertIn("67 counties", counties)
@@ -155,6 +157,26 @@ class PublicPages(TestCase):
             "Field list read from iNaturalist on November 8, 2026.",
             self.client.get("/data/inat-help/").content.decode(),
         )
+
+    def test_baseline_stays_the_first_count(self):
+        """Each month adds a file; the page compares the newest with the first (docs/DECISIONS.md 2026-12-17)."""
+        p = data.progress()
+        self.assertEqual(p["baseline"], "2026-11-03")
+        self.assertEqual({r["place"]: r["then"] for r in p["rows"]}["Gulf states together"], 7301)
+        gulf = data.state_counts()["gulf_its"]
+        self.assertEqual({r["place"]: r["now"] for r in p["rows"]}["Gulf states together"], gulf)
+        body = self.client.get("/data/").content.decode()
+        self.assertIn('<th scope="col" class="num">November 3, 2026</th>', body)
+
+    def test_dates_read(self):
+        days = [{"read_on": "2027-01-02"}, {"read_on": "2027-01-01"}]
+        self.assertEqual(_read_on(data._read_dates(days, "")), "January 1 to January 2, 2027")
+        self.assertEqual(_read_on(data._read_dates([{}], "2026-11-03")), "November 3, 2026")
+        days = [{"read_on": "2026-12-31"}, {"read_on": "2027-01-01"}]
+        self.assertEqual(_read_on(data._read_dates(days, "")), "December 31, 2026 to January 1, 2027")
+
+    def test_names_in_a_sentence(self):
+        self.assertEqual([data._and(n) for n in ("", "A", "AB", "ABC")], ["", "A", "A and B", "A, B, and C"])
 
     def test_connections_groups_from_csv(self):
         body = self.client.get("/connections/").content.decode()

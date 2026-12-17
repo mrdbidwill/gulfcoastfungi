@@ -1,13 +1,20 @@
 #!/bin/bash
 # Deploy the code from this Mac to the VPS and restart the site. Claude runs this (docs/DEPLOY.md).
 # Usage: deploy/deploy.sh                      (code update)
+#        deploy/deploy.sh --data               (only the dated iNaturalist counts; tools/monthly_refresh.py)
 #        deploy/deploy.sh --restore DUMP.dump  (first launch: load a pg_dump custom-format copy of the database)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 HOST=gcf@85.31.233.192
 APP=/home/gcf/gulfcoastfungi
-SSH="ssh -i $HOME/.ssh/gulfcoastfungi_deploy -o IdentitiesOnly=yes -o BatchMode=yes"
+SSH="ssh -i $HOME/.ssh/gulfcoastfungi_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15"
 COMPOSE="docker compose -f docker-compose.prod.yml"
+if [ "${1:-}" = "--data" ]; then
+  # The code on the server stays as last deployed, whatever is unfinished in this folder.
+  rsync -az -e "$SSH" data/inat_dna_counts_*.csv data/inat_county_counts_*.csv "$HOST:$APP/data/"
+  $SSH $HOST "cd $APP && chmod 644 data/*.csv && $COMPOSE up -d --build web"
+  exit 0
+fi
 # Files kept off GitHub but served by the site (DATA_LICENSE.md). Stop rather than deploy a site missing them.
 for f in hosted/lumen_granuli_praecisi_v1_0/index.html data/held; do
   [ -e "$f" ] || { echo "missing $f (kept on the Mac, not in git): not deploying" >&2; exit 1; }
