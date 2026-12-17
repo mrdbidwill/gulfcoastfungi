@@ -23,6 +23,9 @@ the run ends, fails or is interrupted; the next run also sweeps any left by a ru
 /Applications/Google Chrome.app, which once left hidden browsers that caught Will's file opens (2026-12-15).
 Screenshots and PDF prints of pages (the flyer) use the same test browser, never Will's Chrome.
 
+Run 2026-12-17 (home: Tammy's card gains her full name, the museum and a line of thanks; iNaturalist Help: the
+field list of 2026-12-17): home and iNaturalist Help, 0 violations in light and dark.
+
 Run 2026-12-17 (Baseline page: new table "Since the baseline"; dates on the Data pages): the three count pages,
 0 violations in light and dark.
 

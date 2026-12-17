@@ -22,6 +22,7 @@ staticfiles/
 # Brian Hunt's hosted page, and observation-field descriptions written by their creators on iNaturalist.
 /hosted/
 /data/held/
+/data/inat_field_descriptions_*.json
 
 # Tools
 node_modules/

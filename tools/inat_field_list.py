@@ -3,19 +3,20 @@ words, keeps fields used at least MIN_VALUES times, and counts how many Fungi ob
 worldwide) carry each one with at least COUNT_MIN values. One request every 3 seconds, at most 1,000 a run (R8
 iNaturalist pace, tools/inat.py); if a run stops at the cap, run it again: finished work is kept (tools.inat.Progress).
 
-Writes two files:
-  data/inat_fields_<date>.json                  names, kinds and counts (facts; public, CC0)
-  data/held/inat_field_descriptions_<date>.json  each field's description as its creator wrote it on iNaturalist
-                                                 (kept off GitHub until Will decides; DATA_LICENSE.md)
+Writes two files to data/held/new/, which tools/monthly_refresh.py checks and moves:
+  inat_fields_<date>.json              to data/: names, kinds and counts (facts; public, CC0)
+  inat_field_descriptions_<date>.json  to data/held/: each field's description as its creator wrote it on iNaturalist
+                                       (kept off GitHub until Will decides; DATA_LICENSE.md)
 
 Usage (from the repository folder): python3 -m tools.inat_field_list
 """
 
+import datetime
 import json
 import os
 
+from tools import counts
 from tools.inat import FUNGI, Progress, get
-from tools.paths import DATA, HELD
 
 KEYWORDS = [
     "DNA",
@@ -94,8 +95,8 @@ def search_fields():
     return found
 
 
-def main():
-    done = Progress("inat_field_list")
+def main(date=None):
+    done = Progress(counts.FIELDS)
     if "search" not in done:
         done["search"] = search_fields()
     found = {int(k): v for k, v in done["search"].items()}
@@ -105,19 +106,21 @@ def main():
             continue
         key = f"count {fid}"
         if key not in done:
-            done[key] = get("observations", taxon_id=FUNGI, per_page=0, **{"field:" + f["name"]: ""})["total_results"]
-        n = done[key]
-        fields.append({"id": fid, "name": f["name"], "datatype": f["datatype"], "fungi_count": n})
+            n = get("observations", taxon_id=FUNGI, per_page=0, **{"field:" + f["name"]: ""})["total_results"]
+            done[key] = {"fungi_count": n, "read_on": datetime.date.today().isoformat()}
+        fields.append({"id": fid, "name": f["name"], "datatype": f["datatype"], **done[key]})
         descriptions[str(fid)] = f.get("description") or ""
-    day = done.started.isoformat()
-    public = {"read_on": day, "min_values": COUNT_MIN, "keywords": KEYWORDS, "fields": fields}
-    (DATA / f"inat_fields_{day}.json").write_text(json.dumps(public, indent=1, ensure_ascii=False), encoding="utf-8")
-    HELD.mkdir(exist_ok=True)
-    (HELD / f"inat_field_descriptions_{day}.json").write_text(
-        json.dumps(descriptions, indent=1, ensure_ascii=False), encoding="utf-8"
-    )
+    date = date or done.started.isoformat()
+    counts.NEW.mkdir(parents=True, exist_ok=True)
+    public = {"min_values": COUNT_MIN, "keywords": KEYWORDS, "fields": fields}
+    # The public file last: it is the one whose presence says the list is complete.
+    for name, content in (
+        (f"inat_field_descriptions_{date}.json", descriptions),
+        (counts.file_name(counts.FIELDS, date), public),
+    ):
+        (counts.NEW / name).write_text(json.dumps(content, indent=1, ensure_ascii=False), encoding="utf-8")
     done.finish()
-    print("wrote", len(fields), "fields for", day)
+    print("wrote", len(fields), "fields for", date)
 
 
 if __name__ == "__main__":

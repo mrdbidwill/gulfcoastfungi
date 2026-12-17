@@ -1,7 +1,7 @@
 #!/bin/bash
 # Deploy the code from this Mac to the VPS and restart the site. Claude runs this (docs/DEPLOY.md).
 # Usage: deploy/deploy.sh                      (code update)
-#        deploy/deploy.sh --data               (only the dated iNaturalist counts; tools/monthly_refresh.py)
+#        deploy/deploy.sh --data               (only the dated iNaturalist files; tools/monthly_refresh.py)
 #        deploy/deploy.sh --restore DUMP.dump  (first launch: load a pg_dump custom-format copy of the database)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,8 +11,9 @@ SSH="ssh -i $HOME/.ssh/gulfcoastfungi_deploy -o IdentitiesOnly=yes -o BatchMode=
 COMPOSE="docker compose -f docker-compose.prod.yml"
 if [ "${1:-}" = "--data" ]; then
   # The code on the server stays as last deployed, whatever is unfinished in this folder.
-  rsync -az -e "$SSH" data/inat_dna_counts_*.csv data/inat_county_counts_*.csv "$HOST:$APP/data/"
-  $SSH $HOST "cd $APP && chmod 644 data/*.csv && $COMPOSE up -d --build web"
+  rsync -az -e "$SSH" data/inat_dna_counts_*.csv data/inat_county_counts_*.csv data/inat_fields_*.json "$HOST:$APP/data/"
+  rsync -az -e "$SSH" data/held/inat_field_descriptions_*.json "$HOST:$APP/data/held/"
+  $SSH $HOST "cd $APP && chmod 644 data/*.csv data/*.json data/held/*.json && $COMPOSE up -d --build web"
   exit 0
 fi
 # Files kept off GitHub but served by the site (DATA_LICENSE.md). Stop rather than deploy a site missing them.

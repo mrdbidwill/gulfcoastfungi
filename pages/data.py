@@ -158,11 +158,11 @@ def groups():
 def field_list():
     """Observation fields for the iNaturalist Help page. Descriptions written by each field's creator on iNaturalist
     are kept out of the public repository (data/held/, DATA_LICENSE.md) and shown only where that file is present."""
-    path, _ = newest("inat_fields_*.json")
+    path, date = newest("inat_fields_*.json")
     with path.open(encoding="utf-8") as f:
         data = json.load(f)
-    held: Path = HELD_DIR / f"inat_field_descriptions_{data['read_on']}.json"
+    held: Path = HELD_DIR / f"inat_field_descriptions_{date}.json"
     descriptions = json.loads(held.read_text(encoding="utf-8")) if held.is_file() else {}
     for fld in data["fields"]:
         fld["description"] = descriptions.get(str(fld["id"]), "")
-    return data
+    return data | _read_dates(data["fields"], date)

@@ -9,7 +9,7 @@ from django.utils import timezone
 from accounts.models import Group
 from events.models import Event
 
-from . import data, hosted
+from . import data, hosted, inat_help
 from .urls import OLD_ADDRESSES
 from .views import _read_on
 
@@ -154,7 +154,7 @@ class PublicPages(TestCase):
         self.assertIn("<td>Baldwin County</td>", counties)
         self.assertIn("67 counties", counties)
         self.assertIn(
-            "Field list read from iNaturalist on November 8, 2026.",
+            f"Field list read from iNaturalist on {_read_on(data.field_list())}.",
             self.client.get("/data/inat-help/").content.decode(),
         )
 
@@ -174,6 +174,20 @@ class PublicPages(TestCase):
         self.assertEqual(_read_on(data._read_dates([{}], "2026-11-03")), "November 3, 2026")
         days = [{"read_on": "2026-12-31"}, {"read_on": "2027-01-01"}]
         self.assertEqual(_read_on(data._read_dates(days, "")), "December 31, 2026 to January 1, 2027")
+
+    def test_fields_about_eating_are_left_out(self):
+        """The field list is refreshed unattended; fields created by other people must keep to the site's rule."""
+
+        def left_out(fid, name, description=""):
+            return inat_help.left_out({"id": fid, "name": name, "description": description})
+
+        for name in ("Edibility", "Inedible or not", "Food quality", "Consumed by people", "Psychoactive"):
+            self.assertTrue(left_out(1, name), name)
+        self.assertTrue(left_out(1, "Notes", "Was it eaten?"))
+        self.assertFalse(left_out(1, "Substrate", "What it grows on"))
+        shown = {f["name"]: f["id"] for f in inat_help.context()["fields"]}
+        self.assertIn("DNA Barcode ITS", shown)
+        self.assertEqual([n for n, i in shown.items() if inat_help.EATING.search(n)], [])
 
     def test_names_in_a_sentence(self):
         self.assertEqual([data._and(n) for n in ("", "A", "AB", "ABC")], ["", "A", "A and B", "A, B, and C"])

@@ -32,19 +32,21 @@ retired Records section, and updated for this repository.
 ## Data refresh (the Data pages)
 The counts refresh by themselves once a month (DECISIONS.md 2026-12-17). launchd on the Mac starts
 `tools/monthly_refresh.py` every morning at 5:10, or at the next wake (`com.wrj.gulfcoastfungi-refresh`; log
-`~/Library/Logs/gulfcoastfungi_refresh.log`). From the 1st it collects the month's counts (1,336 requests, one every
-3 seconds, at most 1,000 a run, so two mornings), checks them, runs the page tests, commits and pushes the two new CSV
-files, deploys them alone (`deploy/deploy.sh --data`), and checks the live pages. On other days it does nothing. A
+`~/Library/Logs/gulfcoastfungi_refresh.log`). From the 1st it collects the month's counts and the
+iNaturalist Help field list (about 2,000 requests, one every 3 seconds, at most 1,000 a run, so two or three
+mornings), checks them, runs the page tests, commits and pushes the new files in `data/`, deploys them alone (`deploy/deploy.sh --data`), and checks the live pages. On other days it does nothing. A
 macOS notification says when new counts are up, or what stopped it; it tries again the next morning. It needs Docker
 running and the repository on `main` with nothing else waiting to be pushed.
 
 - Install, or reinstall after the folder moves: `/opt/homebrew/opt/python@3.13/bin/python3.13 -m tools.install_monthly_refresh`.
 - Run it now: `python3 -m tools.monthly_refresh`. One kind of count only: `python3 -m tools.inat_dna_counts` (about 14
   minutes) or `python3 -m tools.inat_county_counts` (about 55 minutes, two runs).
-- Counts that failed the checks wait in `data/held/new/`. If they are right after all, move them to `data/` and run it.
+- Counts that failed the checks wait in `data/held/new/`. If they are right after all, move the
+  `inat_dna_counts`, `inat_county_counts` or `inat_fields` file to `data/` (and `inat_field_descriptions` to
+  `data/held/`, never `data/`: it stays out of git) and run it. A field list that fails is held back alone: the counts
+  still go up, and the next month collects a new list.
 - Compare any two dates: `python3 -m tools.compare_counts counties 2026-11-03 2026-12-17`. Every dated file stays in
   `data/`; the pages use the newest, and the Baseline page compares it with the first.
 
-The field list for iNaturalist Help is refreshed by hand: `python3 -m tools.inat_field_list` (run again if it stops at
-1,000 requests), then `python3 -m tools.inat_help_check https://gulfcoastfungi.com/data/inat-help/` to re-test the
-examples. Then run the tests, commit the new JSON file, and deploy.
+The example searches on iNaturalist Help are re-tested by hand: `python3 -m tools.inat_help_check https://gulfcoastfungi.com/data/inat-help/`,
+then set `HELP_TESTED` in `pages/inat_help.py`.

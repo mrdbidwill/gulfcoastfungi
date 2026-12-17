@@ -223,3 +223,14 @@ Will: "set up a regular monthly refresh. Keep historical records so we can compa
 - It commits and deploys the count files alone (`deploy/deploy.sh --data`): never other work in the folder.
 - Page text tied to a count is now computed or carries its own date (the states ahead of British Columbia; the MycoMap
   BC project's 14,296 on November 3, 2026).
+
+## 2026-12-17 — The iNaturalist Help field list joins the monthly refresh
+Will: "Yes add help to monthly refresh." `tools/inat_field_list.py` runs after the counts in the same unattended job;
+`data/inat_fields_<date>.json` is kept each month like the counts, and the descriptions go to `data/held/` (not in
+git) and the server. Nobody reads new fields before they show, so a field whose name or description mentions eating is
+left out by `pages/inat_help.py`, and a list with many fields gone or an impossible count is held back (the month's counts still go up). The
+example searches on the page are still re-tested by hand; the page gives the date of that test.
+
+## 2026-12-17 — Tammy's full name and museum on the home page
+Will: she approved her full name, Tammy Havel Kinney, in "Tammy got here first". The card names her with the Baldwin
+County Heritage Museum in Elberta, Alabama, and ends with thanks to the museum for a foray location.

@@ -6,6 +6,7 @@ marked api_only are in iNaturalist's API documentation but not in that article. 
 the API on HELP_TESTED (tools/inat_help_check.py). Re-check both when the page changes.
 """
 
+import re
 import urllib.parse
 
 from .data import field_list
@@ -16,6 +17,15 @@ FIELD_MIN = 50
 # 1229 "Hábitat": the API counts it together with "Habitat" (its Fungi count exceeded its own total), so its link
 # would return "Habitat" observations.
 SKIP_FIELDS = {7460, 1229}
+# The list is refreshed unattended, and this site says nothing about eating fungi (CLAUDE.md): a field whose name or
+# description does is left out. Read and kept: 7461 "Parasitizing: (Interaction)", about parasites, and 11445
+# "Landscape Burn Severity: Tree Leaves", leaves consumed by fire.
+EATING = re.compile(
+    r"\b(\w*edib\w*|uneaten|foods?|culinary|palatab\w*|comestible\w*|consum\w*|eat|eats|eating|eaten|ingest\w*|cook\w*|recipes?|tast(e|es|ed|ing|y)|delicious|"
+    r"psychedelic\w*|psychoactive|magic mushrooms?|psilocybin|hallucinogen\w*)\b",
+    re.IGNORECASE,
+)
+READ_AND_KEPT = {7461, 11445}
 KIND = {
     "text": "text",
     "numeric": "number",
@@ -274,12 +284,15 @@ READY = [
 ]
 
 
+def left_out(f):
+    mentions = EATING.search(f"{f['name']} {f['description']}".replace("_", " "))
+    return f["id"] in SKIP_FIELDS or (bool(mentions) and f["id"] not in READ_AND_KEPT)
+
+
 def context():
     data = field_list()
-    fields = sorted(
-        (f for f in data["fields"] if f["fungi_count"] >= FIELD_MIN and f["id"] not in SKIP_FIELDS),
-        key=lambda f: -f["fungi_count"],
-    )
+    used = sorted((f for f in data["fields"] if f["fungi_count"] >= FIELD_MIN), key=lambda f: -f["fungi_count"])
+    fields = [f for f in used if not left_out(f)]
     rows = []
     for f in fields:
         full = f["description"].strip().replace("\n", " ")
@@ -314,6 +327,8 @@ def context():
         "keywords_first": ", ".join(keywords[:5]),
         "min_values": data.get("min_values", 0),
         "field_min": FIELD_MIN,
-        "read_on": data["read_on"],
+        "left_out": len(used) - len(fields),
+        "first_read": data["first_read"],
+        "date": data["date"],
         "tested": HELP_TESTED,
     }

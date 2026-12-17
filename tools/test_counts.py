@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,16 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(self.found(county("Baldwin County", 22_000_000, 46), bibb)), 1)  # place ignored
         self.assertEqual(len(self.found(county("Baldwin County", 5200, 5200), bibb)), 1)  # field ignored
 
+    def test_field_list_checks(self):
+        def field(fid, n):
+            return {"id": fid, "name": f"Field {fid}", "fungi_count": n}
+
+        old = [field(i, 1000) for i in range(20)]
+        self.assertEqual(counts.field_problems(old, [*old[1:], field(99, 800)]), [])  # one gone, one new
+        self.assertEqual(len(counts.field_problems(old, old[5:])), 1)  # a quarter gone
+        self.assertEqual(len(counts.field_problems(old, [field(0, 23_000_000), *old[1:]])), 1)  # the filter ignored
+        self.assertEqual(len(counts.field_problems(old, [*old, field(99, 23_000_000)])), 1)
+
     def test_the_kept_files_agree_with_each_other(self):
         for kind in (counts.STATES, counts.COUNTIES):
             kept = counts.files(kind)
@@ -59,6 +70,7 @@ class Monthly(unittest.TestCase):
             (counts, "DATA", self.data),
             (counts, "NEW", held / "new"),
             (monthly_refresh, "DATA", self.data),
+            (monthly_refresh, "HELD", held),
             (monthly_refresh, "PUBLISHED", held / "published.txt"),
             (monthly_refresh, "BATCH", held / "started.txt"),
         ):
@@ -72,22 +84,33 @@ class Monthly(unittest.TestCase):
             self.addCleanup(p.stop)
         self.its = 5
         self.collected = []
-        jobs = {kind: lambda date, kind=kind: self.collect(kind, date) for kind in (counts.STATES, counts.COUNTIES)}
+        kinds = (counts.STATES, counts.COUNTIES, counts.FIELDS)
+        jobs = {kind: lambda date, kind=kind: self.collect(kind, date) for kind in kinds}
         p = mock.patch.object(monthly_refresh, "COLLECT", jobs)
         p.start()
         self.addCleanup(p.stop)
         for kind in jobs:
-            counts.write(kind, "2020-01-01", self.rows(kind, 5)).rename(self.data / f"{kind}_2020-01-01.csv")
+            self.write(kind, "2020-01-01", self.rows(kind, 5))
+            (counts.NEW / counts.file_name(kind, "2020-01-01")).rename(self.data / counts.file_name(kind, "2020-01-01"))
+
+    def write(self, kind, date, rows):
+        if kind != counts.FIELDS:
+            counts.write(kind, date, rows)
+            return
+        (counts.NEW / counts.file_name(kind, date)).write_text(json.dumps({"fields": rows}))
+        (counts.NEW / f"inat_field_descriptions_{date}.json").write_text("{}")
 
     def rows(self, kind, its):
         if kind == counts.COUNTIES:
             return [county("Baldwin County", 5000, its)]
+        if kind == counts.FIELDS:
+            return [{"id": 1, "name": "DNA Barcode ITS", "fungi_count": 5}]
         values = {"fungi_verifiable": 5000, "fungi_research_grade": 900, "dna_its": its, "dna_lsu": 0}
         return [{"place": "Alabama", "country": "US", "gulf": "True", "place_id": "19", **values}]
 
     def collect(self, kind, date):
         self.collected.append(kind)
-        counts.write(kind, date, [{**r, "read_on": date} for r in self.rows(kind, self.its)])
+        self.write(kind, date, [{**r, "read_on": date} for r in self.rows(kind, self.its)])
 
     def start(self):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -96,19 +119,38 @@ class Monthly(unittest.TestCase):
     def test_publishes_once_a_month_and_keeps_the_old_files(self):
         self.start()
         self.start()
-        self.assertEqual(self.collected, [counts.STATES, counts.COUNTIES])
-        self.assertEqual([len(counts.files(k)) for k in (counts.STATES, counts.COUNTIES)], [2, 2])
+        self.assertEqual(self.collected, [counts.STATES, counts.COUNTIES, counts.FIELDS])
+        self.assertEqual([len(counts.files(k)) for k in monthly_refresh.COLLECT], [2, 2, 2])
+        today = monthly_refresh.datetime.date.today()
+        self.assertTrue((monthly_refresh.HELD / f"inat_field_descriptions_{today}.json").exists())
         self.assertEqual(self.calls["run"].mock_calls[-1], mock.call("deploy/deploy.sh", "--data"))
-        self.assertEqual(self.calls["wait_for"].call_count, 3)  # the network, then the two live pages
+        self.assertEqual(self.calls["wait_for"].call_count, 4)  # the network, then the three live pages
 
     def test_wrong_counts_are_not_published_or_fetched_again(self):
         self.its = 4900
         self.start()
         self.start()
-        self.assertEqual(self.collected, [counts.STATES, counts.COUNTIES])
+        self.assertEqual(self.collected, [counts.STATES, counts.COUNTIES, counts.FIELDS])
         self.assertEqual(len(counts.files(counts.STATES)), 1)
         self.calls["commit"].assert_not_called()
         self.assertIn("look wrong", self.calls["notify"].call_args[0][0])
+
+    def test_a_wrong_field_list_is_held_back_alone(self):
+        with mock.patch.object(counts, "field_problems", return_value=["ITS: 5 -> 0"]):
+            self.start()
+        self.assertEqual([len(counts.files(k)) for k in monthly_refresh.COLLECT], [2, 2, 1])
+        self.assertTrue(monthly_refresh.PUBLISHED.exists())
+        self.assertIn("held back: ITS: 5 -> 0", self.calls["notify"].call_args[0][0])
+
+    def test_a_list_without_its_descriptions_stops(self):
+        with mock.patch.object(Path, "write_text", autospec=True, side_effect=self.no_descriptions(Path.write_text)):
+            self.start()
+        self.assertIn("inat_field_descriptions", self.calls["notify"].call_args[0][0])
+        self.assertEqual(len(counts.files(counts.STATES)), 1)
+
+    @staticmethod
+    def no_descriptions(write_text):
+        return lambda path, *a, **k: None if "descriptions" in path.name else write_text(path, *a, **k)
 
     def test_the_request_cap_waits_for_tomorrow_quietly(self):
         with mock.patch.dict(monthly_refresh.COLLECT, {counts.COUNTIES: mock.Mock(side_effect=RequestCap("cap"))}):
@@ -135,7 +177,7 @@ class Monthly(unittest.TestCase):
         self.assertFalse(monthly_refresh.PUBLISHED.exists())
         self.start()
         self.assertTrue(monthly_refresh.PUBLISHED.exists())
-        self.assertEqual(len(self.collected), 2)
+        self.assertEqual(len(self.collected), 3)
 
     def test_a_count_is_never_overwritten(self):
         with contextlib.redirect_stdout(io.StringIO()):

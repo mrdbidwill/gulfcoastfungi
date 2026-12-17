@@ -168,7 +168,7 @@ def counties(request):
 @require_safe
 def inat_help_page(request):
     ctx = {**inat_help.context()}
-    ctx["read_on"] = _us_date(ctx["read_on"])
+    ctx["read_on"] = _read_on(ctx)
     return _render(request, "inat_help", help=ctx, read_on=ctx["read_on"], footer_label="Field list")
 
 
