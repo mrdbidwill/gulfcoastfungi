@@ -1,10 +1,15 @@
 {% extends "base.html" %}{% block title %}Manage tools{% endblock %}
 {% block content %}
 <div class="titlerow"><h1 class="my8">Tools</h1>{% if user.is_admin %}<a class="b ml-auto" href="{% url 'manage_events' %}">Events</a><a class="b" href="{% url 'people' %}">People</a>{% endif %}</div>
+{% if reports %}<h2>Problems reported</h2>
+{% for p in reports %}<div class="case work"><div class="what"><b>{{ p.reporter|default:"Someone" }}</b>, {{ p.created_at|date:"F j, Y, g:i a" }}{% if p.page %}, on <a href="{{ p.page }}">{{ p.page }}</a>{% endif %}<div class="tool-text">{{ p.text|linebreaks }}</div></div>
+<div class="actions"><form method="post" action="{% url 'problem_done' p.pk %}">{% csrf_token %}<button type="submit">Done<span class="visually-hidden">: report from {{ p.reporter }}</span></button></form></div></div>{% endfor %}
+<h2>All tools</h2>{% endif %}
 <div class="scroll"><table><thead><tr><th>Tool</th>{% if user.is_admin %}<th>Edited by</th>{% endif %}<th>On the site</th><th>Being worked on</th></tr></thead><tbody>
 {% for r in rows %}<tr><td><a href="{% url 'tool_work' r.tool.pk %}"><b>{{ r.tool.name }}</b></a><br><span class="mute fs14">by {{ r.tool.creator_name }}</span></td>{% if user.is_admin %}<td>{{ r.tool.owner }}</td>{% endif %}
 <td>{% if r.tool.hidden %}<span class="badge">Hidden</span>{% elif r.current %}<span class="badge ok">Version {{ r.current.number }}</span>{% else %}<span class="mute">Not yet</span>{% endif %}</td>
 <td>{% if r.open %}<span class="badge{% if r.open.state == 'submitted' %} warn{% endif %}">Version {{ r.open.number }}: {{ r.open.get_state_display }}</span>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="4" class="none">No tools yet.</td></tr>{% endfor %}</tbody></table></div>
 <div class="btns"><a class="b primary" href="{% url 'tool_add' %}">+ Add a tool</a></div>
+{% include "manage/_tool_help.html" %}
 {% endblock %}

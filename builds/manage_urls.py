@@ -5,6 +5,8 @@ from . import manage_views as v
 urlpatterns = [
     path("", v.tools, name="manage_tools"),
     path("add/", v.tool_add, name="tool_add"),
+    path("problem/", v.problem_report, name="problem_report"),
+    path("problem/<int:pk>/done/", v.problem_done, name="problem_done"),
     path("<int:pk>/", v.tool_work, name="tool_work"),
     path("<int:pk>/details/", v.tool_edit, name="tool_edit"),
     path("<int:pk>/new-link/", v.preview_renew, name="preview_renew"),

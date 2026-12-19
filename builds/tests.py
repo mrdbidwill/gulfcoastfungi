@@ -1,5 +1,7 @@
 import io
+from unittest import mock
 
+from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from PIL import Image as Pillow
@@ -8,7 +10,7 @@ from PIL.PngImagePlugin import PngInfo
 from accounts.models import User
 from audit.models import AuditEntry
 
-from .models import Image, Part, Photo, Question, Section, Step, Tool, Version, Video
+from .models import Image, Part, Photo, ProblemReport, Question, Section, Step, Tool, Version, Video
 
 State = Version.State
 
@@ -104,6 +106,13 @@ class Public(Base):
         self.tool.refresh_from_db()
         for token, status in ((old, 404), (newer, 404), (self.tool.preview_token, 200)):
             self.assertEqual(self.client.get(f"/tools/preview/{token}/").status_code, status)
+
+    def test_edit_button_only_for_those_who_may_edit(self):
+        url = f"/tools/preview/{self.tool.preview_token}/"
+        self.assertNotContains(self.client.get(url), "Edit this page")
+        for user, count in ((self.maker, 1), (self.admin, 1), (self.other, 0), (self.basic, 0)):
+            self.client.force_login(user)
+            self.assertContains(self.client.get(url), "Edit this page", count=count)
 
     def test_faq(self):
         Question.objects.create(version=self.v, question="Why light it?", answer="To see the sample.")
@@ -368,3 +377,59 @@ class History(Base):
         self.assertEqual(self.tool.versions.count(), 1)
         self.act("new", self.maker)
         self.assertEqual(self.titles(self.tool.open_version), ["Cut", "Drill", "Solder"])
+
+
+class Problems(Base):
+    url = "/manage/tools/problem/?page=/manage/tools/1/"
+
+    def test_a_creators_report_is_saved_and_emailed_and_an_admin_closes_it(self):
+        self.client.force_login(self.maker)
+        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "Report a problem")
+        self.client.post(self.url, {"text": "Save does nothing"})
+        report = ProblemReport.objects.get()
+        self.assertEqual((report.reporter, report.page), (self.maker, "/manage/tools/1/"))
+        (sent,) = mail.outbox
+        self.assertEqual((sent.to, sent.reply_to), (["contact@gulfcoastfungi.com"], ["maker@example.org"]))
+        self.assertIn("Save does nothing", sent.body)
+        self.assertNotContains(self.client.get("/manage/tools/"), "Save does nothing")
+        self.assertEqual(self.client.post(f"/manage/tools/problem/{report.pk}/done/").status_code, 403)
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get("/manage/tools/"), "Save does nothing")
+        self.client.post(f"/manage/tools/problem/{report.pk}/done/")
+        self.assertNotContains(self.client.get("/manage/tools/"), "Save does nothing")
+
+    def test_a_report_survives_a_mail_failure(self):
+        self.client.force_login(self.maker)
+        with mock.patch("builds.manage_views.EmailMessage.send", side_effect=OSError):
+            self.assertEqual(self.client.post(self.url, {"text": "Broken"}).status_code, 302)
+        self.assertEqual(ProblemReport.objects.count(), 1)
+
+    def test_only_creators_and_admins_report(self):
+        self.client.force_login(self.basic)
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+
+    def test_a_page_address_is_only_ever_a_path_on_this_site(self):
+        self.client.force_login(self.maker)
+        for page in ("javascript:alert(1)", "//example.org/", "https://example.org/"):
+            self.client.post("/manage/tools/problem/", QUERY_STRING=f"page={page}", data={"text": "x"})
+        self.assertEqual(set(ProblemReport.objects.values_list("page", flat=True)), {""})
+
+
+class FirstSignIn(Base):
+    def test_an_invited_creator_signs_in_and_edits(self):
+        """The whole path of a new creator: added in People, temporary password, own password, their tool, an edit."""
+        self.client.force_login(self.admin)
+        data = {"email": "new@example.org", "display_name": "New", "role": "basic", "is_active": "on"}
+        r = self.client.post("/manage/people/add/", data | {"tool_creator": "on"}, follow=True)
+        temp = str(list(r.context["messages"])[0]).rsplit(" ", 1)[1]
+        self.tool.owner = User.objects.get(email="new@example.org")
+        self.tool.save()
+        self.client.logout()
+        r = self.client.post("/accounts/login/", {"login": "new@example.org", "password": temp}, follow=True)
+        self.assertEqual(r.redirect_chain[-1][0], "/accounts/password/change/")
+        own = "a-much-longer-one-456"
+        self.client.post("/accounts/password/change/", {"oldpassword": temp, "password1": own, "password2": own})
+        self.assertContains(self.client.get("/manage/", follow=True), "Lamp")
+        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "+ Add a part")
+        self.client.post(f"/manage/tools/version/{self.v.pk}/add/part/", {"name": "LED"})
+        self.assertEqual(self.v.parts.get().name, "LED")

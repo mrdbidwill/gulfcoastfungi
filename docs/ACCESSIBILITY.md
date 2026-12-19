@@ -25,7 +25,8 @@ Screenshots and PDF prints of pages (the flyer) use the same test browser, never
 
 Run 2026-12-19 (Tools: the list, a tool and one of its versions, the private preview, the creators' work page, its forms
 and delete page, Manage tools, add person, home): 0 violations in light and dark, after the dark-mode red of Delete
-buttons was lightened (6.74:1). The work page again after it showed each part's source and the license: 0 violations.
+buttons was lightened (6.74:1). The work page again after it showed each part's source and the license: 0 violations. Also the FAQ and the problem
+report form and list: 0 violations.
 
 Run 2026-12-17 (home: Tammy's card reads its figures from the monthly refresh): home, 0 violations in light and
 dark.

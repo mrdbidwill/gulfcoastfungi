@@ -11,5 +11,6 @@
 {% endfor %}
 <div class="btns"><button class="primary" type="submit">Save</button><a class="b" href="{% if tool %}{% url 'tool_work' tool.pk %}{% else %}{% url 'manage_tools' %}{% endif %}">Cancel</a></div>
 </form>
+{% if not reporting %}{% include "manage/_tool_help.html" %}{% endif %}
 {% endblock %}
 {% block scripts %}{% if form.is_multipart %}<script src="{% static 'js/shrink-photos.js' %}"></script>{% endif %}{% endblock %}

@@ -15,6 +15,7 @@ def _page(request, tool, version, **extra):
         "description": version.tagline or f"{tool.name}, a tool by {tool.creator_name}.",
         "nav": "tools",
         "tool": tool,
+        "may_edit": tool.editable_by(request.user),
         "version": version,
         "history": tool.published,
         # Columns of the parts table no part uses are left out

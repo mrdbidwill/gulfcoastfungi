@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Tool, Version
+from .models import ProblemReport, Tool, Version
 
 
 @admin.register(Tool)
@@ -21,3 +21,10 @@ class VersionAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return False
+
+
+@admin.register(ProblemReport)
+class ProblemReportAdmin(admin.ModelAdmin):
+    list_display = ["created_at", "reporter", "page", "done"]
+    list_filter = ["done"]
+    readonly_fields = ["reporter", "text", "page", "browser"]

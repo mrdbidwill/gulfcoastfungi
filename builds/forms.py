@@ -5,7 +5,7 @@ from accounts.models import User
 from pages.inat_help import EATING
 
 from . import images
-from .models import Part, Photo, Question, Section, Step, Tool, Version, Video
+from .models import Part, Photo, ProblemReport, Question, Section, Step, Tool, Version, Video
 
 
 class ToolForm(forms.ModelForm):
@@ -145,6 +145,13 @@ class PhotoForm(forms.ModelForm):
         for parent in Photo.PARENTS:
             setattr(self.instance, f"{parent}_id", int(pk) if parent == kind else None)
         return super().save(commit)
+
+
+class ProblemForm(forms.ModelForm):
+    class Meta:
+        model = ProblemReport
+        fields = ["text"]
+        widgets = {"text": forms.Textarea(attrs={"rows": 6})}
 
 
 FORMS = {

@@ -3,4 +3,5 @@
 <h1 class="mt8">Delete {{ what }}?</h1>
 <p>{% if only %}No version of it has been published, so deleting this version deletes the whole tool.{% else %}{{ tool.name }}.{% endif %}{% if has_photos %} The photos shown with it are deleted too.{% endif %} This cannot be undone.{% if not only %} Published versions are not affected.{% endif %}</p>
 <form method="post">{% csrf_token %}<div class="btns"><button class="danger" type="submit">Delete</button><a class="b" href="{% url 'tool_work' tool.pk %}">Keep it</a></div></form>
+{% include "manage/_tool_help.html" %}
 {% endblock %}

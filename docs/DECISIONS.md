@@ -273,3 +273,5 @@ can list tools, with images, parts with source and comments, steps that move up 
   license and private link (split by `hosted/import/split_lumen.py`, not in git).
 - Will, the same day: questions and answers are a general FAQ on each tool, reworded without names, so entries have no
   name fields.
+- Creators tell Will when something does not work through "Report a problem" on every Tools page. A report is saved,
+  shown to Admins in Manage, Tools until marked done, and emailed to the site's contact address.

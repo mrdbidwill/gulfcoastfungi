@@ -53,6 +53,9 @@ class Tool(models.Model):
     def get_absolute_url(self):
         return reverse("tool", args=[self.slug])
 
+    def editable_by(self, user):
+        return user.is_authenticated and (user.is_admin or (user.tool_creator and self.owner_id == user.pk))
+
     def renew_preview(self):
         """A new private link; the old one stops working."""
         self.preview_token = _token()
@@ -330,6 +333,26 @@ class Photo(Item):
 
     def __str__(self):
         return self.caption or self.alt
+
+
+class ProblemReport(models.Model):
+    """A creator telling the admin that something in Manage, Tools does not work. Kept here as well as emailed, so it is
+    not lost if the mail fails."""
+
+    reporter = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    text = models.TextField(
+        "What went wrong?", max_length=3000, help_text="What you were trying to do, and what happened instead"
+    )
+    page = models.CharField(max_length=200, blank=True)
+    browser = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    done = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.reporter}, {self.created_at:%Y-%m-%d}: {self.text[:60]}"
 
 
 KINDS = {

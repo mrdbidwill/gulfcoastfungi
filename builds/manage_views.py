@@ -1,9 +1,13 @@
 """Signed-in screens for Tools: creators edit their own tools, Admins every tool. Only a draft can be edited. A new
 version from a creator who is not trusted waits for an Admin; so does one with words the site's rules may forbid."""
 
+import logging
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.mail import EmailMessage
 from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,14 +17,15 @@ from django.views.decorators.http import require_POST
 
 from audit.models import log
 
-from .forms import FORMS, ToolForm, VersionForm
-from .models import KINDS, Photo, Tool, Version, delete_unused_images
+from .forms import FORMS, ProblemForm, ToolForm, VersionForm
+from .models import KINDS, Photo, ProblemReport, Tool, Version, delete_unused_images
 
 State = Version.State
+logger = logging.getLogger(__name__)
 
 
 def _allowed(user, tool):
-    if not (user.is_admin or (user.tool_creator and tool.owner_id == user.pk)):
+    if not tool.editable_by(user):
         raise PermissionDenied
 
 
@@ -69,7 +74,53 @@ def tools(request):
     mine = Tool.objects.select_related("owner")
     mine = mine if u.is_admin else mine.filter(owner=u)
     rows = [{"tool": t, "current": t.current, "open": t.open_version} for t in mine]
-    return render(request, "manage/tools.html", {"rows": rows, "nav": "manage"})
+    reports = ProblemReport.objects.filter(done=False).select_related("reporter") if u.is_admin else []
+    return render(request, "manage/tools.html", {"rows": rows, "reports": reports, "nav": "manage"})
+
+
+@login_required
+def problem_report(request):
+    """Saved first, then emailed to the site's address, so a report survives a mail failure."""
+    if not request.user.can_make_tools:
+        raise PermissionDenied
+    page = request.GET.get("page", "")[:200]
+    if not page.startswith("/manage/"):  # an admin gets it as a link, so only this section's own pages
+        page = ""
+    browser = request.META.get("HTTP_USER_AGENT", "")[:300]
+    report = ProblemReport(reporter=request.user, page=page, browser=browser)
+    form = ProblemForm(request.POST or None, instance=report)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        where = request.build_absolute_uri(reverse("manage_tools"))
+        body = (
+            f"From: {request.user} ({request.user.email})\nPage: {page}\nBrowser: {browser}\n\n{report.text}\n\n{where}"
+        )
+        mail = EmailMessage(
+            "[Gulf Coast Fungi] A tool creator reports a problem",
+            body,
+            to=[settings.CONTACT_EMAIL],
+            reply_to=[request.user.email],
+        )
+        try:
+            mail.send()
+        except OSError:  # includes every smtplib error; the report is saved and shows in Manage, Tools
+            logger.warning("problem report %s was saved but not emailed", report.pk)
+        messages.success(request, "Thank you. Your report was sent, and you will get an answer by email.")
+        return redirect("manage_tools")
+    context = {"form": form, "heading": "Report a problem", "reporting": True, "nav": "manage"}
+    return render(request, "manage/tool_form.html", context)
+
+
+@login_required
+@require_POST
+def problem_done(request, pk):
+    if not request.user.is_admin:
+        raise PermissionDenied
+    report = get_object_or_404(ProblemReport, pk=pk)
+    report.done = True
+    report.save(update_fields=["done"])
+    log(request, "tool.problem_done", report)
+    return redirect("manage_tools")
 
 
 @login_required

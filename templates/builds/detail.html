@@ -3,7 +3,7 @@
 {% if preview %}<div class="alert warn"><strong>Private preview.</strong> Anyone with this link can see this page; it is not in the menu or in search engines.{% if version.state != "published" %} Version {{ version.number }} is not published.{% endif %}</div>{% endif %}
 {% if older %}<div class="alert info">This is version {{ version.number }}, kept for the record. <a href="{{ tool.get_absolute_url }}">See the newest version</a>.</div>{% endif %}
 <p class="eyebrow">Tools</p>
-<h1 class="mt0">{{ tool.name }}</h1>
+<div class="titlerow"><h1 class="mt0">{{ tool.name }}</h1>{% if may_edit %}<a class="b ml-auto" href="{% url 'tool_work' tool.pk %}">Edit this page</a>{% endif %}</div>
 {% if version.tagline %}<p class="lead-sm">{{ version.tagline }}</p>{% endif %}
 <div class="facts"><div><span class="k">Made by</span> {{ tool.creator_name }}</div>
 <div><span class="k">Version</span> {{ version.number }}{% if version.published_at %}, {{ version.published_at|date:"F j, Y" }}{% endif %}</div>
