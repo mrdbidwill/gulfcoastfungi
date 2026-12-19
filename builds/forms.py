@@ -98,8 +98,8 @@ class SectionForm(forms.ModelForm):
 class QuestionForm(forms.ModelForm):
     class Meta:
         model = Question
-        fields = ["asked_by", "question", "answered_by", "answer"]
-        widgets = {"question": forms.Textarea(attrs={"rows": 3}), "answer": forms.Textarea(attrs={"rows": 6})}
+        fields = ["question", "answer"]
+        widgets = {"answer": forms.Textarea(attrs={"rows": 6})}
 
 
 class PhotoForm(forms.ModelForm):

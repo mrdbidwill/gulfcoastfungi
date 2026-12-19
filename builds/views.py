@@ -10,11 +10,6 @@ from .models import Image, Tool
 def _page(request, tool, version, **extra):
     contents = version.contents()
     parts = contents["parts"]
-    threads = []  # a question with its answers; an entry without a question is one more answer to the one above
-    for q in contents["questions"]:
-        if q.question or not threads:
-            threads.append([])
-        threads[-1].append(q)
     context = {
         "title": tool.name,
         "description": version.tagline or f"{tool.name}, a tool by {tool.creator_name}.",
@@ -28,7 +23,6 @@ def _page(request, tool, version, **extra):
             "source": any(p.source or p.source_url for p in parts),
             "comment": any(p.comment for p in parts),
         },
-        "threads": threads,
         **contents,
         **extra,
     }

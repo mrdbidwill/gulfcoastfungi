@@ -105,11 +105,11 @@ class Public(Base):
         for token, status in ((old, 404), (newer, 404), (self.tool.preview_token, 200)):
             self.assertEqual(self.client.get(f"/tools/preview/{token}/").status_code, status)
 
-    def test_a_second_answer_shows_under_its_question(self):
-        for question, answer in (("Why?", "So."), ("", "Also so."), ("How?", "Thus.")):
-            Question.objects.create(version=self.v, question=question, answer=answer).place(99)
+    def test_faq(self):
+        Question.objects.create(version=self.v, question="Why light it?", answer="To see the sample.")
         r = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
-        self.assertEqual([[q.answer for q in t] for t in r.context["threads"]], [["So.", "Also so."], ["Thus."]])
+        self.assertContains(r, "Frequently asked questions")
+        self.assertContains(r, "Why light it?</h3>")
 
     def test_creators_text_is_shown_as_text(self):
         Section.objects.create(version=self.v, heading="H", text="<script>x</script> see https://example.org/a")
@@ -259,7 +259,7 @@ class Editing(Base):
         self.post(f"version/{self.v.pk}/add/part/", {"name": "LED", "source": "Shop", "source_url": "https://x.org/"})
         self.post(f"version/{self.v.pk}/add/video/", {"title": "Cutting", "url": "https://x.org/v"})
         self.post(f"version/{self.v.pk}/add/section/", {"heading": "Why", "text": "So", "placement": "after"})
-        self.post(f"version/{self.v.pk}/add/question/", {"asked_by": "A", "question": "Q?", "answer": "Yes"})
+        self.post(f"version/{self.v.pk}/add/question/", {"question": "Q?", "answer": "Yes"})
         for kind in (Part, Video, Section, Question):
             self.assertEqual(kind.objects.filter(version=self.v).count(), 1, kind)
         self.assertEqual(self.post(f"version/{self.v.pk}/add/nothing/").status_code, 404)

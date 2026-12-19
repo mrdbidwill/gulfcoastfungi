@@ -271,3 +271,5 @@ can list tools, with images, parts with source and comments, steps that move up 
   `hosted/import/lumen_v1_0.py` (not in git, as his page is not). It is published only after he agrees.
 - Will, the same day: his page is two entries, the light and "Taking Fungal Extractions", each with its own parts list,
   license and private link (split by `hosted/import/split_lumen.py`, not in git).
+- Will, the same day: questions and answers are a general FAQ on each tool, reworded without names, so entries have no
+  name fields.

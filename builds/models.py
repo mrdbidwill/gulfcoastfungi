@@ -10,7 +10,6 @@ from django.core.validators import RegexValidator
 from django.db import models, transaction
 from django.db.models import Prefetch
 from django.urls import reverse
-from django.utils.text import Truncator
 
 from pages.inat_help import EATING
 
@@ -281,20 +280,18 @@ class Section(Item):
 
 
 class Question(Item):
-    TEXT_FIELDS = ("asked_by", "question", "answered_by", "answer")
+    """An entry in the tool's FAQ: a general question and its answer, without names."""
+
+    TEXT_FIELDS = ("question", "answer")
     version = models.ForeignKey(Version, on_delete=models.CASCADE, related_name="questions")
-    asked_by = models.CharField(max_length=80, blank=True)
-    question = models.TextField(
-        blank=True, max_length=2000, help_text="Leave blank to add another answer to the question above"
-    )
-    answered_by = models.CharField(max_length=80, blank=True)
+    question = models.CharField(max_length=300)
     answer = models.TextField(max_length=5000)
 
     class Meta(Item.Meta):
         pass
 
     def __str__(self):
-        return Truncator(self.question).chars(80) or f"Another answer, {self.answered_by or 'unnamed'}"
+        return self.question
 
 
 class Image(models.Model):

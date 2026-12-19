@@ -7,7 +7,7 @@
 {% if version.tagline %}<p class="lead-sm">{{ version.tagline }}</p>{% endif %}
 <div class="facts"><div><span class="k">Made by</span> {{ tool.creator_name }}</div>
 <div><span class="k">Version</span> {{ version.number }}{% if version.published_at %}, {{ version.published_at|date:"F j, Y" }}{% endif %}</div>
-<div><span class="k">License</span> {% if version.license_link %}This tool's text and photos: <a href="{{ version.license_link.1 }}" rel="license noopener">{{ version.license_link.0 }}</a>{% if version.license != "cc0" %}, credit {{ tool.creator_name }}{% endif %}{% elif version.license %}This tool's text and photos: all rights reserved by {{ tool.creator_name }}, shown here with permission{% else %}Not chosen yet{% endif %}{% if version.license and questions %}. Other people's words under Questions and answers remain their own{% endif %}</div>
+<div><span class="k">License</span> {% if version.license_link %}This tool's text and photos: <a href="{{ version.license_link.1 }}" rel="license noopener">{{ version.license_link.0 }}</a>{% if version.license != "cc0" %}, credit {{ tool.creator_name }}{% endif %}{% elif version.license %}This tool's text and photos: all rights reserved by {{ tool.creator_name }}, shown here with permission{% else %}Not chosen yet{% endif %}</div>
 {% if tool.original_url %}<div><span class="k">Original</span> <a href="{{ tool.original_url }}">The original page</a>, kept as it was</div>{% endif %}</div>
 {% if version.intro %}<div class="tool-text">{{ version.intro|urlize|linebreaks }}</div>{% endif %}
 {% include "builds/_photos.html" with photos=top_photos %}
@@ -23,9 +23,8 @@
 <ol class="steps">{% for s in steps %}<li><span class="step-t">{{ s.title }}</span>{% if s.text %}<div class="tool-text">{{ s.text|urlize|linebreaks }}</div>{% endif %}
 {% include "builds/_photos.html" with photos=s.photos.all %}</li>{% endfor %}</ol>{% endif %}
 {% for s in after %}{% include "builds/_section.html" %}{% endfor %}
-{% if threads %}<h2>Questions and answers</h2>
-{% for thread in threads %}<div class="case">{% for q in thread %}{% if q.question %}<div class="tool-text"><strong>{{ q.asked_by|default:"Question" }}:</strong> {{ q.question|urlize|linebreaksbr }}</div>{% endif %}
-<div class="tool-text mt8">{% if q.answered_by %}<strong>{{ q.answered_by }}:</strong> {% endif %}{{ q.answer|urlize|linebreaksbr }}</div>{% endfor %}</div>{% endfor %}{% endif %}
+{% if questions %}<h2 id="faq">Frequently asked questions</h2>
+{% for q in questions %}<div class="case"><h3 class="mt0">{{ q.question }}</h3><div class="tool-text">{{ q.answer|urlize|linebreaks }}</div></div>{% endfor %}{% endif %}
 {% if history %}<h2>Versions</h2>
 <ul class="log">{% for h in history %}<li><span class="d">{{ h.published_at|date:"M j, Y" }}</span>{% if h == version %}<strong>Version {{ h.number }}</strong> (this page){% else %}<a href="{% url 'tool_version' tool.slug h.number %}">Version {{ h.number }}</a>{% endif %}{% if h.what_changed %}: {{ h.what_changed }}{% endif %}</li>{% endfor %}</ul>{% endif %}
 {% endblock %}

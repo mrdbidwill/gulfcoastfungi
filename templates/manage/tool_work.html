@@ -38,7 +38,7 @@
 <h2 id="videos">Videos</h2>
 {% for i in videos %}{% include "manage/_tool_item.html" with item=i kind="video" detail=i.note first=forloop.first last=forloop.last takes_photos=True %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
 {% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'video' %}">+ Add a video</a></div>{% endif %}
-<h2 id="questions">Questions and answers</h2>
+<h2 id="questions">Frequently asked questions (FAQ)</h2>
 {% for i in questions %}{% include "manage/_tool_item.html" with item=i kind="question" detail=i.answer first=forloop.first last=forloop.last %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
 {% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'question' %}">+ Add a question</a></div>{% endif %}
 
