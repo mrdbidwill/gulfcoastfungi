@@ -266,6 +266,15 @@ class Editing(Base):
         self.post(f"version/{self.v.pk}/add/video/", {"title": "Bad", "url": "javascript:alert(1)"})
         self.assertEqual(Video.objects.count(), 1)
 
+    def test_the_work_page_shows_each_parts_source_and_the_license(self):
+        Part.objects.create(version=self.v, name="LED", quantity="8", source="Shop", source_url="https://x.org/led")
+        Part.objects.create(version=self.v, name="Solder")
+        self.client.force_login(self.maker)
+        r = self.client.get(f"/manage/tools/{self.tool.pk}/")
+        self.assertContains(r, 'Source: <a href="https://x.org/led" rel="noopener nofollow">Shop</a>')
+        self.assertContains(r, "Source: not given")
+        self.assertContains(r, "CC BY 4.0: anyone may reuse it")
+
     def add_photo(self, file, goes_with="", **data):
         return self.post(
             f"version/{self.v.pk}/add/photo/", {"file": file, "goes_with": goes_with, "alt": "A tray"} | data

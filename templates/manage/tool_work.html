@@ -10,15 +10,16 @@
 {% if version.review_note %}<div class="alert warn"><strong>Note from the reviewer:</strong> {{ version.review_note }}</div>{% endif %}
 {% if problems %}<div class="alert info"><strong>Before it can be published:</strong> {{ problems|join:" " }}</div>{% endif %}
 {% if flagged %}<div class="alert warn">This site says nothing about eating fungi. An admin will check these words: {{ flagged|join:", " }}.</div>{% endif %}
-<div class="btns">{% if editable %}<a class="b" href="{% url 'version_edit' version.pk %}">Introduction and license</a>{% endif %}
-{% if editable and publishes %}<form method="post" action="{% url 'version_action' version.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="stamp" value="{{ stamp }}"><button class="primary" type="submit"{% if problems %} disabled{% endif %}>Publish version {{ version.number }}</button></form>
+<div class="btns">{% if editable and publishes %}<form method="post" action="{% url 'version_action' version.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="stamp" value="{{ stamp }}"><button class="primary" type="submit"{% if problems %} disabled{% endif %}>Publish version {{ version.number }}</button></form>
 {% elif version.state == "draft" %}<form method="post" action="{% url 'version_action' version.pk 'submit' %}">{% csrf_token %}<button class="primary" type="submit"{% if problems %} disabled{% endif %}>Send for review</button></form>{% endif %}
 {% if version.state == "submitted" and not user.is_admin %}<form method="post" action="{% url 'version_action' version.pk 'withdraw' %}">{% csrf_token %}<button type="submit">Take back to edit</button></form>{% endif %}
 {% if editable %}<a class="b danger-link" href="{% url 'version_discard' version.pk %}">Delete this version…</a>{% endif %}</div>
 {% if version.state == "submitted" and user.is_admin %}<form class="w640" method="post" action="{% url 'version_action' version.pk 'return' %}">{% csrf_token %}<div class="field"><label for="note">Or send it back with a note</label><textarea id="note" name="note" rows="2" maxlength="1000"></textarea></div><button type="submit">Send back</button></form>{% endif %}
 </div>
-<h2>Introduction</h2>
+<h2>Introduction and license</h2>
 {% if version.tagline %}<p><b>{{ version.tagline }}</b></p>{% endif %}{% if version.intro %}<div class="tool-text">{{ version.intro|linebreaks }}</div>{% endif %}
+<p><b>License:</b> {{ version.get_license_display|default:"not chosen yet" }}</p>
+{% if editable %}<div class="btns"><a class="b" href="{% url 'version_edit' version.pk %}">Edit introduction and license</a></div>{% endif %}
 <h2 id="photos">Photos at the top</h2>
 {% for p in top_photos %}<div class="case work" id="photo-{{ p.pk }}">{% include "manage/_tool_photo.html" with first=forloop.first last=forloop.last %}</div>{% empty %}<p class="mute">None yet.</p>{% endfor %}
 {% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'photo' %}">+ Add a photo</a></div>{% endif %}

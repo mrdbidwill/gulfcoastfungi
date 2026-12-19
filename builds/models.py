@@ -10,6 +10,7 @@ from django.core.validators import RegexValidator
 from django.db import models, transaction
 from django.db.models import Prefetch
 from django.urls import reverse
+from django.utils.text import Truncator
 
 from pages.inat_help import EATING
 
@@ -293,7 +294,7 @@ class Question(Item):
         pass
 
     def __str__(self):
-        return self.question[:80] or f"Another answer, {self.answered_by or 'unnamed'}"
+        return Truncator(self.question).chars(80) or f"Another answer, {self.answered_by or 'unnamed'}"
 
 
 class Image(models.Model):

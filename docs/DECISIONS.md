@@ -269,3 +269,5 @@ can list tools, with images, parts with source and comments, steps that move up 
 - The app is called `builds` because `tools/` holds the data scripts.
 - Brian's original page stays as it is at /documents/lumen-granuli-praecisi/. Its contents were put into a draft by
   `hosted/import/lumen_v1_0.py` (not in git, as his page is not). It is published only after he agrees.
+- Will, the same day: his page is two entries, the light and "Taking Fungal Extractions", each with its own parts list,
+  license and private link (split by `hosted/import/split_lumen.py`, not in git).

@@ -3,6 +3,6 @@
 <h1>Tools</h1>
 <p class="lead-sm">Tools for collecting, preparing and DNA sequencing fungi, with the parts, steps and photos from the people who made them.</p>
 <div class="two">{% for t in tools %}
-<a class="case go-card" href="{{ t.tool.get_absolute_url }}"><span class="card-h">{{ t.tool.name }}</span><span class="meta block">by {{ t.tool.creator_name }} · version {{ t.version.number }}, {{ t.version.published_at|date:"F j, Y" }}</span>{% if t.version.tagline %}<span class="block mt8">{{ t.version.tagline }}</span>{% endif %}<span class="go">See how it is made →</span></a>{% endfor %}
+<a class="case go-card" href="{{ t.tool.get_absolute_url }}"><span class="card-h">{{ t.tool.name }}</span><span class="meta block">by {{ t.tool.creator_name }} · version {{ t.version.number }}, {{ t.version.published_at|date:"F j, Y" }}</span>{% if t.version.tagline %}<span class="block mt8">{{ t.version.tagline }}</span>{% endif %}<span class="go">See the page →</span></a>{% endfor %}
 </div>
 {% endblock %}
