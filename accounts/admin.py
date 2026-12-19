@@ -13,7 +13,21 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         ("Profile", {"fields": ("display_name", "first_name", "last_name", "phone", "inat_login")}),
-        ("Role", {"fields": ("role", "must_change_password", "is_active", "is_staff", "is_superuser", "created_by")}),
+        (
+            "Role",
+            {
+                "fields": (
+                    "role",
+                    "tool_creator",
+                    "tool_trusted",
+                    "must_change_password",
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "created_by",
+                )
+            },
+        ),
         ("Dates", {"fields": ("last_login", "date_joined")}),
     )
     add_fieldsets = (

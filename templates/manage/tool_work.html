@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% block title %}{{ tool.name }}{% endblock %}
+{% block content %}
+<p class="mb0"><a href="{% url 'manage_tools' %}">← Tools</a></p>
+<div class="titlerow"><h1 class="my8">{{ tool.name }}</h1>{% if may_rename %}<a class="b ml-auto" href="{% url 'tool_edit' tool.pk %}">Name and settings</a>{% endif %}</div>
+{% if tool.hidden %}<div class="alert warn">Hidden: no version of this tool shows on the site, and its private link does not work.</div>{% endif %}
+{% if version %}
+<div class="panel"><h2>Version {{ version.number }} <span class="badge{% if version.state == 'submitted' %} warn{% endif %}">{{ version.get_state_display }}</span></h2>
+<p>Not on the site yet. To show it to someone, give them this private link:<br><a class="wrap-any" href="{{ preview_url }}">{{ preview_url }}</a></p>
+<form method="post" action="{% url 'preview_renew' tool.pk %}">{% csrf_token %}<button class="quiet" type="submit">Make a new link and stop this one</button></form>
+{% if version.review_note %}<div class="alert warn"><strong>Note from the reviewer:</strong> {{ version.review_note }}</div>{% endif %}
+{% if problems %}<div class="alert info"><strong>Before it can be published:</strong> {{ problems|join:" " }}</div>{% endif %}
+{% if flagged %}<div class="alert warn">This site says nothing about eating fungi. An admin will check these words: {{ flagged|join:", " }}.</div>{% endif %}
+<div class="btns">{% if editable %}<a class="b" href="{% url 'version_edit' version.pk %}">Introduction and license</a>{% endif %}
+{% if editable and publishes %}<form method="post" action="{% url 'version_action' version.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="stamp" value="{{ stamp }}"><button class="primary" type="submit"{% if problems %} disabled{% endif %}>Publish version {{ version.number }}</button></form>
+{% elif version.state == "draft" %}<form method="post" action="{% url 'version_action' version.pk 'submit' %}">{% csrf_token %}<button class="primary" type="submit"{% if problems %} disabled{% endif %}>Send for review</button></form>{% endif %}
+{% if version.state == "submitted" and not user.is_admin %}<form method="post" action="{% url 'version_action' version.pk 'withdraw' %}">{% csrf_token %}<button type="submit">Take back to edit</button></form>{% endif %}
+{% if editable %}<a class="b danger-link" href="{% url 'version_discard' version.pk %}">Delete this version…</a>{% endif %}</div>
+{% if version.state == "submitted" and user.is_admin %}<form class="w640" method="post" action="{% url 'version_action' version.pk 'return' %}">{% csrf_token %}<div class="field"><label for="note">Or send it back with a note</label><textarea id="note" name="note" rows="2" maxlength="1000"></textarea></div><button type="submit">Send back</button></form>{% endif %}
+</div>
+<h2>Introduction</h2>
+{% if version.tagline %}<p><b>{{ version.tagline }}</b></p>{% endif %}{% if version.intro %}<div class="tool-text">{{ version.intro|linebreaks }}</div>{% endif %}
+<h2 id="photos">Photos at the top</h2>
+{% for p in top_photos %}<div class="case work" id="photo-{{ p.pk }}">{% include "manage/_tool_photo.html" with first=forloop.first last=forloop.last %}</div>{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'photo' %}">+ Add a photo</a></div>{% endif %}
+<h2 id="steps">Steps</h2>
+{% for i in steps %}{% include "manage/_tool_item.html" with item=i kind="step" detail=i.text first=forloop.first last=forloop.last number=forloop.counter takes_photos=True %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'step' %}">+ Add a step</a></div>{% endif %}
+<h2 id="parts">Parts and supplies</h2>
+{% for i in parts %}{% include "manage/_tool_item.html" with item=i kind="part" detail=i.comment first=forloop.first last=forloop.last %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'part' %}">+ Add a part</a></div>{% endif %}
+<h2 id="sections">Sections of text</h2>
+<h3>Before the parts and steps</h3>
+{% for i in before %}{% include "manage/_tool_item.html" with item=i kind="section" detail=i.text first=forloop.first last=forloop.last takes_photos=True %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
+<h3>After the steps</h3>
+{% for i in after %}{% include "manage/_tool_item.html" with item=i kind="section" detail=i.text first=forloop.first last=forloop.last takes_photos=True %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'section' %}">+ Add a section</a></div>{% endif %}
+<h2 id="videos">Videos</h2>
+{% for i in videos %}{% include "manage/_tool_item.html" with item=i kind="video" detail=i.note first=forloop.first last=forloop.last takes_photos=True %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'video' %}">+ Add a video</a></div>{% endif %}
+<h2 id="questions">Questions and answers</h2>
+{% for i in questions %}{% include "manage/_tool_item.html" with item=i kind="question" detail=i.answer first=forloop.first last=forloop.last %}{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% if editable %}<div class="btns"><a class="b" href="{% url 'item_add' version.pk 'question' %}">+ Add a question</a></div>{% endif %}
+
+{% endif %}
+<h2>Published versions</h2>
+{% for h in history %}<div class="case work"><div class="what"><b>Version {{ h.number }}</b>, {{ h.published_at|date:"F j, Y" }}{% if h.what_changed %}<br><span class="mute fs14">{{ h.what_changed }}</span>{% endif %}</div>
+<div class="actions">{% if not tool.hidden %}<a class="b" href="{% url 'tool_version' tool.slug h.number %}">View<span class="visually-hidden"> version {{ h.number }}</span></a>{% endif %}{% if not version %}<form method="post" action="{% url 'version_new' h.pk %}">{% csrf_token %}<button type="submit">New version from this one<span class="visually-hidden"> ({{ h.number }})</span></button></form>{% endif %}</div></div>
+{% empty %}<p class="mute">None yet.</p>{% endfor %}
+{% endblock %}

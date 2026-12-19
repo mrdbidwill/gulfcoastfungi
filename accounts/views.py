@@ -31,24 +31,30 @@ def person_add(request):
     form = PersonForm(request.POST or None, actor=request.user)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        log(request, "user.create", user, role=user.role, planner_of=[g.name for g in user.planner_groups()])
+        log(request, "user.create", user, **_access(user))
         messages.success(request, f"Added {user.email}. Temporary password (shown once): {form.temp_password}")
         return redirect("people")
     return render(request, "manage/person_form.html", {"form": form, "nav": "manage"})
 
 
+def _access(user):
+    return {
+        "role": user.role,
+        "active": user.is_active,
+        "planner_of": sorted(g.name for g in user.planner_groups()),
+        "tool_creator": user.tool_creator,
+        "tool_trusted": user.tool_trusted,
+    }
+
+
 @admin_required
 def person_edit(request, pk):
     user = get_object_or_404(User, pk=pk)
-    before = {"role": user.role, "active": user.is_active, "planner_of": sorted(g.name for g in user.planner_groups())}
+    before = _access(user)
     form = PersonForm(request.POST or None, instance=user, actor=request.user)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        after = {
-            "role": user.role,
-            "active": user.is_active,
-            "planner_of": sorted(g.name for g in user.planner_groups()),
-        }
+        after = _access(user)
         if before != after:
             log(request, "role.change", user, before=before, after=after)
         messages.success(request, f"Saved {user.email}.")

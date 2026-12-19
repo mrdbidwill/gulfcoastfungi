@@ -64,6 +64,10 @@ class User(AbstractUser):
     must_change_password = models.BooleanField(
         default=False, help_text="Set on accounts created with a temporary password"
     )
+    tool_creator = models.BooleanField(default=False, help_text="May add tools, and edit their own, on the Tools pages")
+    tool_trusted = models.BooleanField(
+        "trusted tool creator", default=False, help_text="Publishes tools directly; others' wait for an Admin"
+    )
     created_by = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
 
     USERNAME_FIELD = "email"
@@ -79,6 +83,10 @@ class User(AbstractUser):
     @property
     def is_admin(self):
         return self.role in (self.Role.ADMIN, self.Role.OWNER)
+
+    @property
+    def can_make_tools(self):
+        return self.is_admin or self.tool_creator
 
     def planner_groups(self):
         return Group.objects.filter(memberships__user=self, memberships__role=Membership.Role.PLANNER)

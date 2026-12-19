@@ -23,6 +23,7 @@ the public specimen tracker (`/track/`), and the signed-in screens where volunte
 | `config/` | Django settings and addresses |
 | `pages/` | the public pages and the data pages (read from `data/*.csv`) |
 | `accounts/`, `audit/`, `events/`, `tracking/` | sign-in and roles, the audit log, events, the sequencing tracker |
+| `builds/` | the Tools section: tools by invited creators, with parts, steps, photos and versions (`/tools/`) |
 | `data/` | iNaturalist counts behind the data pages, and the list of mushroom groups |
 | `tools/` | the scripts that refresh `data/` from iNaturalist, all through one polite throttle |
 | `deploy/` | how the site is run on its server |

@@ -23,6 +23,10 @@ the run ends, fails or is interrupted; the next run also sweeps any left by a ru
 /Applications/Google Chrome.app, which once left hidden browsers that caught Will's file opens (2026-12-15).
 Screenshots and PDF prints of pages (the flyer) use the same test browser, never Will's Chrome.
 
+Run 2026-12-19 (Tools: the list, a tool and one of its versions, the private preview, the creators' work page, its forms
+and delete page, Manage tools, add person, home): 0 violations in light and dark, after the dark-mode red of Delete
+buttons was lightened (6.74:1).
+
 Run 2026-12-17 (home: Tammy's card reads its figures from the monthly refresh): home, 0 violations in light and
 dark.
 

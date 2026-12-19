@@ -11,6 +11,8 @@ urlpatterns = [
     path("manage/", include("events.manage_urls")),
     path("manage/people/", include("accounts.urls")),
     path("manage/", include("tracking.manage_urls")),
+    path("manage/tools/", include("builds.manage_urls")),
+    path("tools/", include("builds.urls")),
     path("track/", include("tracking.urls")),
     path("django-admin/", admin.site.urls),
     path("health/mail/", mail_health, name="mail_health"),

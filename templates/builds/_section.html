@@ -1,0 +1,3 @@
+<h2>{{ s.heading }}</h2>{% if s.byline %}<p class="meta">{{ s.byline }}</p>{% endif %}
+<div class="tool-text">{{ s.text|urlize|linebreaks }}</div>
+{% include "builds/_photos.html" with photos=s.photos.all %}

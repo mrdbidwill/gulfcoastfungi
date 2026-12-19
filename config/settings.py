@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "audit",
     "events",
     "tracking",
+    "builds",
     "pages",
 ]
 
@@ -135,6 +136,7 @@ LANGUAGE_CODE = "en-us"
 TIME_ZONE = "America/Chicago"
 USE_I18N = False
 USE_TZ = True
+URLIZE_ASSUME_HTTPS = True  # a bare address such as mycomap.org in a page becomes an https link
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"

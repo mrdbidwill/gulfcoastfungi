@@ -244,3 +244,28 @@ barcoded in the county. She is found by user number, so a new login changes noth
 wood ear, Foley, October 27, 2021) stays as written, and each month checks it is still her first; if not, or the
 figures disagree with each other, her figures are held back alone (the counts still go up). The first file lacks the
 species count (the card's 30 was counted in a way not recorded; 29 by rank "species" on 2026-12-17).
+
+## 2026-12-19 — Tools: pages by invited creators (app `builds`)
+Will: Brian Hunt's Lumen Granuli Praecisi becomes a permanent part of the site in a section where he and other creators
+can list tools, with images, parts with source and comments, steps that move up and down, and versions kept as a history.
+- By invitation only: an Admin makes someone a "Tool creator" in Manage, People. No public offer to list tools, and no
+  public comments. Creators reach their own tools only; Admins all.
+- A new version waits for an Admin, except from a creator marked trusted. A trusted creator's version also waits when it
+  contains a word about eating (`EATING` in pages/inat_help.py), since the site says nothing about it.
+- A version is edited as a private draft and locked when published. The next one starts as a copy of any published
+  version. Every published version keeps its own address (`/tools/<tool>/v/1.0/`, not indexed).
+- Nothing shows publicly, the menu item included, until a tool has a published version. The creator's
+  private link shows the draft to whoever has it. It changes when a version is published, or when the creator asks for
+  a new one, so an old link does not show later drafts. Hiding a tool also stops its private link and photos.
+- Publish carries a stamp of what the page showed; if anything changed since, nothing is published. Every change locks
+  the version. No creator can rename a tool while it waits for review, and a reviewed creator cannot after it is
+  published. A trusted creator's new name is refused if it has a word about eating.
+- Each version names its license (CC BY 4.0 unless the creator picks another); the footer's CC0 line is about the
+  site's own text.
+- Photos are resized to 1600 pixels, saved anew without the camera's hidden data (place, device), and kept in the
+  database, so the nightly backup and the Mac's copy hold them with no server change. At about 250 KB each, 500 photos
+  add about 125 MB to every dump; move them to files if it grows past that. The browser shrinks large photos before
+  sending them, which keeps them under nginx's 5 MB limit.
+- The app is called `builds` because `tools/` holds the data scripts.
+- Brian's original page stays as it is at /documents/lumen-granuli-praecisi/. Its contents were put into a draft by
+  `hosted/import/lumen_v1_0.py` (not in git, as his page is not). It is published only after he agrees.

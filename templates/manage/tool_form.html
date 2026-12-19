@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1 class="mt8">{{ heading }}</h1>
+{% if kind == "question" or kind == "section" or kind == "step" %}<p class="mute">Plain text. A blank line starts a new paragraph, and web addresses become links.</p>{% endif %}
+{% if kind == "photo" and item %}<div class="photos"><figure><img src="{{ item.image.get_absolute_url }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="{{ item.alt }}"></figure></div>{% endif %}
+<form class="w640" method="post"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
+{% for f in form.visible_fields %}
+{% if f.widget_type == 'checkbox' %}<div class="field"><label class="check">{{ f }} <span>{{ f.label }}<span class="help block">{{ f.help_text }}</span></span></label></div>
+{% else %}<div class="field {% if f.errors %}error{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="help" id="{{ f.auto_id }}_helptext">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endif %}
+{% endfor %}
+<div class="btns"><button class="primary" type="submit">Save</button><a class="b" href="{% if tool %}{% url 'tool_work' tool.pk %}{% else %}{% url 'manage_tools' %}{% endif %}">Cancel</a></div>
+</form>
+{% endblock %}
+{% block scripts %}{% if form.is_multipart %}<script src="{% static 'js/shrink-photos.js' %}"></script>{% endif %}{% endblock %}

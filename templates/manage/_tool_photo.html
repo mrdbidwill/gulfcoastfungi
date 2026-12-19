@@ -1,0 +1,2 @@
+<img src="{{ p.image.get_absolute_url }}" width="{{ p.image.width }}" height="{{ p.image.height }}" alt="{{ p.alt }}" loading="lazy"><div class="what fs14">{{ p }}</div>
+{% if editable %}{% include "manage/_tool_buttons.html" with kind="photo" item=p %}{% endif %}

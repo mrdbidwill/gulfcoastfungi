@@ -1,0 +1,4 @@
+<div class="case" id="{{ kind }}-{{ item.pk }}"><div class="work"><div class="what">{% if number %}<b>{{ number }}.</b> {% endif %}<b>{{ item }}</b>{% if detail %}<br><span class="mute fs14">{{ detail|truncatechars:160 }}</span>{% endif %}</div>
+{% if editable %}{% include "manage/_tool_buttons.html" %}{% endif %}</div>
+{% if takes_photos %}{% for p in item.photos.all %}<div class="work work-photos" id="photo-{{ p.pk }}">{% include "manage/_tool_photo.html" with first=forloop.first last=forloop.last %}</div>{% endfor %}
+{% if editable %}<div class="btns mb0"><a class="b" href="{% url 'item_add' version.pk 'photo' %}?with={{ kind }}-{{ item.pk }}">+ Photo<span class="visually-hidden"> for {{ item }}</span></a>{% if kind == "step" %}<a class="b" href="{% url 'item_add' version.pk 'step' %}?after={{ item.pk }}">+ Step after this<span class="visually-hidden">: {{ item }}</span></a>{% endif %}</div>{% endif %}{% endif %}</div>

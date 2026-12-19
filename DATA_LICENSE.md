@@ -20,6 +20,9 @@ allow republishing here. They stay on the maintainer's computer (`.gitignore`) u
 | `hosted/lumen_granuli_praecisi_v1_0/` — Lumen Granuli Praecisi (v1.0), page and photographs | Brian Hunt | hosted on the site at his request; no license stated |
 | `data/held/inat_field_descriptions_*.json` — descriptions of iNaturalist observation fields | each field's creator on iNaturalist | quoted (shortened) on /data/inat-help/; no license stated |
 
+Tools on /tools/ are their creators' work, under the license each page names. They are kept in the site's database, not in
+this repository.
+
 ## Code
 
 The software is licensed separately under the MIT License (see LICENSE).

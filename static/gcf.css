@@ -15,7 +15,7 @@
   --bg:#141a17; --card:#1d2521; --ink:#e9ebe5; --mute:#c2ccc5; --line:#333d37;
   --acc:#78cba0; --acc-ink:#0f1a14; --acc-soft:#1f3a2d;
   --mine:#78cba0; --other:#e6a35c; --hand:#8fc1d6; --chip:#283029; --hit:#5a4d00;
-  --danger:#f08f8f; --ok:#78cba0; --warn:#f0c674; --focus:#e6a35c; --other-ink:#e6a35c;
+  --danger:#f5a0a0; --ok:#78cba0; --warn:#f0c674; --focus:#e6a35c; --other-ink:#e6a35c;
   --shadow:none;
 }}
 *{box-sizing:border-box}
@@ -83,7 +83,7 @@ a.b:hover,button:hover,.btn:hover{background:var(--chip)}
 a.b.primary,.btn.primary,button.primary,input[type=submit]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 a.b.primary:hover,.btn.primary:hover,button.primary:hover,input[type=submit]:hover{background:var(--other);border-color:var(--other);color:#fff}
 .btn.danger,button.danger{color:var(--danger);border-color:var(--danger)}
-.btn.danger:hover,button.danger:hover{background:var(--danger);color:#fff}
+.btn.danger:hover,button.danger:hover{background:var(--danger);color:var(--card)}
 .btn.quiet,button.quiet{border-color:transparent;background:transparent;color:var(--acc)}
 button[disabled],.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 
@@ -276,3 +276,17 @@ table.rack td.next{outline:2px dashed var(--hand);outline-offset:-3px}
 .steps summary::marker{color:var(--acc)}
 .steps details p{margin:6px 0 0}
 @media (prefers-color-scheme: dark){.start{background:var(--card)}}
+
+/* 2026-12-19: Tools pages (builds/): photos, and the creators' work page. */
+.photos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin:12px 0;align-items:start}
+.photos figure{margin:0;max-width:640px}
+.photos img{display:block;max-width:100%;width:auto;height:auto;max-height:560px;border-radius:var(--radius);border:1px solid var(--line)}
+.photos figcaption{font-size:15px;color:var(--mute);margin-top:6px}
+.tool-text{max-width:760px;overflow-wrap:anywhere}
+.steps .step-t{font-weight:700;display:block}
+.work{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start}
+.work .what{flex:1 1 260px;overflow-wrap:anywhere}
+.work .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.work button,.work a.b{padding:8px 11px;font-size:14px}
+.work img{width:96px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.work-photos{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line)}

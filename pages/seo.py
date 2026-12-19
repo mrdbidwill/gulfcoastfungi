@@ -93,6 +93,20 @@ class PageSitemap(_Site):
         return reverse(f"pages:{item}")
 
 
+class ToolSitemap(_Site):
+    def items(self):
+        from builds.models import Tool
+
+        tools = list(Tool.objects.public())
+        return ["list", *tools] if tools else []
+
+    def location(self, obj):
+        return reverse("tool_list") if obj == "list" else obj.get_absolute_url()
+
+    def lastmod(self, obj):
+        return None if obj == "list" else obj.current.published_at
+
+
 class EventSitemap(_Site):
     def items(self):
         from events.models import Event
@@ -106,4 +120,4 @@ class EventSitemap(_Site):
         return obj.updated_at
 
 
-SITEMAPS = {"pages": PageSitemap, "events": EventSitemap}
+SITEMAPS = {"pages": PageSitemap, "tools": ToolSitemap, "events": EventSitemap}

@@ -12,7 +12,7 @@ class PersonForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["email", "display_name", "phone", "inat_login", "role", "is_active"]
+        fields = ["email", "display_name", "phone", "inat_login", "role", "tool_creator", "tool_trusted", "is_active"]
 
     def __init__(self, *args, actor, **kwargs):
         super().__init__(*args, **kwargs)
@@ -27,6 +27,12 @@ class PersonForm(forms.ModelForm):
         if self.instance.pk and self.instance == self.actor and role != self.actor.role:
             raise forms.ValidationError("You cannot change your own role.")
         return role
+
+    def clean(self):
+        data = super().clean()
+        if data.get("tool_trusted") and not data.get("tool_creator"):
+            self.add_error("tool_trusted", "Only a tool creator can be trusted: check both.")
+        return data
 
     def save(self, commit=True):
         user = super().save(commit=False)

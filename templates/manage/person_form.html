@@ -6,6 +6,7 @@
 {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
 {% for f in form.visible_fields %}
 {% if f.name == 'is_active' %}<label class="check">{{ f }} Account is active</label>
+{% elif f.widget_type == 'checkbox' %}<div class="field"><label class="check">{{ f }} <span>{{ f.label }}<span class="help block">{{ f.help_text }}</span></span></label>{{ f.errors }}</div>
 {% else %}<div class="field {% if f.errors %}error{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}{{ f.errors }}</div>{% endif %}
 {% endfor %}
 <div class="btns"><button class="primary" type="submit">Save</button><a class="b" href="{% url 'people' %}">Cancel</a></div>

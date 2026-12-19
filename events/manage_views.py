@@ -27,6 +27,8 @@ def _check(user, event):
 def dashboard(request):
     u = request.user
     if not (u.is_admin or u.planner_groups().exists()):
+        if u.tool_creator:
+            return redirect("manage_tools")
         return render(request, "manage/no_role.html")
     tab = request.GET.get("tab", "upcoming")
     qs = _visible(u)
