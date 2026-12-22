@@ -337,7 +337,10 @@ class History(Base):
             f"version/{self.v.pk}/discard/",
         ):
             self.assertEqual(self.client.post(f"/manage/tools/{path}", {"title": "x"}).status_code, 403, path)
+        locked = "Published versions are locked. To make changes, click"
+        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), locked)
         self.act("new", self.maker)
+        self.assertNotContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), locked)
         draft = self.tool.open_version
         self.assertEqual((draft.number, self.titles(draft)), ("1.1", ["Cut", "Drill", "Solder"]))
         copied = draft.photos.get()

@@ -15,9 +15,22 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gcf-a11y-'));
 let browser = null;
 let client = null;
 
+const running = () => browser && browser.exitCode === null && browser.signalCode === null;
+
+// The browser can still be writing to its profile as it dies, so the delete retries briefly.
 function cleanup() {
-  if (browser && browser.exitCode === null && browser.signalCode === null) browser.kill('SIGKILL');
-  fs.rmSync(profile, { recursive: true, force: true });
+  if (running()) browser.kill('SIGKILL');
+  fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+}
+
+// After a run: wait for the browser to be gone before deleting its profile.
+async function close() {
+  if (running()) {
+    const gone = new Promise(r => browser.once('exit', r));
+    browser.kill('SIGKILL');
+    await gone;
+  }
+  cleanup();
 }
 process.on('exit', cleanup);
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(130));
@@ -85,6 +98,6 @@ async function launch() {
     console.log(JSON.stringify(results, null, 1));
   } finally {
     if (client) await client.close().catch(() => {});
-    cleanup();
+    await close();
   }
 })().catch(e => { console.error(e.message || e); process.exit(1); });

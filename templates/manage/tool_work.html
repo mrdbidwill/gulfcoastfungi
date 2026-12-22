@@ -44,6 +44,7 @@
 
 {% endif %}
 <h2>Published versions</h2>
+{% if not version and history %}<p>Published versions are locked. To make changes, click “New version from this one”: it starts a draft copy that you can edit and save as often as you like, and it replaces the page when it is published.</p>{% endif %}
 {% for h in history %}<div class="case work"><div class="what"><b>Version {{ h.number }}</b>, {{ h.published_at|date:"F j, Y" }}{% if h.what_changed %}<br><span class="mute fs14">{{ h.what_changed }}</span>{% endif %}</div>
 <div class="actions">{% if not tool.hidden %}<a class="b" href="{% url 'tool_version' tool.slug h.number %}">View<span class="visually-hidden"> version {{ h.number }}</span></a>{% endif %}{% if not version %}<form method="post" action="{% url 'version_new' h.pk %}">{% csrf_token %}<button type="submit">New version from this one<span class="visually-hidden"> ({{ h.number }})</span></button></form>{% endif %}</div></div>
 {% empty %}<p class="mute">None yet.</p>{% endfor %}
