@@ -275,3 +275,10 @@ can list tools, with images, parts with source and comments, steps that move up 
   name fields.
 - Creators tell Will when something does not work through "Report a problem" on every Tools page. A report is saved,
   shown to Admins in Manage, Tools until marked done, and emailed to the site's contact address.
+
+## 2026-12-22 — pip-audit skips one Pillow advisory until a fix is released
+Will chose this over leaving the check red. GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940, published December 2026) reports that
+Pillow's ImageMath can crash on a crafted image: "an application that runs an ImageMath divide or modulo against a `-1`
+operand can be crashed." The site never uses ImageMath (only `Image.open`, `ImageOps` and saving, in
+builds/images.py), so it cannot be reached here. Pillow 13.0.0 is the newest release and the advisory lists no fixed
+version. checks.yml skips this one advisory and nothing else; when Pillow publishes a fix, pin it and remove the skip.

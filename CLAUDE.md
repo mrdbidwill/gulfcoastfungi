@@ -18,7 +18,8 @@ the checks on every push; run them locally before committing:
 1. `ruff check .` and `ruff format --check .` clean (settings in pyproject.toml).
 2. All tests pass: `docker compose exec web python manage.py test` and `python3 -m unittest discover -s tools -t .`
 3. `manage.py check --deploy` clean with production settings (DJANGO_DEBUG=0).
-4. `pip-audit -r requirements.txt` and `gitleaks` clean.
+4. `pip-audit -r requirements.txt` and `gitleaks` clean. pip-audit skips only the advisories named in checks.yml,
+   each with a dated DECISIONS.md entry, until a fixed release can be pinned.
 5. Secrets only in `.env` (never committed; `.env.example` lists the names).
 6. Content-Security-Policy without 'unsafe-inline': no `style=""`, no `<style>`, no inline `<script>` and no `on…=`
    handlers in templates; styles go in `static/gcf.css`, scripts in `static/js/`. Tests enforce this.
