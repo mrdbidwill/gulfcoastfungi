@@ -5,6 +5,8 @@
 {% if tool.hidden %}<div class="alert warn">Hidden: no version of this tool shows on the site, and its private link does not work.</div>{% endif %}
 {% if version %}
 <div class="panel"><h2>Version {{ version.number }} <span class="badge{% if version.state == 'submitted' %} warn{% endif %}">{{ version.get_state_display }}</span></h2>
+<div class="btns"><a class="b" href="{{ preview_url }}" target="_blank" rel="noopener">Preview this draft<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+<p class="mute fs14">The preview shows this draft as the finished page. Keep its tab open and refresh it after each save.</p>
 <p>Not on the site yet. To show it to someone, give them this private link:<br><a class="wrap-any" href="{{ preview_url }}">{{ preview_url }}</a></p>
 <form method="post" action="{% url 'preview_renew' tool.pk %}">{% csrf_token %}<button class="quiet" type="submit">Make a new link and stop this one</button></form>
 {% if version.review_note %}<div class="alert warn"><strong>Note from the reviewer:</strong> {{ version.review_note }}</div>{% endif %}

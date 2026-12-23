@@ -289,6 +289,8 @@ class Editing(Base):
         self.assertContains(r, 'Source: <a href="https://x.org/led" rel="noopener nofollow">Shop</a>')
         self.assertContains(r, "Source: not given")
         self.assertContains(r, "CC BY 4.0: anyone may reuse it")
+        self.assertContains(r, f'href="http://testserver/tools/preview/{self.tool.preview_token}/" target="_blank"')
+        self.assertContains(r, "Preview this draft")
 
     def add_photo(self, file, goes_with="", **data):
         return self.post(
