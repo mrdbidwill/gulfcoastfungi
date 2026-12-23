@@ -2,10 +2,9 @@ from django import forms
 from django.utils.text import slugify
 
 from accounts.models import User
-from pages.inat_help import EATING
 
 from . import images
-from .models import Part, Photo, ProblemReport, Question, Section, Step, Tool, Version, Video
+from .models import TOOL_WORDS, Part, Photo, ProblemReport, Question, Section, Step, Tool, Version, Video
 
 
 class ToolForm(forms.ModelForm):
@@ -31,7 +30,7 @@ class ToolForm(forms.ModelForm):
         live = self.instance.pk and self.instance.published.exists()
         if live and not self.user.is_admin:
             for field in ("name", "creator_name"):
-                if EATING.search(data.get(field, "")):
+                if TOOL_WORDS.search(data.get(field, "")):
                     self.add_error(
                         field, "This site says nothing about eating fungi. Ask an admin to make this change."
                     )

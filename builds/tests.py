@@ -204,6 +204,12 @@ class Review(Base):
         part = Part.objects.create(version=self.v, name="Tray", comment="not for food")
         self.assertEqual(self.act("publish", self.maker).status_code, 403)
         self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "Send for review")
+        part.comment = "Taste a small piece and spit it out"  # an identification character, not eating
+        part.save()
+        self.assertEqual(self.v.flagged_words(), [])
+        part.comment = "tasty"
+        part.save()
+        self.assertEqual(self.v.flagged_words(), ["tasty"])
         part.delete()
         self.act("publish", self.maker)
         self.v.refresh_from_db()

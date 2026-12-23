@@ -282,3 +282,10 @@ Pillow's ImageMath can crash on a crafted image: "an application that runs an Im
 operand can be crashed." The site never uses ImageMath (only `Image.open`, `ImageOps` and saving, in
 builds/images.py), so it cannot be reached here. Pillow 13.0.0 is the newest release and the advisory lists no fixed
 version. checks.yml skips this one advisory and nothing else; when Pillow publishes a fix, pin it and remove the skip.
+
+## 2026-12-23 — Tools allow taste words
+Will: tasting a small piece and spitting it out is a widely used part of identifying mushrooms, so in Tools the word
+rule allows it. `TOOL_WORDS` (builds/models.py) is `EATING` without "taste", "tastes", "tasted" and "tasting": those
+no longer send a trusted creator's version for review or stop a creator's change of name. "Tasty" and every other
+eating word still do. Only Tools: the site's own words (pages/tests.py) and the iNaturalist Help field list keep the
+full rule. Like any factual claim, a tool page that says how to taste a fungus gives its source.

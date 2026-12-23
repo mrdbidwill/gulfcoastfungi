@@ -3,6 +3,7 @@ videos, sections of text, and questions and answers. A tool is edited as a priva
 version, and the published versions are its history. The app is named builds because tools/ holds the data scripts."""
 
 import hashlib
+import re
 import secrets
 
 from django.conf import settings
@@ -12,6 +13,10 @@ from django.db.models import Prefetch
 from django.urls import reverse
 
 from pages.inat_help import EATING
+
+# Tools allow taste words: tasting a small piece and spitting it out is part of identifying a mushroom, not eating
+# (Will, 2026-12-23). "Tasty" and every other word in EATING still send a version for review.
+TOOL_WORDS = re.compile(EATING.pattern.replace("tast(e|es|ed|ing|y)", "tasty"), re.IGNORECASE)
 
 
 def _token():
@@ -163,7 +168,7 @@ class Version(models.Model):
         for kind in KINDS.values():
             for item in kind.objects.filter(version=self):
                 texts += [getattr(item, f) for f in kind.TEXT_FIELDS]
-        return sorted({m.group().lower() for t in texts for m in EATING.finditer(t)})
+        return sorted({m.group().lower() for t in texts for m in TOOL_WORDS.finditer(t)})
 
     def stamp(self):
         """Changes whenever anything the page shows changes, so that only what was looked at can be published."""
