@@ -23,6 +23,9 @@ the run ends, fails or is interrupted; the next run also sweeps any left by a ru
 /Applications/Google Chrome.app, which once left hidden browsers that caught Will's file opens (2026-12-15).
 Screenshots and PDF prints of pages (the flyer) use the same test browser, never Will's Chrome.
 
+Run 2026-12-23 (only Tools photos larger than shown are links): two tools' previews, 0 violations in light and
+dark.
+
 Run 2026-12-23 (Tools photos open full size when clicked): a tool's private preview with 12 photos, 0 violations
 in light and dark.
 

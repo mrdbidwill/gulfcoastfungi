@@ -294,3 +294,5 @@ full rule. Like any factual claim, a tool page that says how to taste a fungus g
 Will: the page shows photos at most 640 by 560 pixels; they are kept at 1600. Each photo is a link to its full-size
 image in a new tab, where the browser's zoom works; a "Photos" line in the tool's facts says so. No script, and the
 page's layout is unchanged. A full-screen view on the same page (needs a script) can come later if wanted.
+- Will, the same day: only a photo whose file is at least a fifth larger than the page draws it is a link
+  (`mark_enlargeable` in builds/views.py, using gcf.css's desktop sizes); the facts line shows only when one is.

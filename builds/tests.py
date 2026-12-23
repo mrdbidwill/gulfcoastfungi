@@ -11,6 +11,7 @@ from accounts.models import User
 from audit.models import AuditEntry
 
 from .models import Image, Part, Photo, ProblemReport, Question, Section, Step, Tool, Version, Video
+from .views import mark_enlargeable
 
 State = Version.State
 
@@ -311,6 +312,19 @@ class Editing(Base):
         self.assertContains(page, 'alt="A tray"')
         self.assertContains(page, f'<a class="enlarge" href="{p.image.get_absolute_url()}" target="_blank"')
         self.assertContains(page, "Click a photo to see it full size")
+        small = self.add_photo(photo_file((499, 392)), f"step-{self.steps[0].pk}")
+        self.assertEqual(small.status_code, 302)
+        page = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        self.assertContains(page, 'class="enlarge"', count=1)  # the 499-pixel photo is shown at its own size
+
+    def test_a_photo_links_to_full_size_only_when_the_page_draws_it_smaller(self):
+        def sizes(*dims):
+            return [Photo(image=Image(width=w, height=h)) for w, h in dims]
+
+        self.assertEqual([p.enlarges for p in mark_enlargeable(sizes((499, 392)))], [False])
+        self.assertEqual([p.enlarges for p in mark_enlargeable(sizes((1600, 1200)))], [True])
+        self.assertEqual([p.enlarges for p in mark_enlargeable(sizes((700, 300)))], [False])  # 640 wide: not a fifth
+        self.assertEqual([p.enlarges for p in mark_enlargeable(sizes((499, 392)) * 3)], [True] * 3)  # three in a row
 
     def test_bad_photos_are_refused(self):
         long_text = PngInfo()

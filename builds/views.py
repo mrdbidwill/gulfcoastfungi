@@ -6,9 +6,30 @@ from django.views.decorators.http import require_safe
 
 from .models import Image, Tool
 
+# How big gcf.css shows a photo on a desktop screen: the page's text column, the photo grid's narrowest column and gap,
+# and the largest a photo is drawn (.wrap, main, .photos and .photos img in static/gcf.css).
+COLUMN, GRID_MIN, GRID_GAP, MAX_WIDE, MAX_HIGH = 1004, 260, 14, 640, 560
+
+
+def mark_enlargeable(photos):
+    """Sets p.enlarges on each photo of one group: true when the file is at least a fifth larger than the page draws it,
+    so that clicking it shows more."""
+    photos = list(photos)
+    columns = max(1, min(len(photos), (COLUMN + GRID_GAP) // (GRID_MIN + GRID_GAP)))
+    cell = (COLUMN - GRID_GAP * (columns - 1)) / columns
+    for p in photos:
+        wide, high = p.image.width, p.image.height
+        drawn = min(wide, cell, MAX_WIDE, wide * MAX_HIGH / high)
+        p.enlarges = wide > 1.2 * drawn
+    return photos
+
 
 def _page(request, tool, version, **extra):
     contents = version.contents()
+    contents["top_photos"] = mark_enlargeable(contents["top_photos"])
+    groups = [contents["top_photos"]]
+    for key in ("videos", "steps", "before", "after"):
+        groups += [mark_enlargeable(item.photos.all()) for item in contents[key]]
     parts = contents["parts"]
     context = {
         "title": tool.name,
@@ -24,6 +45,7 @@ def _page(request, tool, version, **extra):
             "source": any(p.source or p.source_url for p in parts),
             "comment": any(p.comment for p in parts),
         },
+        "photos_enlarge": any(p.enlarges for group in groups for p in group),
         **contents,
         **extra,
     }
