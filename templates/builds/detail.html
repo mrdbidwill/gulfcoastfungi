@@ -8,6 +8,7 @@
 <div class="facts"><div><span class="k">Made by</span> {{ tool.creator_name }}</div>
 <div><span class="k">Version</span> {{ version.number }}{% if version.published_at %}, {{ version.published_at|date:"F j, Y" }}{% endif %}</div>
 <div><span class="k">License</span> {% if version.license_link %}This tool's text and photos: <a href="{{ version.license_link.1 }}" rel="license noopener">{{ version.license_link.0 }}</a>{% if version.license != "cc0" %}, credit {{ tool.creator_name }}{% endif %}{% elif version.license %}This tool's text and photos: all rights reserved by {{ tool.creator_name }}, shown here with permission{% else %}Not chosen yet{% endif %}</div>
+{% if version.photos.exists %}<div><span class="k">Photos</span> Click a photo to see it full size</div>{% endif %}
 {% if tool.original_url %}<div><span class="k">Original</span> <a href="{{ tool.original_url }}">The original page</a>, kept as it was</div>{% endif %}</div>
 {% if version.intro %}<div class="tool-text">{{ version.intro|urlize|linebreaks }}</div>{% endif %}
 {% include "builds/_photos.html" with photos=top_photos %}

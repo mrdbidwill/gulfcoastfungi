@@ -289,3 +289,8 @@ rule allows it. `TOOL_WORDS` (builds/models.py) is `EATING` without "taste", "ta
 no longer send a trusted creator's version for review or stop a creator's change of name. "Tasty" and every other
 eating word still do. Only Tools: the site's own words (pages/tests.py) and the iNaturalist Help field list keep the
 full rule. Like any factual claim, a tool page that says how to taste a fungus gives its source.
+
+## 2026-12-23 — Tools photos open full size
+Will: the page shows photos at most 640 by 560 pixels; they are kept at 1600. Each photo is a link to its full-size
+image in a new tab, where the browser's zoom works; a "Photos" line in the tool's facts says so. No script, and the
+page's layout is unchanged. A full-screen view on the same page (needs a script) can come later if wanted.

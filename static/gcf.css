@@ -281,6 +281,7 @@ table.rack td.next{outline:2px dashed var(--hand);outline-offset:-3px}
 .photos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin:12px 0;align-items:start}
 .photos figure{margin:0;max-width:640px}
 .photos img{display:block;max-width:100%;width:auto;height:auto;max-height:560px;border-radius:var(--radius);border:1px solid var(--line)}
+.photos a.enlarge{display:block;width:fit-content;cursor:zoom-in}
 .photos figcaption{font-size:15px;color:var(--mute);margin-top:6px}
 .tool-text{max-width:760px;overflow-wrap:anywhere}
 .steps .step-t{font-weight:700;display:block}

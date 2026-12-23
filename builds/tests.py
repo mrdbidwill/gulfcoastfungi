@@ -307,7 +307,10 @@ class Editing(Base):
         self.client.logout()
         r = self.client.get(p.image.get_absolute_url())
         self.assertEqual((r.status_code, r["Content-Type"]), (200, "image/jpeg"))
-        self.assertContains(self.client.get(f"/tools/preview/{self.tool.preview_token}/"), 'alt="A tray"')
+        page = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        self.assertContains(page, 'alt="A tray"')
+        self.assertContains(page, f'<a class="enlarge" href="{p.image.get_absolute_url()}" target="_blank"')
+        self.assertContains(page, "Click a photo to see it full size")
 
     def test_bad_photos_are_refused(self):
         long_text = PngInfo()
