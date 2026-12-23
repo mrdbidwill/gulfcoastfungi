@@ -251,7 +251,7 @@ class SignInPlacesAndDates(TestCase):
         body = self.client.get("/").content.decode()
         nav = body.split('<nav aria-label="Main">', 1)[1].split("</nav>", 1)[0]
         self.assertNotIn("/accounts/login/", nav)
-        self.assertIn("Sign in (event planners)", body.split('<footer class="site-foot">', 1)[1])
+        self.assertIn(">Sign in</a>", body.split('<footer class="site-foot">', 1)[1])
 
     def test_events_page_invites_planners_to_sign_in(self):
         self.assertContains(self.client.get("/events/"), "to add or edit your events")

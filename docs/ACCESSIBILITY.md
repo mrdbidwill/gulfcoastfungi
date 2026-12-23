@@ -23,6 +23,8 @@ the run ends, fails or is interrupted; the next run also sweeps any left by a ru
 /Applications/Google Chrome.app, which once left hidden browsers that caught Will's file opens (2026-12-15).
 Screenshots and PDF prints of pages (the flyer) use the same test browser, never Will's Chrome.
 
+Run 2026-12-23 (the footer's sign-in link reads "Sign in"): home, tools, events, 0 violations in light and dark.
+
 Run 2026-12-22 (a tool's work page with no open draft: the line that published versions are locked and how to
 start a new one): signed in as an admin, that page and the flyer, 0 violations in light and dark. The checker now
 waits for its test browser to close before deleting the profile, so the delete no longer races it.
