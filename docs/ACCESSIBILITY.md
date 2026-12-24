@@ -23,6 +23,9 @@ the run ends, fails or is interrupted; the next run also sweeps any left by a ru
 /Applications/Google Chrome.app, which once left hidden browsers that caught Will's file opens (2026-12-15).
 Screenshots and PDF prints of pages (the flyer) use the same test browser, never Will's Chrome.
 
+Run 2026-12-24 (Tools renamed Guides): signed in as an admin, Manage Guides, a guide's work page, People, and a
+guide's private preview, 0 violations in light and dark.
+
 Run 2026-12-24 (a draft's "Before it can be published" note says where to fix each item and links there): signed
 in as an admin, a tool's work page with the note, 0 violations in light and dark.
 

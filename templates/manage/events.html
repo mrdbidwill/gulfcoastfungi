@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Manage events{% endblock %}
 {% block content %}
 <div class="titlerow"><h1 class="my8">Events{% if groups %} · {% for g in groups %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %} · all groups{% endif %}</h1>
-{% if user.can_make_tools %}<a class="b ml-auto" href="{% url 'manage_tools' %}">Tools</a>{% endif %}
+{% if user.can_make_tools %}<a class="b ml-auto" href="{% url 'manage_tools' %}">Guides</a>{% endif %}
 {% if user.is_admin %}<a class="b" href="{% url 'specimens' %}">Specimens</a><a class="b" href="{% url 'plates' %}">Plates</a><a class="b" href="{% url 'people' %}">People</a>{% endif %}</div>
 <div class="subnav"><a href="?tab=upcoming" {% if tab == 'upcoming' %}class="on"{% endif %}>Upcoming</a><a href="?tab=past" {% if tab == 'past' %}class="on"{% endif %}>Past</a>{% if user.is_admin %}<a href="?tab=pending" {% if tab == 'pending' %}class="on"{% endif %}>Pending{% if pending %} <span class="badge warn">{{ pending }}</span>{% endif %}</a>{% endif %}<a href="?tab=deleted" {% if tab == 'deleted' %}class="on"{% endif %}>Deleted</a></div>
 <div class="scroll"><table><thead><tr><th class="num">Date</th><th>Event</th><th>Where</th>{% if not groups %}<th>Group</th>{% endif %}<th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>

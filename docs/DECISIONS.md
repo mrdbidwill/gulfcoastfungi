@@ -296,3 +296,12 @@ image in a new tab, where the browser's zoom works; a "Photos" line in the tool'
 page's layout is unchanged. A full-screen view on the same page (needs a script) can come later if wanted.
 - Will, the same day: only a photo whose file is at least a fifth larger than the page draws it is a link
   (`mark_enlargeable` in builds/views.py, using gcf.css's desktop sizes); the facts line shows only when one is.
+
+## 2026-12-24 — Tools renamed Guides
+Will: the section now holds instructions as well as tools ("Specimen Collection"), so "Tools" was no longer accurate.
+"Guides" keeps the menu's one-word pattern. Everything people see says Guides: the menu, headings, the eyebrow, Manage
+(Guides, + Add a guide, Guide creator), the problem-report email and the field help. Addresses moved to `/guides/` and
+`/manage/guides/`; every old `/tools/…` and `/manage/tools/…` address answers 301 to its new one, query string kept,
+so links already sent (private previews included) keep working. The code keeps its names (app `builds`, model `Tool`,
+URL names `tool_*`), as renaming them would change nothing people see.
+

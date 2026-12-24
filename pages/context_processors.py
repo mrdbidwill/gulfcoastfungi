@@ -12,10 +12,10 @@ MAIN_NAV = [
     {"key": "data", "href": "/data/", "label": "Data"},
     {"key": "about", "href": "/about/", "label": "About"},
 ]
-TOOLS_NAV = {"key": "tools", "href": "/tools/", "label": "Tools"}  # in the menu once a tool is published
-PRIVATE_PREFIXES = ("/accounts/", "/manage/", "/django-admin/", "/tools/preview/")
+TOOLS_NAV = {"key": "tools", "href": "/guides/", "label": "Guides"}  # in the menu once a guide is published
+PRIVATE_PREFIXES = ("/accounts/", "/manage/", "/django-admin/", "/guides/preview/", "/tools/preview/")
 # The date the public page text last changed; shown in the footer. Change it with the text (CLAUDE.md).
-TEXT_UPDATED = "2026-12-23"
+TEXT_UPDATED = "2026-12-24"
 
 
 def site(request):

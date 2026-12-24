@@ -1,4 +1,5 @@
-"""The public Tools pages. Nothing shows, and the section is not in the menu, until a tool has a published version."""
+"""The public Guides pages (the app and its models keep the name Tool, docs/DECISIONS.md 2026-12-24). Nothing shows,
+and the section is not in the menu, until a guide has a published version."""
 
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, render
@@ -33,7 +34,7 @@ def _page(request, tool, version, **extra):
     parts = contents["parts"]
     context = {
         "title": tool.name,
-        "description": version.tagline or f"{tool.name}, a tool by {tool.creator_name}.",
+        "description": version.tagline or f"{tool.name}, a guide by {tool.creator_name}.",
         "nav": "tools",
         "tool": tool,
         "may_edit": tool.editable_by(request.user),
@@ -57,9 +58,9 @@ def tool_list(request):
     tools = [{"tool": t, "version": t.current} for t in Tool.objects.public()]
     if not tools:
         raise Http404
-    description = "Tools for collecting, preparing and DNA sequencing fungi, with parts, steps and photos from the people who made them."
+    description = "Guides to collecting, preparing and DNA sequencing fungi, and to the tools for it, with parts, steps and photos from the people who made them."
     return render(
-        request, "builds/list.html", {"title": "Tools", "description": description, "nav": "tools", "tools": tools}
+        request, "builds/list.html", {"title": "Guides", "description": description, "nav": "tools", "tools": tools}
     )
 
 
@@ -91,7 +92,7 @@ def tool_preview(request, token):
 
 @require_safe
 def photo(request, name):
-    """A hidden tool's photos show only to signed-in creators and Admins, for their editing pages."""
+    """A hidden guide's photos show only to signed-in creators and Admins, for their editing pages."""
     image = Image.objects.filter(name=name, photos__version__tool__hidden=False).first()
     if image is None and request.user.is_authenticated and request.user.can_make_tools:
         image = Image.objects.filter(name=name).first()

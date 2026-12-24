@@ -32,7 +32,9 @@ class Tool(models.Model):
     slug = models.SlugField(max_length=80, unique=True)
     name = models.CharField(max_length=120)
     creator_name = models.CharField(
-        "creator's name", max_length=120, help_text="Shown on the page as the tool's maker, and credited in its license"
+        "creator's name",
+        max_length=120,
+        help_text="Shown on the page as the guide's maker, and credited in its license",
     )
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -41,9 +43,9 @@ class Tool(models.Model):
         verbose_name="account that edits it",
     )
     original_url = models.CharField(
-        "original page", max_length=200, blank=True, help_text="An earlier page about this tool to link to, if any"
+        "original page", max_length=200, blank=True, help_text="An earlier page about this guide to link to, if any"
     )
-    hidden = models.BooleanField(default=False, help_text="Takes the tool and all its versions off the site")
+    hidden = models.BooleanField(default=False, help_text="Takes the guide and all its versions off the site")
     preview_token = models.CharField(max_length=40, unique=True, default=_token, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -290,7 +292,7 @@ class Section(Item):
 
 
 class Question(Item):
-    """An entry in the tool's FAQ: a general question and its answer, without names."""
+    """An entry in the guide's FAQ: a general question and its answer, without names."""
 
     TEXT_FIELDS = ("question", "answer")
     version = models.ForeignKey(Version, on_delete=models.CASCADE, related_name="questions")

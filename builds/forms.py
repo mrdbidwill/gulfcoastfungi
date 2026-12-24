@@ -25,7 +25,7 @@ class ToolForm(forms.ModelForm):
             self.fields["creator_name"].initial = user.display_name
 
     def clean(self):
-        """The names of a published tool show at once, so here they get the check a version gets when published."""
+        """The names of a published guide show at once, so here they get the check a version gets when published."""
         data = super().clean()
         live = self.instance.pk and self.instance.published.exists()
         if live and not self.user.is_admin:
@@ -64,7 +64,7 @@ class VersionForm(forms.ModelForm):
     def clean_number(self):
         number = self.cleaned_data["number"]
         if self.instance.tool.versions.filter(number=number).exclude(pk=self.instance.pk).exists():
-            raise forms.ValidationError("This tool already has a version with that number.")
+            raise forms.ValidationError("This guide already has a version with that number.")
         return number
 
 

@@ -44,7 +44,7 @@ class Base(TestCase):
         if action == "publish":
             data = {"stamp": Version.objects.get(pk=version.pk).stamp()} | data
         self.client.force_login(user)
-        return self.client.post(f"/manage/tools/version/{version.pk}/{action}/", data)
+        return self.client.post(f"/manage/guides/version/{version.pk}/{action}/", data)
 
     def publish(self, version=None):
         self.assertEqual(self.act("publish", self.admin, version).status_code, 302)
@@ -57,27 +57,37 @@ class Base(TestCase):
 
 class Public(Base):
     def test_nothing_public_until_published(self):
-        for url in ("/tools/", "/tools/lamp/", "/tools/lamp/v/1.0/"):
+        for url in ("/guides/", "/guides/lamp/", "/guides/lamp/v/1.0/"):
             self.assertEqual(self.client.get(url).status_code, 404, url)
-        self.assertNotContains(self.client.get("/"), 'href="/tools/"')
-        self.assertNotContains(self.client.get("/sitemap.xml"), "/tools/")
+        self.assertNotContains(self.client.get("/"), 'href="/guides/"')
+        self.assertNotContains(self.client.get("/sitemap.xml"), "/guides/")
         self.publish()
         self.client.logout()
-        self.assertContains(self.client.get("/"), '<a href="/tools/">Tools</a>')
-        self.assertContains(self.client.get("/tools/"), "Light from below")
-        self.assertContains(self.client.get("/tools/lamp/"), "CC BY 4.0")
-        self.assertContains(self.client.get("/sitemap.xml"), "/tools/lamp/")
+        self.assertContains(self.client.get("/"), '<a href="/guides/">Guides</a>')
+        self.assertContains(self.client.get("/guides/"), "Light from below")
+        self.assertContains(self.client.get("/guides/lamp/"), "CC BY 4.0")
+        self.assertContains(self.client.get("/sitemap.xml"), "/guides/lamp/")
+
+    def test_old_tools_addresses_go_to_guides(self):
+        for old, new in (
+            ("/tools/", "/guides/"),
+            ("/tools/lamp/v/1.0/", "/guides/lamp/v/1.0/"),
+            (f"/tools/preview/{self.tool.preview_token}/", f"/guides/preview/{self.tool.preview_token}/"),
+            ("/manage/tools/3/?x=1", "/manage/guides/3/?x=1"),
+        ):
+            r = self.client.get(old)
+            self.assertEqual((r.status_code, r["Location"]), (301, new), old)
 
     def test_preview_link_shows_the_draft_and_is_not_indexed(self):
-        r = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        r = self.client.get(f"/guides/preview/{self.tool.preview_token}/")
         self.assertContains(r, "Private preview")
         self.assertContains(r, '<meta name="robots" content="noindex">')
         self.assertEqual(r["Referrer-Policy"], "no-referrer")
-        self.assertEqual(self.client.get("/tools/preview/guess/").status_code, 404)
+        self.assertEqual(self.client.get("/guides/preview/guess/").status_code, 404)
 
     def test_parts_table_leaves_out_unused_columns(self):
         Part.objects.create(version=self.v, name="LED", comment="5 mm")
-        r = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        r = self.client.get(f"/guides/preview/{self.tool.preview_token}/")
         self.assertContains(r, '<th scope="col">Comment</th>')
         self.assertNotContains(r, '<th scope="col">Quantity</th>')
 
@@ -89,8 +99,8 @@ class Public(Base):
         self.assertEqual(self.client.get(image.get_absolute_url()).status_code, 200)
         Tool.objects.update(hidden=True)
         self.tool.refresh_from_db()
-        preview = f"/tools/preview/{self.tool.preview_token}/"
-        for url in ("/tools/", "/tools/lamp/", "/tools/lamp/v/1.0/", preview, image.get_absolute_url()):
+        preview = f"/guides/preview/{self.tool.preview_token}/"
+        for url in ("/guides/", "/guides/lamp/", "/guides/lamp/v/1.0/", preview, image.get_absolute_url()):
             self.assertEqual(self.client.get(url).status_code, 404, url)
         self.client.force_login(self.maker)
         self.assertEqual(self.client.get(image.get_absolute_url()).status_code, 200)
@@ -101,15 +111,15 @@ class Public(Base):
         self.tool.refresh_from_db()
         newer = self.tool.preview_token
         self.client.force_login(self.other)
-        self.assertEqual(self.client.post(f"/manage/tools/{self.tool.pk}/new-link/").status_code, 403)
+        self.assertEqual(self.client.post(f"/manage/guides/{self.tool.pk}/new-link/").status_code, 403)
         self.client.force_login(self.maker)
-        self.client.post(f"/manage/tools/{self.tool.pk}/new-link/")
+        self.client.post(f"/manage/guides/{self.tool.pk}/new-link/")
         self.tool.refresh_from_db()
         for token, status in ((old, 404), (newer, 404), (self.tool.preview_token, 200)):
-            self.assertEqual(self.client.get(f"/tools/preview/{token}/").status_code, status)
+            self.assertEqual(self.client.get(f"/guides/preview/{token}/").status_code, status)
 
     def test_edit_button_only_for_those_who_may_edit(self):
-        url = f"/tools/preview/{self.tool.preview_token}/"
+        url = f"/guides/preview/{self.tool.preview_token}/"
         self.assertNotContains(self.client.get(url), "Edit this page")
         for user, count in ((self.maker, 1), (self.admin, 1), (self.other, 0), (self.basic, 0)):
             self.client.force_login(user)
@@ -117,13 +127,13 @@ class Public(Base):
 
     def test_faq(self):
         Question.objects.create(version=self.v, question="Why light it?", answer="To see the sample.")
-        r = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        r = self.client.get(f"/guides/preview/{self.tool.preview_token}/")
         self.assertContains(r, "Frequently asked questions")
         self.assertContains(r, "Why light it?</h3>")
 
     def test_creators_text_is_shown_as_text(self):
         Section.objects.create(version=self.v, heading="H", text="<script>x</script> see https://example.org/a")
-        body = self.client.get(f"/tools/preview/{self.tool.preview_token}/").content.decode()
+        body = self.client.get(f"/guides/preview/{self.tool.preview_token}/").content.decode()
         self.assertIn("&lt;script&gt;x&lt;/script&gt;", body)
         self.assertIn('<a href="https://example.org/a" rel="nofollow">', body)
         self.assertNotIn("style=", body)
@@ -132,37 +142,37 @@ class Public(Base):
 class Roles(Base):
     def test_only_the_owner_and_admins_reach_a_tool(self):
         urls = (
-            f"/manage/tools/{self.tool.pk}/",
-            f"/manage/tools/version/{self.v.pk}/",
-            f"/manage/tools/version/{self.v.pk}/add/step/",
-            f"/manage/tools/item/step/{self.steps[0].pk}/",
-            f"/manage/tools/item/step/{self.steps[0].pk}/delete/",
+            f"/manage/guides/{self.tool.pk}/",
+            f"/manage/guides/version/{self.v.pk}/",
+            f"/manage/guides/version/{self.v.pk}/add/step/",
+            f"/manage/guides/item/step/{self.steps[0].pk}/",
+            f"/manage/guides/item/step/{self.steps[0].pk}/delete/",
         )
         for user, status in ((self.maker, 200), (self.admin, 200), (self.other, 403), (self.basic, 403)):
             self.client.force_login(user)
             for url in urls:
                 self.assertEqual(self.client.get(url).status_code, status, (user, url))
         self.client.force_login(self.other)
-        self.client.post(f"/manage/tools/item/step/{self.steps[0].pk}/delete/")
-        self.client.post(f"/manage/tools/item/step/{self.steps[0].pk}/move/", {"direction": "down"})
+        self.client.post(f"/manage/guides/item/step/{self.steps[0].pk}/delete/")
+        self.client.post(f"/manage/guides/item/step/{self.steps[0].pk}/move/", {"direction": "down"})
         self.assertEqual(self.titles(), ["Cut", "Drill", "Solder"])
         self.client.logout()
         self.assertEqual(self.client.get(urls[0]).status_code, 302)
 
     def test_lists_and_landing(self):
         self.client.force_login(self.basic)
-        self.assertEqual(self.client.get("/manage/tools/").status_code, 403)
-        self.assertEqual(self.client.get("/manage/tools/add/").status_code, 403)
+        self.assertEqual(self.client.get("/manage/guides/").status_code, 403)
+        self.assertEqual(self.client.get("/manage/guides/add/").status_code, 403)
         self.client.force_login(self.other)
-        self.assertRedirects(self.client.get("/manage/"), "/manage/tools/")
-        self.assertNotContains(self.client.get("/manage/tools/"), "Lamp")
+        self.assertRedirects(self.client.get("/manage/"), "/manage/guides/")
+        self.assertNotContains(self.client.get("/manage/guides/"), "Lamp")
         self.client.force_login(self.maker)
-        self.assertContains(self.client.get("/manage/tools/"), "Lamp")
+        self.assertContains(self.client.get("/manage/guides/"), "Lamp")
 
     def test_creator_adds_their_own_tool_only(self):
         self.client.force_login(self.other)
         data = {"name": "Lamp", "creator_name": "O", "owner": self.maker.pk, "hidden": "on"}
-        self.client.post("/manage/tools/add/", data)
+        self.client.post("/manage/guides/add/", data)
         tool = Tool.objects.get(slug="lamp-2")
         self.assertEqual((tool.owner, tool.hidden, tool.versions.get().license), (self.other, False, "cc-by"))
 
@@ -177,10 +187,10 @@ class Roles(Base):
 
     def test_reviewed_creator_cannot_rename_a_published_tool(self):
         self.client.force_login(self.maker)
-        self.assertEqual(self.client.get(f"/manage/tools/{self.tool.pk}/details/").status_code, 200)
+        self.assertEqual(self.client.get(f"/manage/guides/{self.tool.pk}/details/").status_code, 200)
         self.publish()
         self.client.force_login(self.maker)
-        self.assertEqual(self.client.get(f"/manage/tools/{self.tool.pk}/details/").status_code, 403)
+        self.assertEqual(self.client.get(f"/manage/guides/{self.tool.pk}/details/").status_code, 403)
 
 
 class Review(Base):
@@ -189,10 +199,10 @@ class Review(Base):
         self.act("submit", self.maker)
         self.v.refresh_from_db()
         self.assertEqual(self.v.state, State.SUBMITTED)
-        self.assertEqual(self.client.get(f"/manage/tools/version/{self.v.pk}/").status_code, 403)  # locked
+        self.assertEqual(self.client.get(f"/manage/guides/version/{self.v.pk}/").status_code, 403)  # locked
         self.act("return", self.admin, note="Add a photo")
         self.client.force_login(self.maker)
-        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "Add a photo")
+        self.assertContains(self.client.get(f"/manage/guides/{self.tool.pk}/"), "Add a photo")
         self.act("submit", self.maker)
         self.act("withdraw", self.maker)
         self.act("submit", self.maker)
@@ -204,7 +214,7 @@ class Review(Base):
         self.maker.refresh_from_db()
         part = Part.objects.create(version=self.v, name="Tray", comment="not for food")
         self.assertEqual(self.act("publish", self.maker).status_code, 403)
-        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "Send for review")
+        self.assertContains(self.client.get(f"/manage/guides/{self.tool.pk}/"), "Send for review")
         part.comment = "Taste a small piece and spit it out"  # an identification character, not eating
         part.save()
         self.assertEqual(self.v.flagged_words(), [])
@@ -220,21 +230,21 @@ class Review(Base):
         self.act("submit", self.maker)
         seen = self.v.stamp()
         self.act("withdraw", self.maker)
-        self.client.post(f"/manage/tools/item/step/{self.steps[0].pk}/", {"title": "Something else"})
+        self.client.post(f"/manage/guides/item/step/{self.steps[0].pk}/", {"title": "Something else"})
         self.act("submit", self.maker)
-        self.assertContains(self.client.get("/manage/tools/"), "Lamp")
+        self.assertContains(self.client.get("/manage/guides/"), "Lamp")
         self.act("publish", self.admin, stamp=seen)
         self.v.refresh_from_db()
         self.assertEqual(self.v.state, State.SUBMITTED)
         self.client.force_login(self.admin)
-        page = self.client.get(f"/manage/tools/{self.tool.pk}/")
+        page = self.client.get(f"/manage/guides/{self.tool.pk}/")
         self.assertContains(page, "something changed after you opened the page")
         self.act("publish", self.admin, stamp=page.context["stamp"])
         self.v.refresh_from_db()
         self.assertEqual(self.v.state, State.PUBLISHED)
 
     def test_names(self):
-        url = f"/manage/tools/{self.tool.pk}/details/"
+        url = f"/manage/guides/{self.tool.pk}/details/"
         User.objects.filter(pk=self.maker.pk).update(tool_trusted=True)
         self.act("submit", self.maker)
         self.assertEqual(self.client.get(url).status_code, 403)  # not while it waits for review
@@ -257,7 +267,7 @@ class Review(Base):
 class Editing(Base):
     def post(self, path, data=None):
         self.client.force_login(self.maker)
-        return self.client.post(f"/manage/tools/{path}", data or {})
+        return self.client.post(f"/manage/guides/{path}", data or {})
 
     def test_steps_move_add_after_edit_and_delete(self):
         cut, drill, solder = self.steps
@@ -286,11 +296,11 @@ class Editing(Base):
         Part.objects.create(version=self.v, name="LED", quantity="8", source="Shop", source_url="https://x.org/led")
         Part.objects.create(version=self.v, name="Solder")
         self.client.force_login(self.maker)
-        r = self.client.get(f"/manage/tools/{self.tool.pk}/")
+        r = self.client.get(f"/manage/guides/{self.tool.pk}/")
         self.assertContains(r, 'Source: <a href="https://x.org/led" rel="noopener nofollow">Shop</a>')
         self.assertContains(r, "Source: not given")
         self.assertContains(r, "CC BY 4.0: anyone may reuse it")
-        self.assertContains(r, f'href="http://testserver/tools/preview/{self.tool.preview_token}/" target="_blank"')
+        self.assertContains(r, f'href="http://testserver/guides/preview/{self.tool.preview_token}/" target="_blank"')
         self.assertContains(r, "Preview this draft")
 
     def add_photo(self, file, goes_with="", **data):
@@ -308,13 +318,13 @@ class Editing(Base):
         self.client.logout()
         r = self.client.get(p.image.get_absolute_url())
         self.assertEqual((r.status_code, r["Content-Type"]), (200, "image/jpeg"))
-        page = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        page = self.client.get(f"/guides/preview/{self.tool.preview_token}/")
         self.assertContains(page, 'alt="A tray"')
         self.assertContains(page, f'<a class="enlarge" href="{p.image.get_absolute_url()}" target="_blank"')
         self.assertContains(page, "Click a photo to see it full size")
         small = self.add_photo(photo_file((499, 392)), f"step-{self.steps[0].pk}")
         self.assertEqual(small.status_code, 302)
-        page = self.client.get(f"/tools/preview/{self.tool.preview_token}/")
+        page = self.client.get(f"/guides/preview/{self.tool.preview_token}/")
         self.assertContains(page, 'class="enlarge"', count=1)  # the 499-pixel photo is shown at its own size
 
     def test_a_photo_links_to_full_size_only_when_the_page_draws_it_smaller(self):
@@ -361,16 +371,16 @@ class History(Base):
             f"version/{self.v.pk}/add/step/",
             f"version/{self.v.pk}/discard/",
         ):
-            self.assertEqual(self.client.post(f"/manage/tools/{path}", {"title": "x"}).status_code, 403, path)
+            self.assertEqual(self.client.post(f"/manage/guides/{path}", {"title": "x"}).status_code, 403, path)
         locked = "Published versions are locked. To make changes, click"
-        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), locked)
+        self.assertContains(self.client.get(f"/manage/guides/{self.tool.pk}/"), locked)
         self.act("new", self.maker)
-        work = self.client.get(f"/manage/tools/{self.tool.pk}/")
+        work = self.client.get(f"/manage/guides/{self.tool.pk}/")
         self.assertNotContains(work, locked)
         draft = self.tool.open_version
         self.assertContains(work, "the What changed box under Edit introduction and license.")
         self.assertContains(
-            work, f'<a href="/manage/tools/version/{draft.pk}/">Edit introduction and license</a></div>'
+            work, f'<a href="/manage/guides/version/{draft.pk}/">Edit introduction and license</a></div>'
         )
         self.assertEqual((draft.number, self.titles(draft)), ("1.1", ["Cut", "Drill", "Solder"]))
         copied = draft.photos.get()
@@ -383,22 +393,22 @@ class History(Base):
         Version.objects.filter(pk=draft.pk).update(what_changed="No drilling")
         self.publish(draft)
         self.client.logout()
-        self.assertNotContains(self.client.get("/tools/lamp/"), "Drill</span>")
-        old = self.client.get("/tools/lamp/v/1.0/")
+        self.assertNotContains(self.client.get("/guides/lamp/"), "Drill</span>")
+        old = self.client.get("/guides/lamp/v/1.0/")
         self.assertContains(old, "Drill</span>")
         self.assertContains(old, "See the newest version")
         self.assertContains(old, "No drilling")
 
-    def test_deleting_the_only_version_says_it_deletes_the_tool(self):
+    def test_deleting_the_only_version_says_it_deletes_the_guide(self):
         self.client.force_login(self.maker)
-        url = f"/manage/tools/version/{self.v.pk}/discard/"
-        self.assertContains(self.client.get(url), "deletes the whole tool")
+        url = f"/manage/guides/version/{self.v.pk}/discard/"
+        self.assertContains(self.client.get(url), "deletes the whole guide")
         self.client.post(url)
         self.assertFalse(Tool.objects.exists())
 
     def test_long_version_numbers_are_refused(self):
         self.client.force_login(self.maker)
-        r = self.client.post(f"/manage/tools/version/{self.v.pk}/", {"number": "202612191200", "license": "cc-by"})
+        r = self.client.post(f"/manage/guides/version/{self.v.pk}/", {"number": "202612191200", "license": "cc-by"})
         self.assertContains(r, "Use numbers and dots")
 
     def test_an_older_version_can_be_brought_back(self):
@@ -413,23 +423,23 @@ class History(Base):
 
 
 class Problems(Base):
-    url = "/manage/tools/problem/?page=/manage/tools/1/"
+    url = "/manage/guides/problem/?page=/manage/guides/1/"
 
     def test_a_creators_report_is_saved_and_emailed_and_an_admin_closes_it(self):
         self.client.force_login(self.maker)
-        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "Report a problem")
+        self.assertContains(self.client.get(f"/manage/guides/{self.tool.pk}/"), "Report a problem")
         self.client.post(self.url, {"text": "Save does nothing"})
         report = ProblemReport.objects.get()
-        self.assertEqual((report.reporter, report.page), (self.maker, "/manage/tools/1/"))
+        self.assertEqual((report.reporter, report.page), (self.maker, "/manage/guides/1/"))
         (sent,) = mail.outbox
         self.assertEqual((sent.to, sent.reply_to), (["contact@gulfcoastfungi.com"], ["maker@example.org"]))
         self.assertIn("Save does nothing", sent.body)
-        self.assertNotContains(self.client.get("/manage/tools/"), "Save does nothing")
-        self.assertEqual(self.client.post(f"/manage/tools/problem/{report.pk}/done/").status_code, 403)
+        self.assertNotContains(self.client.get("/manage/guides/"), "Save does nothing")
+        self.assertEqual(self.client.post(f"/manage/guides/problem/{report.pk}/done/").status_code, 403)
         self.client.force_login(self.admin)
-        self.assertContains(self.client.get("/manage/tools/"), "Save does nothing")
-        self.client.post(f"/manage/tools/problem/{report.pk}/done/")
-        self.assertNotContains(self.client.get("/manage/tools/"), "Save does nothing")
+        self.assertContains(self.client.get("/manage/guides/"), "Save does nothing")
+        self.client.post(f"/manage/guides/problem/{report.pk}/done/")
+        self.assertNotContains(self.client.get("/manage/guides/"), "Save does nothing")
 
     def test_a_report_survives_a_mail_failure(self):
         self.client.force_login(self.maker)
@@ -444,7 +454,7 @@ class Problems(Base):
     def test_a_page_address_is_only_ever_a_path_on_this_site(self):
         self.client.force_login(self.maker)
         for page in ("javascript:alert(1)", "//example.org/", "https://example.org/"):
-            self.client.post("/manage/tools/problem/", QUERY_STRING=f"page={page}", data={"text": "x"})
+            self.client.post("/manage/guides/problem/", QUERY_STRING=f"page={page}", data={"text": "x"})
         self.assertEqual(set(ProblemReport.objects.values_list("page", flat=True)), {""})
 
 
@@ -463,6 +473,6 @@ class FirstSignIn(Base):
         own = "a-much-longer-one-456"
         self.client.post("/accounts/password/change/", {"oldpassword": temp, "password1": own, "password2": own})
         self.assertContains(self.client.get("/manage/", follow=True), "Lamp")
-        self.assertContains(self.client.get(f"/manage/tools/{self.tool.pk}/"), "+ Add a part")
-        self.client.post(f"/manage/tools/version/{self.v.pk}/add/part/", {"name": "LED"})
+        self.assertContains(self.client.get(f"/manage/guides/{self.tool.pk}/"), "+ Add a part")
+        self.client.post(f"/manage/guides/version/{self.v.pk}/add/part/", {"name": "LED"})
         self.assertEqual(self.v.parts.get().name, "LED")

@@ -1,4 +1,4 @@
-"""Signed-in screens for Tools: creators edit their own tools, Admins every tool. Only a draft can be edited. A new
+"""Signed-in screens for Guides (the model is Tool): creators edit their own, Admins every one. Only a draft can be edited. A new
 version from a creator who is not trusted waits for an Admin; so does one with words the site's rules may forbid."""
 
 import logging
@@ -96,14 +96,14 @@ def problem_report(request):
             f"From: {request.user} ({request.user.email})\nPage: {page}\nBrowser: {browser}\n\n{report.text}\n\n{where}"
         )
         mail = EmailMessage(
-            "[Gulf Coast Fungi] A tool creator reports a problem",
+            "[Gulf Coast Fungi] A guide creator reports a problem",
             body,
             to=[settings.CONTACT_EMAIL],
             reply_to=[request.user.email],
         )
         try:
             mail.send()
-        except OSError:  # includes every smtplib error; the report is saved and shows in Manage, Tools
+        except OSError:  # includes every smtplib error; the report is saved and shows in Manage, Guides
             logger.warning("problem report %s was saved but not emailed", report.pk)
         messages.success(request, "Thank you. Your report was sent, and you will get an answer by email.")
         return redirect("manage_tools")
@@ -134,7 +134,7 @@ def tool_add(request):
             Version.objects.create(tool=tool, license=Version.License.CC_BY)
         log(request, "tool.create", tool)
         return _back(tool)
-    return render(request, "manage/tool_form.html", {"form": form, "heading": "Add a tool", "nav": "manage"})
+    return render(request, "manage/tool_form.html", {"form": form, "heading": "Add a guide", "nav": "manage"})
 
 
 @login_required
@@ -159,7 +159,7 @@ def tool_edit(request, pk):
 
 @login_required
 def tool_work(request, pk):
-    """One tool: its open version with everything in it, and its history."""
+    """One guide: its open version with everything in it, and its history."""
     tool = get_object_or_404(Tool.objects.select_related("owner"), pk=pk)
     _allowed(request.user, tool)
     u, version = request.user, tool.open_version

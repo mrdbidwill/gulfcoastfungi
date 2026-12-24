@@ -31,7 +31,7 @@ class PersonForm(forms.ModelForm):
     def clean(self):
         data = super().clean()
         if data.get("tool_trusted") and not data.get("tool_creator"):
-            self.add_error("tool_trusted", "Only a tool creator can be trusted: check both.")
+            self.add_error("tool_trusted", "Only a guide creator can be trusted: check both.")
         return data
 
     def save(self, commit=True):

@@ -64,9 +64,11 @@ class User(AbstractUser):
     must_change_password = models.BooleanField(
         default=False, help_text="Set on accounts created with a temporary password"
     )
-    tool_creator = models.BooleanField(default=False, help_text="May add tools, and edit their own, on the Tools pages")
+    tool_creator = models.BooleanField(
+        default=False, help_text="May add guides, and edit their own, on the Guides pages"
+    )
     tool_trusted = models.BooleanField(
-        "trusted tool creator", default=False, help_text="Publishes tools directly; others' wait for an Admin"
+        "trusted guide creator", default=False, help_text="Publishes guides directly; others' wait for an Admin"
     )
     created_by = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
 

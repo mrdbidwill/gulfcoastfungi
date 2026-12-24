@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% block title %}{{ tool.name }}{% endblock %}
 {% block content %}
-<p class="mb0"><a href="{% url 'manage_tools' %}">← Tools</a></p>
+<p class="mb0"><a href="{% url 'manage_tools' %}">← Guides</a></p>
 <div class="titlerow"><h1 class="my8">{{ tool.name }}</h1>{% if may_rename %}<a class="b ml-auto" href="{% url 'tool_edit' tool.pk %}">Name and settings</a>{% endif %}</div>
-{% if tool.hidden %}<div class="alert warn">Hidden: no version of this tool shows on the site, and its private link does not work.</div>{% endif %}
+{% if tool.hidden %}<div class="alert warn">Hidden: no version of this guide shows on the site, and its private link does not work.</div>{% endif %}
 {% if version %}
 <div class="panel"><h2>Version {{ version.number }} <span class="badge{% if version.state == 'submitted' %} warn{% endif %}">{{ version.get_state_display }}</span></h2>
 <div class="btns"><a class="b" href="{{ preview_url }}" target="_blank" rel="noopener">Preview this draft<span class="visually-hidden"> (opens in a new tab)</span></a></div>

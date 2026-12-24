@@ -31,7 +31,7 @@ the checks on every push; run them locally before committing:
 
 ## Page text rules (from build_site.py, which these pages replaced)
 - Nothing about eating mushrooms, anywhere (tests check the site's own words; the shared disclaimer is the exception).
-  In Tools only, taste words are allowed: tasting a small piece and spitting it out is not eating (Will, 2026-12-23).
+  In Guides (formerly Tools) only, taste words are allowed: tasting a small piece and spitting it out is not eating (Will, 2026-12-23).
 - US English. A source for every factual claim, on the page.
 - Every page carries, unchanged: the poison-control line, the AI disclosure (PLAN.md Decisions 2026-11-07, change
   only at Will's word), the CC0 line, and the shared disclaimer at the bottom (base.html, `_disclaimer.html`; the
