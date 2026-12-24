@@ -155,11 +155,13 @@ class Version(models.Model):
         """What must be done before this version can be published."""
         found = []
         if not self.license:
-            found.append("Choose a license.")
+            found.append("Choose a license under Edit introduction and license.")
         if not (self.steps.exists() or self.sections.exists()):
             found.append("Add at least one step or section.")
         if self.tool.published.exists() and not self.what_changed.strip():
-            found.append("Say what changed since the last version.")
+            found.append(
+                "Say what changed since the last version: the What changed box under Edit introduction and license."
+            )
         return found
 
     def flagged_words(self):

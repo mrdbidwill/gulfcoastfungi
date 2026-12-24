@@ -10,7 +10,7 @@
 <p>Not on the site yet. To show it to someone, give them this private link:<br><a class="wrap-any" href="{{ preview_url }}">{{ preview_url }}</a></p>
 <form method="post" action="{% url 'preview_renew' tool.pk %}">{% csrf_token %}<button class="quiet" type="submit">Make a new link and stop this one</button></form>
 {% if version.review_note %}<div class="alert warn"><strong>Note from the reviewer:</strong> {{ version.review_note }}</div>{% endif %}
-{% if problems %}<div class="alert info"><strong>Before it can be published:</strong> {{ problems|join:" " }}</div>{% endif %}
+{% if problems %}<div class="alert info"><strong>Before it can be published:</strong> {{ problems|join:" " }}{% if editable %} <a href="{% url 'version_edit' version.pk %}">Edit introduction and license</a>{% endif %}</div>{% endif %}
 {% if flagged %}<div class="alert warn">This site says nothing about eating fungi. An admin will check these words: {{ flagged|join:", " }}.</div>{% endif %}
 <div class="btns">{% if editable and publishes %}<form method="post" action="{% url 'version_action' version.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="stamp" value="{{ stamp }}"><button class="primary" type="submit"{% if problems %} disabled{% endif %}>Publish version {{ version.number }}</button></form>
 {% elif version.state == "draft" %}<form method="post" action="{% url 'version_action' version.pk 'submit' %}">{% csrf_token %}<button class="primary" type="submit"{% if problems %} disabled{% endif %}>Send for review</button></form>{% endif %}
